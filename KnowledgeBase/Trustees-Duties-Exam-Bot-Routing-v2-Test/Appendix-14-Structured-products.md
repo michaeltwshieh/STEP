@@ -982,18 +982,40 @@ DN 100% plus 20%
 <!-- VERIFIED_LAYOUT_TRANSCRIPTIONS_V1 -->
 ## Verified layout transcriptions
 
-### Reading the term-sheet fractions (Appendices PDF pp. 92–105)
+### Reading the term-sheet fractions (Appendices PDF pp. 92–110)
 
-Let r = (final index − initial index) ÷ initial index. The following amounts are multiples of denomination before multiplying by the amount invested. Apply the exact observation dates, barriers and issuer conditions from the corresponding term sheet.
+Let r = (final index − initial index) ÷ initial index as a decimal. For
+cash redemption, multiply the factor below by denomination and the number
+of instruments. A diagram's vertical axis shows profit or loss, so a 12%
+gain corresponds to 112% redemption at par. The diagrams at the top of
+pp. 101, 103 and 108 belong to examples 6, 7 and 9 respectively.
 
 | Example and PDF page | Redemption mechanics | Check |
 |---|---|---|
 | 1 · 92 | 1 + 0.80 × max(r, 0) | 80% participation with full capital protection. |
 | 2 · 93 | 1 + min(max(r, 0), 0.20) | Full participation in gains up to the 20% cap. |
-| 3 · 94–95 | Knock-out at the specified 132% barrier gives 1.075. Otherwise use 1 + max(r, 0). | With a 20% rise and no knock-out, redemption is 120% of denomination. After knock-out it is 107.5%. |
+| 3 · 94–95 | Trading at or above 132% on an observed exchange business day triggers knock-out. Pay 1.075 on the redemption date. Otherwise use 1 + max(r, 0). | A 20% final rise gives 120% only if there was no earlier knock-out. |
+| 4 · 96–97 | Same 132% knock-out and 7.5% rebate, with auto-call. Pay 1.075 ten business days after an early trigger. | Without knock-out use 1 + max(r, 0) at scheduled redemption. |
 | 5 · 97–98 | 0.95 + 0.80 × max(r, 0) | At −10%, +10% and +20% the exercise gives 95%, 103% and 111%. |
 | 6 · 99–100 | 1.12 + min(r, 0) | A 10% fall gives 102%. A 20% fall gives 92%. |
-| 7 · 101–102 | Without knock-in, 1.12. With knock-in, apply the coupon and the physical delivery terms. | Shares delivered = denomination ÷ share value on the pricing date, subject to the specified terms. |
-| 8 · 103–105 | If the barrier is breached, use 1 + r. Otherwise use the greater of 1.12 and 1 + 0.80 × r. | The exercise gives 112% at −10%, 70% at −30%, 112% at +10% and 124% at +30%. |
+| 7 · 101–102 | Any observed business-day close at or below 70% of that stock's pricing-date value triggers knock-in. Without knock-in, 1.12. | Early settlement ten business days after knock-in gives the 12% coupon plus shares of the triggering stock. In the Nestlé example, CHF 1,000 ÷ CHF 200 = 5 shares. |
+| 8 · 103–105 | If the final close is at or below 80% of initial, use 1 + r. Otherwise use the greater of 1.12 and 1 + 0.80 × r. | The exercise gives 112% at −10%, 70% at −30%, 112% at +10% and 124% at +30%. |
+| 9 · 106–108 | A final close at or below 85% of initial triggers the disputed downside branch below. A lesser fall returns 100%. Gains are capped at 15%. | An interim 30% fall followed by a final 10% fall gives 100%. A 30% rise gives 115%. |
+| 10 · 108–110 | For a fall pay 1 + r. For a rise pay 1 + min(2 × r, 0.20). | A 20% fall gives 80%. Rises of 5% and 15% give 110% and 120%. Page 109's 130% is before the cap applied on p. 110. |
 
-These are algebraic readings of the specified examples. They do not replace the individual instrument conditions.
+**Example 6 sign conflict (pp. 99–100).** Exercise 4 prints final minus
+initial inside a subtraction. The term sheet and numerical working deduct
+the fall, giving 1.12 − (3520 − 2816) ÷ 3520 = 0.92, or 92%.
+
+**Example 9 source conflict (pp. 106–108).** Page 106 adds a 15 percentage
+point buffer after breach. At −30% this gives 1.15 + r = 85%. The worked
+example on p. 107 omits the buffer and gives 1 + r = 70%, consistent with
+the loss branch on the p. 108 diagram. State which reading is requested.
+If the question does not settle the conflict, show both and flag the gap.
+
+**Observation and currency checks.** Sheets 3, 4 and 7 describe observation
+through the final valuation date but use “before” in the redemption clauses.
+Flag a trigger first occurring on that date. Sheets 3 and 4 print both 132%
+and level 4647, while 1.32 × 3520 = 4646.4. Sheet 5 states euros for currency
+and cash settlement but prints $1,000 as denomination. Distinguish percentage
+redemption from any unresolved cash currency.

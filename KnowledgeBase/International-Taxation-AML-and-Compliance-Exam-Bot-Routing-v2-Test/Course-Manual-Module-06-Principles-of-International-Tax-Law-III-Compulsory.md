@@ -253,6 +253,8 @@ institution. In order to be classified as an FFI, it must be one of the followin
 - a Depository Institution, which accepts deposits in the ordinary course of its
 business, such as a commercial bank
 
+> **Editorial check · PDF p. 162** At exactly 50% passive earnings, compare the strict ‘more than half’ here and on PDF p. 168 with Module 2 §3.5.1 (PDF p. 53), which says ‘50% or more’ of profits. Identify the measure and flag the boundary if decisive. The Type B gross-income and management tests are separate (pp. 167, 170).
+
 ### PDF page 163
 
 - a Custodial Institution, which holds Financial Assets (stocks, bonds and other
@@ -303,6 +305,8 @@ conflict of laws rules, applies only to financial institutions that provide fina
 in or from the US. It is prima facie unenforceable against FFIs operating outside the
 US. To ensure FATCA became enforceable worldwide, the US exerted pressure on
 foreign governments to persuade them to enter separate IGAs with the US in order
+
+> **Editorial check · PDF p. 163** FATCA §2.1 expressly includes Type C collective investment vehicles. The lists on PDF pp. 167 and 170 mention only Types A and B, but the fund example on p. 169 still requires reporting. For CRS see the separate three-type list on p. 179.
 
 ### PDF page 164
 
@@ -407,6 +411,8 @@ US indicia. These are factors that indicate that the Individual Account may be h
 US Person, or that the Entity Account is held by an Entity which is substantially owned
 or effectively controlled by a Controlling Person who is a US Person.
 
+> **Editorial check · PDF p. 165** Use the individual and entity headings in §2.3.1 and check the specific Passive NFFE paragraph. A US controlling person and a non-US entity are separate subjects. The FATCA shorthand on PDF p. 178 is ambiguous about W-8BEN. CRS prescribes particulars and does not require these IRS forms.
+
 ### PDF page 166
 
 US indicia is indicated when the beneficial owner of an Entity Account Holder, or where
@@ -446,6 +452,8 @@ Competent Authority for transmission to the IRS (to comply with Model 1 IGAs)
 or direct to the IRS (to comply with Model 2 IGAs).
 We will now break this down into its component parts and consider each in a bit
 more detail.
+
+> **Editorial check · PDF p. 166** Read footnote 130. For pre-existing individual accounts the lower band exceeds $50,000 and includes $1,000,000. The high band exceeds $1,000,000 in aggregate. The below/above wording leaves exactly $50,000 unresolved. These review bands alone do not determine reportability.
 
 ### PDF page 167
 
@@ -487,6 +495,8 @@ The FFI must maintain a Financial Account. A Financial Account means either:
 
 The Financial Account must hold Financial Assets, such as those asset types mentioned above.
 
+> **Editorial check · PDF p. 167** This page excludes pure cash from Financial Assets, yet expressly includes depository accounts. The bank deposit example on PDF p. 169 treats the bank as reporting. Test the account separately from assets used to classify an Investment Entity.
+
 ### PDF page 168
 
 ## ... which is (i) an Individual Account held by a US Person ...
@@ -521,6 +531,8 @@ Only FFIs located in a Participating FATCA Jurisdiction have a duty to report ta
 
 - the FFI must be an Entity , not a natural person or group of persons
 - the FFI must be a Foreign , non-US Entity that resides and carries on business in and from a Participating Jurisdiction that has passed enabling FATCA legislation
+
+> **Editorial check · PDF p. 168** FATCA conflict. Section 2.4.1 says 31 May of the following year and mentions IRS registration. Section 2.4.7 (PDF p. 172) says 30 September and distinguishes Model 1 local registration from Model 2 IRS registration. Both passages discuss FFI reporting. The text does not establish two successive filing dates. Flag any unresolved deadline.
 
 ### PDF page 169
 
@@ -587,6 +599,8 @@ The Cayman Islands trustee invests the trust fund by:
 - obtaining a policy on the life of the settlor issued by the aforementioned insurance company.
 
 In these circumstances, the bank, the broker, the Investment Entity and the insurance company are all FFIs and are required to report. The Cayman Islands' trust is an NFFE and does not report (although it must supply the FFIs with the self-certification of tax status document referred to in section 2.3.1).
+
+> **Editorial check · PDF p. 170** Sections 2.4.3–2.4.5 (PDF pp. 169–171) give alternative classifications. Test both gross income from investment in Financial Assets and management by another FI for Type B. Keep the account provider’s treatment distinct from the entity’s own filing position. Compare §2.4.6 on p. 172 before claiming duplicate reporting.
 
 ### PDF page 171
 
@@ -667,6 +681,8 @@ share capital. When nominee shareholders (or other intermediaries) are used to h
 the issued shares of the company on behalf of the beneficial owner(s), the nominees
 (and intermediaries) are ignored. This means that the Equity Interests in the capital of
 
+> **Editorial check · PDF p. 172** FATCA §2.4.6 uses ‘more than 25%’ generally and ‘at least 25%’ for a managed company. At exactly 25% state which passage applies and test effective control separately. Section 2.4.7’s 30 September deadline conflicts with 31 May on PDF p. 168. The list of reportable data appears on p. 168. The cited §2.4.6(a)–(b) instead tests control.
+
 ### PDF page 173
 
 a company are held by the beneficial owner(s) of the company who must be reported
@@ -719,6 +735,8 @@ trust and are, therefore, FIs; and
 We may therefore have a situation where both a trust and the trustee of the trust are
 FFIs and have a duty to report. Clearly trusts cannot act independently of its trustee
 and therefore this may appear strange. To address the anomaly, FATCA provides for
+
+> **Editorial check · PDF p. 173** The run-in headings are §2.4.7.1 Offshore companies (PDF p. 172), §2.4.7.2 Offshore trusts and §2.4.7.3 Offshore foundations. Distinguish equity interests from passive entity control. Check actual protector powers, fixed rights and discretionary receipts for the year. Section 2.4.8 continues on p. 174 and requires an election for trustee reporting in place of the trust.
 
 ### PDF page 174
 
@@ -931,6 +949,8 @@ there is a Controlling Person who is a Reportable Person.
 In a similar manner to FATCA, when a company, trust or foundation holds a Reportable
 Account with a bank, broker, custodian, collective investment fund or insurance
 
+> **Editorial check · PDF p. 178** CRS §3.3.2 uses ‘less than’ and ‘above’ $1 million. Exactly $1 million is unspecified here. Keep the review procedure separate from reportability and from FATCA footnote 130. For CRS filing see §3.4.8 (PDF p. 187).
+
 ### PDF page 179
 
 company, it would be reasonable to expect that the bank, the broker, the custodian,
@@ -1014,6 +1034,8 @@ To be required to comply with CRS:
 - the RFI must be a Financial Institution , namely:
 - (a) a Depository Institution (e.g. a bank);
 - (b) a Custodial Institution (e.g. a custodian, broker or securities depository);
+
+> **Editorial check · PDF p. 180** CRS §3.4.1 says ‘25% or more’. Section 3.4.6 (PDF p. 184) says ‘more than 25%’. At exactly 25%, flag the difference and check independent control. Neither phrase sets a minimum for reporting an Investment Entity’s own equity interests.
 
 ### PDF page 181
 
@@ -1155,6 +1177,8 @@ issued shares of the company on behalf of the beneficial owner(s), the nominees
 a company are therefore held by the beneficial owner(s) of the company. The Account
 Information that must be reported is the Account Holder’s (i.e. the beneficial owner’s)
 
+> **Editorial check · PDF p. 184** CRS ownership boundary. Compare ‘more than 25%’ here with ‘25% or more’ on PDF p. 180. Check effective control independently. The individual and passive entity lists describe different account holders. Sections 3.4.6.1–3.4.6.3 deal separately with an RFI’s own equity interests.
+
 ### PDF page 185
 
 name, address, country of tax residence, date and place of birth and TIN,[139] and the
@@ -1203,6 +1227,8 @@ founder’s, protector’s, guardian’s, supervisory body’s and beneficiaries
 country of tax residence, date and place of birth and TIN,[141] and the Financial Activity in
 the Account.
 
+> **Editorial check · PDF p. 185** Section 3.4.6.3 restarts the numbering at (i) and (ii). There are four categories to check, including the two beneficiary categories. Preserve the distinction between rights to periodic distributions and actual discretionary receipts. For a trust, also check the trustee election and underlying company separately on PDF p. 186.
+
 ### PDF page 186
 
 ## 3.4.7 Trustee-documented trust provisions
@@ -1246,6 +1272,8 @@ accounts for the underlying company and consider it a Passive NFE. Remember, the
 fact that the underlying company regards itself as an RFI does not bind the bank, the
 broker, the custodian or the investment fund with whom the underlying company
 holds Accounts. They are still required to report as RFIs.
+
+> **Editorial check · PDF p. 186** The last paragraph addresses providers that treat the underlying company as a Passive NFE despite its own classification. Compare PDF p. 183, which excludes reporting other RFIs. State who is classifying each account and how. The trust’s election does not settle the company’s position.
 
 ### PDF page 187
 

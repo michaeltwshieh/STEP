@@ -1281,3 +1281,49 @@ day of   20\_\_
 Executed by (or on behalf of) the Investor
 
 \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ and \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+<!-- VERIFIED_LAYOUT_TRANSCRIPTIONS_V1 -->
+## Verified layout transcriptions
+
+### Offer and subscription (Appendices PDF pp. 51–52, 66, 79–84)
+
+- Page 51 qualifies the executive summary by the detailed terms and related
+  documents. Section 3.4 prints $[100,000] per share. Section 8.4 and Second
+  Schedule §2.1 both print [US $1,000]. These are specimen prices. The
+  $500,000 initial minimum is a separate amount. Only §3.4 mentions the
+  directors' discretion to vary it subject to a $100,000 floor.
+- The displaced First Schedule heading belongs at the top of p. 79. The
+  application continues to the investor signature on p. 80. The Second
+  Schedule runs from p. 81 to the company and investor signatures on p. 84.
+
+### Redemption (Appendices PDF pp. 52–53, 67–69, 82, 85)
+
+- Section 9.1 refers to calendar quarters but names January, April, July
+  and October, as does §3.5. Check suspension and directors' consent to
+  another date. Section 9.2 sets a $100,000 minimum transaction and a
+  $500,000 residual holding for partial redemptions.
+- **Notice conflict.** Sections 3.5 and 9.4 require at least 90 days' notice.
+  Second Schedule §2.3 says [30] days and the Third Schedule says 30 days.
+  Both refer back to the memorandum. Section 9.4 defers late requests,
+  requires the number of shares and all registered shareholders' signatures.
+  The form also offers a cash amount and warrants beneficial ownership.
+  Verify that the signatory can give that warranty.
+- Section 9.3 measures the fee from the investment being redeemed. It
+  charges 2% before the first anniversary and 1% after it until the second,
+  leaving the first anniversary itself unspecified. From the second
+  anniversary the fee is nil. Section 3.5 and the Third Schedule refer to
+  the initial investment. For later purchases these dates can differ.
+
+### Exposure and fees (Appendices PDF pp. 53–54, 71–73)
+
+- Section 5.3.1 describes gross position using longs **or** shorts. Check
+  that wording before applying the sum used for gross exposure in the
+  manual. Gross and net limits are placeholders. The 200% of NAV leverage
+  limit in §5.3.3 covers borrowings and short liabilities together.
+- Section 12.2.1 charges 0.5% of fund NAV on the last business day of each
+  quarter in arrears (2% p.a.), pro-rated for the first partial quarter.
+  The 20% performance fee on capital appreciation is subject to a high-water
+  mark, the higher of subscription price per share and the highest previous
+  year-end NAV per share. Check redemption and termination under §12.2.2.
+- Compare §3.9's $50,000 cap and 12-month amortisation with §12.6's
+  [$100,000] organisational estimate and first accounting period, and
+  the separate operational expenses in §12.7. Do not use the estimate as a cap.

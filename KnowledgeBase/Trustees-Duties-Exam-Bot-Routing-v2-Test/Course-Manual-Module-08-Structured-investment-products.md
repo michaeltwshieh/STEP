@@ -947,6 +947,42 @@ DN 100% + PF of 70% of [Index Final minus Index Initial ÷ Index Initial x 100]
 - (c) Assume that when the product matures, on the Final Valuation Date, the index is up 15% at 4,048. How much does Trustee receive on the Redemption Date?
 - (d) In what circumstances would an investor acquire this particular structured product?
 - (e) Draft the pay-off diagram.
+<!-- VERIFIED_LAYOUT_TRANSCRIPTIONS_V1 -->
+## Verified layout transcriptions
+
+### Manual examples and corresponding product types (Course Manual PDF pp. 235–245)
+
+For index or share price changes use r = (final − initial) ÷ initial as a
+decimal. The table shows total redemption as a multiple of denomination,
+including returned capital. Check the observation period separately. The
+Appendix 14 column identifies comparable structures only. Their terms differ.
+
+| Manual example and PDF pages | Manual terms and arithmetic | Appendix 14 sheet |
+|---|---|---|
+| 8.1 · 235 | Protected tracker pays 1 + 0.80 × max(r, 0). A 50% rise gives 140%. | 1 |
+| 8.2 · 236 | At or above 135% of initial before maturity, prior participation is lost and 104% is paid at maturity. Otherwise use 8.1. | 3 |
+| 8.3 · 237 | Same barrier and rebate as 8.2, with early redemption at 104% on trigger. | 4 |
+| 8.4 · 238 | Reverse convertible pays 1.06 + min(r, 0). A 20% fall gives 86%. | 6 |
+| 8.5 · 239–240 | Any share trading at or below 70% of its issue level before maturity triggers immediate delivery of shares plus 10% coupon. Otherwise 110% at maturity. | 7 |
+| 8.6 · 241–242 | At or below 75% of initial at maturity pay 1 + r. Otherwise pay max(1.15, 1 + 0.80 × r). | 8 |
+| 8.7 · 243–244 | At or below 80% of initial at maturity pay 1.20 + r. Above that level protect capital against falls and cap gains at 30%. | 9 |
+| 8.8 · 245 | Losses pass through in full. Gains are doubled up to 7%. A 3% rise gives 106% and a 10% rise gives 107%. | 10 |
+
+**Source conflicts and cross-references**
+
+- Page 236 cites sheet 2, a capped tracker. Sheet 3 has the shark note
+  structure. Page 242 cites sheet 6, a reverse convertible. Sheet 8 has
+  the bonus tracker structure. Keep the manual figures when asked about
+  the manual example.
+- Page 237 says “135% above” but incorporates the 135% barrier on p. 236,
+  equivalent to a rise of 35%. Identify this conflict if it affects the result.
+- Page 239 lists UBS, while p. 240 uses Credit Suisse. The shared Nestlé
+  illustration delivers CHF 1,000 ÷ CHF 200 = 5 shares. At CHF 100 each,
+  their CHF 500 value plus CHF 100 coupon leaves a 40% loss.
+- Page 243 prints “down 255%”. Page 244 gives 95% redemption and a fall
+  five points beyond the 20% buffer. The formula implies a 25% fall
+  (100% + 20% − 25% = 95%). Deducting only the excess 5% after adding
+  the buffer, as the parenthesis on p. 244 suggests, would give 115%.
 
 ## Footnotes
 

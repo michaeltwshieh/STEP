@@ -588,6 +588,24 @@ By the end if this module you should be able to:
 ### PDF page 90
 
 12. (i) How do issuers of CP find lenders? (ii) How does a modest net worth retail investor typically invest in the money markets? (iii) How does a sophisticated or high net worth investor typically invest in the money markets?
+<!-- VERIFIED_LAYOUT_TRANSCRIPTIONS_V1 -->
+## Verified layout transcriptions
+
+### Treasury bill discount and yield (Course Manual PDF pp. 81–83)
+
+- Page 81 uses a one-year bill priced at 97 per 100 face value. The discount
+  is 3% of face value. Yield on the amount invested = (100 − 97) ÷ 97 × 100
+  = 3.093% p.a. to three decimal places.
+- Task 3B on p. 83 gives price per 100 = 100 − (k × n ÷ 360). Here n is
+  days to maturity and k is the quoted discount in percentage points.
+  The task also describes k as 100 less the ‘Asked’ price. Check the quote
+  convention before converting. Use a supplied annual discount directly
+  and keep it distinct from the annualised yield in the sixth column.
+
+### Short-term ratings (Course Manual PDF p. 84)
+
+The commercial paper passage refers to Appendix 3. The short-term securities
+table is in Appendix 2, Appendices PDF p. 7. Appendix 3, p. 9 covers bonds.
 
 ## Footnotes
 

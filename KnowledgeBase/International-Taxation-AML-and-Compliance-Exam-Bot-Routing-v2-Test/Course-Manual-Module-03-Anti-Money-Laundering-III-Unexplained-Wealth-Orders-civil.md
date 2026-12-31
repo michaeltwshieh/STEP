@@ -145,6 +145,8 @@ If the person to whom the UWO is directed fails to comply then it does not affec
 ownership interest in the property per se. Instead, it gives rise to a legal presumption
 that the identified property is recoverable property for the purposes of civil forfeiture
 
+> **Editorial check · PDF p. 69** For the UK UWO, keep the £50,000 minimum, respondent categories and grounds in §1.3 separate. Section 1.4 runs on to PDF p. 70. Non-compliance creates a presumption, with a separate forfeiture application. See §1.5 for recognition abroad.
+
 ### PDF page 70
 
 under Pt 5 of the POCA. In other words, the NCA, or any of the other Enforcement

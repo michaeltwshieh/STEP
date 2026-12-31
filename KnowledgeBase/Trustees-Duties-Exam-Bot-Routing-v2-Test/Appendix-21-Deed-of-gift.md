@@ -60,3 +60,23 @@ Description of the Property
 [Transferor's name and address] (the ' Transferor)
 
 [Transferee's name and address] (the ' Transferee ')
+<!-- VERIFIED_LAYOUT_TRANSCRIPTIONS_V1 -->
+## Verified layout transcriptions
+
+### Deed schedule and bill of sale (Appendices PDF pp. 143–144)
+
+**Restored reading order.** The deed on p. 143 has recitals A–C, clauses
+1–4 and an abbreviated execution ending. Its Schedule, “Description of the
+Property”, is at the top of p. 144. A distinct short form follows in this order.
+
+1. BILL OF SALE
+2. DATE
+3. PARTIES — transferor's name and address, then transferee's name and address
+4. RECITALS — “As above in Deed of Gift”
+5. THIS BILL OF SALE WITNESSES — “Operative provisions same as Deed of Gift, above.”
+6. “IN WITNESS, etc.”
+
+Page 144 incorporates the deed by reference. It supplies no expanded
+execution block. Page 143 clause 1 acknowledges valuable consideration
+while clause 3(a) refers to transfer as a gift. Preserve the printed
+distinction and flag any conflict with the transaction facts.

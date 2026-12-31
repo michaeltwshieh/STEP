@@ -377,6 +377,8 @@ management many commentators have been influenced by similar concepts used
 in domestic tax law residence rules, such as central management and control and
 place of management.
 
+> **Editorial check · PDF p. 128** Read the quoted Article 4(3) with PDF p. 129 and footnote 121. The module allows treaty parties to agree a different test and recognises unresolved dual residence. Check the treaty facts before applying the quoted wording.
+
 ### PDF page 129
 
 It should also be remembered that the OECD Convention is not binding on the parties

@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import re
 import sys
 from dataclasses import dataclass
@@ -26,18 +27,16 @@ EXAM_CODE = "CLI34"
 SUBJECT = "Trustees' Duties — Investment and Management of the Trust Fund"
 REPORT_VERSION = "route-plan-validation-report-v1"
 SUCCESS_DISPOSITIONS = {"used - outcome", "used - content", "supported"}
+GAP_DISPOSITIONS = {"input gap", "materials gap", "materials do not resolve"}
+OPTION_VERDICTS = {"supported", "refuted", "partly true but not best", "materials do not resolve"}
+NON_ACTORS = {"trust", "purpose_trust", "security", "property", "chattel"}
 INCLUDED_STATUSES = {"produced", "placeholder"}
-# A corporate trustee, foundation council or other corporate fiduciary may be the
-# actor signing the operative trust/foundation document.  Corporate member and
-# corporate director roles remain supported for underlying corporate structures,
-# but they are the only roles that require a distinct upstream authority instrument
-# in this contract.
-# A corporate trustee's own board/trustee resolution may supply authority for the
-# trust act; requiring another synthetic upstream row would duplicate the act.
-CORPORATE_UPSTREAM_CAPACITIES = {"corporate_member", "corporate_director"}
 INVARIANT_CODES = (
     "NONEMPTY_PLAN",
     "FACT_CLAIM_DISPOSITIONS",
+    "CLAIM_EVIDENCE",
+    "CALCULATION_EVIDENCE",
+    "SOURCE_PINPOINT",
     "CLASSIFICATION_SUPPORT",
     "ENTITY_CARDINALITY_SUPPORT",
     "ENTITY_CAPACITY",
@@ -47,10 +46,8 @@ INVARIANT_CODES = (
     "FORBIDDEN_SOURCE_ACCESS",
     "RELATIONSHIP_SELECTION",
     "BRANCH_DECIDING_FACT",
-    "CORPORATE_ACTOR_AUTHORITY",
+    "DOCUMENT_AUTHORITY",
     "DOCUMENT_COUNT_RECONCILIATION",
-    "ACTION_NOTICE_COMPONENTS",
-    "COMPLEX_TRANSACTION_DOCUMENTS",
     "MATERIALS_GAP_PRESERVATION",
     "FINAL_ROUTE_TRACE",
     "RENDER_GATE",
@@ -58,13 +55,13 @@ INVARIANT_CODES = (
 
 CLASSIFICATION_FIELDS = (
     "jurisdiction_factors",
-    "trust_architecture",
+    "investment_context",
     "actor_capacities",
-    "power_characteristics",
+    "mandate_and_constraints",
     "relationships",
     "lifecycle_stages",
-    "governing_instruments",
-    "standing",
+    "price_and_period",
+    "risk_and_return",
 )
 COURSE_NAMESPACES = {"course_manual", "course_appendix"}
 
@@ -89,6 +86,7 @@ class Collector:
     def __init__(self) -> None:
         self.issues: list[Issue] = []
         self.failed_invariants: set[str] = set()
+        self.mcq_blocker: str | None = None
 
     def add(self, invariant: str, path: str, message: str) -> None:
         self.failed_invariants.add(invariant)
@@ -158,7 +156,7 @@ def schema_walk(
     for subrule in rule.get("allOf", []):
         schema_walk(value, subrule, schema_root, path, collector)
 
-    if "const" in rule and value != rule["const"]:
+    if "const" in rule and (value != rule["const"] or type(value) is not type(rule["const"])):
         collector.schema(path, f"must equal {rule['const']!r}")
     if "enum" in rule and value not in rule["enum"]:
         collector.schema(path, f"must be one of {rule['enum']!r}")
@@ -205,6 +203,8 @@ def schema_walk(
             collector.schema(path, f"string does not match pattern {rule['pattern']!r}")
 
     if isinstance(value, (int, float)) and not isinstance(value, bool):
+        if isinstance(value, float) and not math.isfinite(value):
+            collector.schema(path, "number must be finite")
         if "minimum" in rule and value < rule["minimum"]:
             collector.schema(path, f"value is below minimum {rule['minimum']}")
 
@@ -239,22 +239,345 @@ def reference_ids(
 
 def is_safe_relative_path(value: str) -> bool:
     path = PurePosixPath(value)
-    return bool(value) and not path.is_absolute() and ".." not in path.parts
+    return (
+        bool(path.parts) and not path.is_absolute() and ".." not in path.parts
+        and path.as_posix() == value and "\\" not in value and "\x00" not in value
+    )
 
 
 def load_source_manifest(source_root: Path, collector: Collector) -> dict[str, str]:
     manifest_path = source_root / "SOURCE-MANIFEST.json"
     try:
+        if manifest_path.is_symlink():
+            raise ValueError("source manifest cannot be a symlink")
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if not isinstance(manifest, dict):
+            raise ValueError("source manifest must be an object")
         if manifest.get("exam_code") != EXAM_CODE:
             raise ValueError(f"expected source manifest for {EXAM_CODE}")
         files = manifest["files"]
         if not isinstance(files, dict) or not all(isinstance(key, str) and isinstance(value, str) for key, value in files.items()):
             raise ValueError("files must map paths to SHA-256 strings")
+        bundle = sha256_bytes(json.dumps(files, sort_keys=True, separators=(",", ":")).encode())
+        if bundle != manifest.get("bundle_sha256"):
+            raise ValueError("source manifest bundle hash mismatch")
         return files
     except (OSError, UnicodeError, json.JSONDecodeError, KeyError, ValueError) as error:
         collector.add("SOURCE_FILE_INTEGRITY", "/source_access", f"cannot load SOURCE-MANIFEST.json: {error}")
         return {}
+
+
+def course_pinpoint_matches(text: str, source: dict[str, Any]) -> bool:
+    """Match a literal heading or excerpt, including separately collected footnotes."""
+    def normal(value: str) -> str:
+        return " ".join(value.casefold().split())
+
+    # An editorial warning can direct a check but is not the source passage.
+    text = re.sub(r"(?m)^> \*\*Editorial check · PDF p\. .*$", "", text)
+    wanted = normal(source["pinpoint"])
+    if not any(ch.isalnum() for ch in wanted):
+        return False
+    # A short quote is valid, but 2.1 must not match 12.1 or 3.2.1,
+    # and 25% must not match 125%. Preserve punctuation in quoted passages.
+    left = r"(?<!\w)" if wanted[0].isalnum() else ""
+    right = r"(?!\w)" if wanted[-1].isalnum() else ""
+    if wanted[0].isdigit():
+        left += r"(?<!\d[.,])"
+    if wanted[-1].isdigit():
+        right += r"(?![.,]\d)"
+    needle = re.compile(left + re.escape(wanted) + right)
+
+    def contains(passage: str) -> bool:
+        return needle.search(normal(passage)) is not None
+
+    page = source.get("pdf_page")
+    if page is None:
+        return contains(text)
+
+    body, _, notes = text.partition("\n## Footnotes\n")
+    # The syllabus puts module titles immediately before the first page marker.
+    body = re.sub(r"(?m)^(## Module [^\n]+)\n+(### Syllabus PDF page \d+)$", r"\2\n\1", body)
+    parts = re.split(r"(?m)^## (?:Verified layout transcription[s]?|Ratio formulae with the fraction bars restored)[ \t]*$", body)
+    sections = re.split(r"(?m)^### (?:Syllabus )?PDF page (\d+)[ \t]*$", parts[0])
+    for number, passage in zip(sections[1::2], sections[2::2]):
+        if int(number) == page and contains(passage):
+            return True
+    # Appended layouts belong to the pages in their own headings, never by
+    # default to the last page of the body. A range asserts block membership.
+    for layout in parts[1:]:
+        for block in re.split(r"(?m)(?=^### )", layout):
+            heading = block.strip().partition("\n")[0]
+            pages = re.search(r"\bPDF pp?\. ([\d, –-]+)\)", heading)
+            if pages and contains(block):
+                for start, end in re.findall(r"(\d+)(?:\s*[–-]\s*(\d+))?", pages[1]):
+                    if int(start) <= page <= int(end or start):
+                        return True
+            if not pages and any(
+                re.match(rf"^\|\s*{page}\s*\|", row) and contains(row)
+                for row in block.splitlines()
+            ):
+                return True
+    return any(
+        f"*(PDF p. {page})*" in note and contains(note)
+        for note in notes.splitlines()
+    )
+
+
+def is_placeholder(text: str) -> bool:
+    """Recognise explicit blanks without mistaking bracketed arithmetic for missing data."""
+    return bool(re.fullmatch(
+        r"(?:\[[^\d\]]*\]|<[^>]*>|_+|[-–—.]+|\?+|TBC|TBD|TODO|unknown|missing|placeholder|to be (?:confirmed|supplied|determined))",
+        text.strip(), re.IGNORECASE,
+    ))
+
+
+def is_substantive(route: dict[str, Any]) -> bool:
+    source = route["source"]
+    return (route["verdict"] == "incorporated" and source["namespace"] in COURSE_NAMESPACES
+            and source["path"] != "Syllabus.md" and route["deliverable_scope"] != "background/check only")
+
+
+def validate_evidence(
+    plan: dict[str, Any],
+    claims: dict[str, dict[str, Any]],
+    routes: dict[str, dict[str, Any]],
+    collector: Collector,
+) -> None:
+    """Check source links and declared workings, not the substance or arithmetic."""
+    unit = plan["answer_unit"]
+    rendering = plan["render_authorization"]["decision"] != "do_not_render"
+    incorporated = {key for key, row in routes.items() if row["verdict"] == "incorporated"}
+    substantive = {key for key, row in routes.items() if is_substantive(row)}
+    if rendering:
+        if not any(routes[key]["source"]["namespace"] == "exam_question" for key in incorporated):
+            collector.add("CLAIM_EVIDENCE", "/routes", "a rendered unit needs its incorporated exam question")
+        if not any(row["disposition"] in SUCCESS_DISPOSITIONS | {"refuted"} for row in claims.values()):
+            collector.add("CLAIM_EVIDENCE", "/claims", "no substantive claim to render")
+
+    for claim_id, claim in claims.items():
+        ids = claim.get("route_ids", [])
+        path = f"/claims/{claim_id}/route_ids"
+        reference_ids(ids, routes, "CLAIM_EVIDENCE", path, collector)
+        if claim["disposition"] in GAP_DISPOSITIONS:
+            continue
+        if set(ids) - incorporated:
+            collector.add("CLAIM_EVIDENCE", path, "a resolved claim cannot rely on discarded or conditional routes")
+        if rendering and not substantive.intersection(ids):
+            collector.add("CLAIM_EVIDENCE", path, "a resolved claim needs an incorporated manual or appendix passage")
+
+    calculations = index_unique(plan.get("calculations", []), "/calculations", collector)
+    # Match instructions, not a passing mention such as "explain how to calculate".
+    command = re.compile(
+        r"(?:^|[,;:.]\s*|\b(?:and|then)\s+)(?:please\s+)?"
+        r"(?:calculate|compute|show\s+(?:your\s+|the\s+)?(?:workings?|calculations?))\b",
+        re.IGNORECASE,
+    )
+    needs_calculation = unit.get("calculation_required") or any(
+        command.search(text.strip()) for text in [unit["command_word"], *unit["requested_deliverables"]]
+    )
+    if rendering and not unit["calculation_required"] and (needs_calculation or calculations):
+        collector.add("CALCULATION_EVIDENCE", "/answer_unit/calculation_required",
+                      "a calculation instruction or declared workings require the calculation flag")
+    if rendering and needs_calculation and not calculations:
+        collector.add("CALCULATION_EVIDENCE", "/calculations", "requested calculation is missing its workings")
+    for calculation_id, row in calculations.items():
+        ids = set(row["route_ids"])
+        unfinished = any(is_placeholder(row[field]) for field in
+                         ("inputs", "formula", "substitution", "units", "rounding", "result", "independent_check"))
+        if unfinished and not row.get("unresolved"):
+            collector.add("CALCULATION_EVIDENCE", f"/calculations/{calculation_id}",
+                          "an unfilled calculation must be marked unresolved and linked to a gap")
+        if ids - incorporated or not ids.intersection(substantive):
+            collector.add("CALCULATION_EVIDENCE", f"/calculations/{calculation_id}/route_ids",
+                          "workings need an incorporated manual or appendix and only incorporated routes")
+
+
+def option_truth(parts: list[str], logic: str) -> str:
+    """Evaluate the declared connective, without treating missing evidence as falsity."""
+    true = parts.count("supported")
+    false = parts.count("refuted")
+    unknown = len(parts) - true - false
+    if logic == "all":
+        if false:
+            return "refuted"
+        result = True
+    elif logic in {"any", "neither"}:
+        if true:
+            return "supported" if logic == "any" else "refuted"
+        result = logic == "neither"
+    else:  # exactly_one
+        if true > 1:
+            return "refuted"
+        result = true == 1
+    if unknown:
+        return "materials do not resolve"
+    return "supported" if result else "refuted"
+
+
+def validate_option_verdicts(
+    unit: dict[str, Any],
+    claims: dict[str, dict[str, Any]],
+    subclaims: dict[str, list[str]],
+    conclusions: dict[str, list[str]],
+    collector: Collector,
+    *,
+    has_blocker: bool,
+) -> None:
+    """Apply stem polarity only after checking each option on its own terms."""
+    verdicts = {}
+    polarity = unit["polarity"]
+    for option in unit["mcq_options"]:
+        if len(conclusions.get(option, [])) != 1 or not subclaims.get(option):
+            continue
+        row_id = conclusions[option][0]
+        row = claims[row_id]
+        path = f"/claims/{row_id}"
+        verdict = row["disposition"]
+        verdicts[option] = verdict
+        parts = [claims[key]["disposition"] for key in subclaims[option]]
+        if len(parts) > 1 and "logic" not in row:
+            collector.add("FACT_CLAIM_DISPOSITIONS", path, "state the logic joining multiple option subclaims")
+        if "partly true but not best" in parts:
+            collector.add("FACT_CLAIM_DISPOSITIONS", path, "rank whole options, not individual subclaims")
+        expected = option_truth(parts, row.get("logic", "all"))
+        if verdict == "partly true but not best":
+            if polarity != "best" or expected != "supported" or not row.get("ranking_reason"):
+                collector.add("FACT_CLAIM_DISPOSITIONS", path,
+                              "a lower-ranked true alternative needs a best-answer stem and a specific comparison")
+        elif verdict != expected:
+            collector.add("FACT_CLAIM_DISPOSITIONS", path,
+                          f"option conclusion contradicts the combined subclaims (expected {expected})")
+        if "ranking_reason" in row and verdict != "partly true but not best":
+            collector.add("FACT_CLAIM_DISPOSITIONS", path, "ranking_reason is only for a lower-ranked true alternative")
+
+    selected = unit["selected_option"]
+    target = unit.get("target_verdict")
+    if polarity == "other" and target is None:
+        collector.add("FACT_CLAIM_DISPOSITIONS", "/answer_unit/target_verdict", "other polarity needs an explicit target verdict")
+    elif polarity in {"correct", "best", "incorrect"}:
+        expected = "refuted" if polarity == "incorrect" else "supported"
+        if target is not None and target != expected:
+            collector.add("FACT_CLAIM_DISPOSITIONS", "/answer_unit/target_verdict", "target contradicts the stem polarity")
+        target = expected
+    else:
+        target = target or "refuted"
+    winners = {opt for opt, verdict in verdicts.items() if verdict == target}
+    unresolved = "materials do not resolve" in verdicts.values()
+    if selected is None:
+        if unresolved:
+            collector.mcq_blocker = "unresolved evidence"
+        elif not winners:
+            collector.mcq_blocker = "no matching option"
+        elif len(winners) > 1:
+            collector.mcq_blocker = "multiple matching options"
+        else:
+            collector.mcq_blocker = "recorded gap"
+        if len(winners) == 1 and not unresolved and not has_blocker:
+            collector.add("FACT_CLAIM_DISPOSITIONS", "/answer_unit/selected_option",
+                          "one option qualifies: identify a genuine blocker or reconcile the verdicts")
+    elif winners != {selected} or unresolved:
+        collector.add("FACT_CLAIM_DISPOSITIONS", "/answer_unit/selected_option",
+                      "the declared verdicts must identify exactly one winner consistent with the stem")
+
+
+def validate_documents(plan: dict[str, Any], routes: dict[str, dict[str, Any]],
+                       entities: dict[str, dict[str, Any]], gaps: dict[str, dict[str, Any]],
+                       collector: Collector) -> tuple[set[str], dict[str, dict[str, Any]]]:
+    """Check only deliverables requested for this unit and their actual evidence."""
+    path = "/requested_document_chain"
+    chain = plan.get("requested_document_chain")
+    drafting = plan["answer_unit"]["mode"] == "DRAFTING"
+    rendering = plan["render_authorization"]["decision"] != "do_not_render"
+    if not chain:
+        if drafting and rendering:
+            collector.add("DOCUMENT_COUNT_RECONCILIATION", path, "a rendered draft needs its recorded deliverables")
+        return set(), {}
+    instruments = index_unique(chain["instruments"], path + "/instruments", collector)
+    if not drafting and (chain["required"] or instruments):
+        collector.add("DOCUMENT_COUNT_RECONCILIATION", path, "use a separate drafting unit for operational documents")
+    if drafting and rendering and (not chain["required"] or not instruments):
+        collector.add("DOCUMENT_COUNT_RECONCILIATION", path, "a rendered draft needs its requested document")
+    fields: dict[str, dict[str, Any]] = {}
+    counts = dict(instruments=len(instruments), operative_components=0, attachments=0,
+                  records_filings=0, execution_blocks=0)
+    sequences: set[int] = set()
+    for key, doc in instruments.items():
+        loc = f"{path}/instruments/{key}"
+        if doc["sequence"] in sequences:
+            collector.add("DOCUMENT_COUNT_RECONCILIATION", loc, "duplicate document sequence")
+        sequences.add(doc["sequence"])
+        source_ids = doc["route_ids"]
+        reference_ids(source_ids, routes, "CLAIM_EVIDENCE", loc + "/route_ids", collector)
+        sources = [routes[s] for s in source_ids if s in routes]
+        if any(row["verdict"] != "incorporated" for row in sources) or (
+            rendering and not any(is_substantive(row) for row in sources)
+        ):
+            collector.add("CLAIM_EVIDENCE", loc, "cite incorporated drafting guidance or the selected specimen")
+        if doc["actor_id"] is not None:
+            check_actor(doc["actor_id"], entities, loc, collector)
+        for name in ("operative_components", "attachments", "records_filings", "execution_blocks"):
+            for item in doc[name]:
+                item_loc = f"{loc}/{name}/{item['id']}"
+                if item["id"] in fields:
+                    collector.add("DOCUMENT_COUNT_RECONCILIATION", item_loc, "duplicate document field id")
+                fields[item["id"]] = item
+                validate_gap_backing(item, item_loc, gaps, collector)
+                if item["status"] in INCLUDED_STATUSES:
+                    counts[name] += 1
+        if rendering and not any(item["status"] in INCLUDED_STATUSES for item in doc["operative_components"]):
+            collector.add("DOCUMENT_COUNT_RECONCILIATION", loc, "a receipt, signature or attachment alone is not substantive content")
+        blocks = doc["execution_blocks"]
+        if blocks and (not doc["actor_id"] or doc["actor_id"] not in {block["actor_id"] for block in blocks}):
+            collector.add("DOCUMENT_AUTHORITY", loc, "identify the primary party among the execution blocks")
+        if doc["execution_required"] != bool(blocks) or (doc["kind"] == "clause" and blocks):
+            collector.add("DOCUMENT_COUNT_RECONCILIATION", loc, "execution must match the requested scope")
+        for block in blocks:
+            block_loc = loc + "/execution_blocks/" + block["id"]
+            actor = check_actor(block["actor_id"], entities, block_loc, collector)
+            signers = block["signatories"]
+            for number in actor.get("cardinalities", []):
+                if number["kind"] == "signatories" and number["count"] is not None and number["count"] != len(signers):
+                    collector.add("DOCUMENT_AUTHORITY", block_loc, "signer count differs from the stated requirement for this party")
+            for signer in signers:
+                if is_placeholder(signer["name_or_placeholder"]) and not signer["is_placeholder"]:
+                    collector.add("DOCUMENT_AUTHORITY", block_loc, "mark the missing signatory explicitly")
+                if signer["is_placeholder"] and not block["unresolved"]:
+                    collector.add("MATERIALS_GAP_PRESERVATION", block_loc, "a signatory placeholder needs an execution gap")
+                for rid in signer.get("authority_route_ids", []):
+                    if routes.get(rid, {}).get("verdict") != "incorporated":
+                        collector.add("DOCUMENT_AUTHORITY", block_loc, "signing authority must reference an incorporated passage or exhibit")
+        if rendering and doc.get("scope", "complete") == "complete":
+            # Specimen checks apply only to the requested complete instrument.
+            names = {row["source"]["path"].split("-")[1] for row in sources
+                     if row["source"]["namespace"] == "course_appendix" and row["source"]["path"].startswith("Appendix-")}
+            if doc["kind"] == "investment_policy_statement":
+                if not names.intersection({"22", "22A"}) or not blocks:
+                    collector.add("DOCUMENT_COUNT_RECONCILIATION", loc, "cite the selected policy and include its execution")
+                if "22A" in names:
+                    groups = [set(entities.get(b["actor_id"], {}).get("capacities", [])) for b in blocks]
+                    if not any(i != j and trustee & {"trustee", "corporate_trustee"} and "investment_manager" in manager
+                               for i, trustee in enumerate(groups) for j, manager in enumerate(groups)):
+                        collector.add("DOCUMENT_AUTHORITY", loc, "Appendix 22A p. 151 requires separate trustee and manager execution")
+            if doc["kind"] == "agreement" and names.intersection({"10", "20"}) and len(blocks) < 2:
+                collector.add("DOCUMENT_COUNT_RECONCILIATION", loc, "the selected two-party specimen contains two signature blocks")
+            if doc["kind"] in {"bill_of_sale", "deed_of_gift", "deed_of_release"}:
+                label = "19" if doc["kind"] == "deed_of_release" else "21"
+                if label not in names or not blocks:
+                    collector.add("DOCUMENT_COUNT_RECONCILIATION", loc, f"check Appendix {label} and preserve its execution wording")
+    if chain["expected_counts"] != chain["actual_counts"] or chain["actual_counts"] != counts:
+        collector.add("DOCUMENT_COUNT_RECONCILIATION", path,
+                      f"reconcile expected and actual document counts with included content: {counts}")
+    return set(instruments), fields
+
+
+def check_actor(actor_id: str, entities: dict[str, dict[str, Any]], path: str,
+                collector: Collector) -> dict[str, Any]:
+    actor = entities.get(actor_id, {})
+    if not actor:
+        collector.add("DOCUMENT_AUTHORITY", path, "document actor must be recorded in this unit")
+    elif actor["entity_type"] in NON_ACTORS or set(actor["capacities"]) & NON_ACTORS:
+        collector.add("ENTITY_CAPACITY", path, "identify the responsible party, not an asset or arrangement")
+    return actor
 
 
 def validate_invariants(plan: dict[str, Any], collector: Collector, source_root: Path) -> None:
@@ -267,24 +590,42 @@ def validate_invariants(plan: dict[str, Any], collector: Collector, source_root:
     gaps = index_unique(plan.get("materials_gaps", []), "/materials_gaps", collector)
     trace = index_unique(plan.get("final_trace", []), "/final_trace", collector)
 
-    if not facts or not routes or not entities:
+    authorization = plan["render_authorization"]
+    rendering = authorization["decision"] != "do_not_render"
+    incomplete = not authorization["input_complete"] and not rendering
+    if not facts or not routes:
         collector.add(
             "NONEMPTY_PLAN",
             "",
-            "RoutePlan must contain at least one fact, entity and candidate route",
+            "RoutePlan must contain at least one fact and candidate route",
         )
-    for field in CLASSIFICATION_FIELDS:
-        if not plan.get(field):
-            collector.add("NONEMPTY_PLAN", f"/{field}", "mandatory classification array is empty")
 
-    # Every material fact and every MCQ option is represented by exactly one scalar disposition.
+    # A fact marked as used needs a visible effect somewhere in this unit.
+    linked_facts = {
+        fact_id for field in (*CLASSIFICATION_FIELDS, "route_relationship_sets", "routes")
+        for row in plan.get(field, []) for fact_id in row["deciding_fact_ids"]
+    }
+    linked_facts.update(fact_id for route in routes.values() for fact_id in route["triggering_fact_ids"])
+    linked_facts.update(
+        fact_id for entity in entities.values() for count in entity["cardinalities"]
+        for fact_id in count["fact_ids"]
+    )
     for fact_id, fact in facts.items():
-        if fact.get("material") and not isinstance(fact.get("disposition"), str):
-            collector.add("FACT_CLAIM_DISPOSITIONS", f"/facts/{fact_id}", "material fact lacks one disposition")
+        if fact["subject_id"] is not None and fact["subject_id"] not in entities:
+            collector.add("FACT_CLAIM_DISPOSITIONS", f"/facts/{fact_id}/subject_id", "subject must be an entity id or null")
+        if rendering and fact["material"] and fact["disposition"] in SUCCESS_DISPOSITIONS and fact_id not in linked_facts:
+            collector.add("FACT_CLAIM_DISPOSITIONS", f"/facts/{fact_id}", "material fact marked as used has no classification, count or route")
     answer_unit = plan.get("answer_unit", {})
     option_subclaims: dict[str, list[str]] = {}
     option_conclusions: dict[str, list[str]] = {}
     for claim_id, claim in claims.items():
+        is_option = claim["kind"] in {"mcq_subclaim", "mcq_option_conclusion"}
+        if claim["kind"] != "mcq_option_conclusion" and ("logic" in claim or "ranking_reason" in claim):
+            collector.add("FACT_CLAIM_DISPOSITIONS", f"/claims/{claim_id}", "option logic and ranking belong on the conclusion")
+        if is_option != (claim["option"] is not None):
+            collector.add("FACT_CLAIM_DISPOSITIONS", f"/claims/{claim_id}/option", "only MCQ claims take an option letter")
+        if is_option and claim["disposition"] not in OPTION_VERDICTS and not (incomplete and claim["disposition"] == "input gap"):
+            collector.add("FACT_CLAIM_DISPOSITIONS", f"/claims/{claim_id}/disposition", "MCQ claims require option verdicts")
         if claim.get("kind") == "mcq_subclaim":
             option_subclaims.setdefault(str(claim.get("option")), []).append(claim_id)
         elif claim.get("kind") == "mcq_option_conclusion":
@@ -295,10 +636,12 @@ def validate_invariants(plan: dict[str, Any], collector: Collector, source_root:
         closest = answer_unit.get("closest_options", [])
         authorization = plan.get("render_authorization", {})
         unresolved_mcq = selected is None
-        if not options:
-            collector.add("FACT_CLAIM_DISPOSITIONS", "/answer_unit/mcq_options", "MCQ must declare options")
+        if len(options) < 2 and not incomplete:
+            collector.add("FACT_CLAIM_DISPOSITIONS", "/answer_unit/mcq_options", "a complete MCQ needs at least two options")
+        if not rendering and not unresolved_mcq:
+            collector.add("FACT_CLAIM_DISPOSITIONS", "/answer_unit/selected_option", "a blocked MCQ must leave its letter null")
         if unresolved_mcq:
-            if authorization.get("decision") != "do_not_render" or authorization.get("materials_outcome") != "materials do not resolve":
+            if rendering or (not incomplete and authorization["materials_outcome"] != "materials do not resolve"):
                 collector.add("FACT_CLAIM_DISPOSITIONS", "/answer_unit/selected_option", "null selected option is allowed only for a do-not-render, materials-do-not-resolve MCQ")
             if closest and (len(closest) != 2 or any(option not in options for option in closest)):
                 collector.add("FACT_CLAIM_DISPOSITIONS", "/answer_unit/closest_options", "unresolved MCQ closest options must be empty or two declared options")
@@ -309,9 +652,9 @@ def validate_invariants(plan: dict[str, Any], collector: Collector, source_root:
                 collector.add("FACT_CLAIM_DISPOSITIONS", "/answer_unit/closest_options", "resolved MCQ must identify two distinct declared closest options")
             elif selected not in closest:
                 collector.add("FACT_CLAIM_DISPOSITIONS", "/answer_unit/closest_options", "closest options must include the selected answer")
-        if answer_unit.get("polarity") is None:
+        if answer_unit.get("polarity") is None and not incomplete:
             collector.add("FACT_CLAIM_DISPOSITIONS", "/answer_unit/polarity", "MCQ must record its exact polarity")
-        for option in options:
+        for option in ([] if incomplete else options):
             subclaims = option_subclaims.get(option, [])
             conclusions = option_conclusions.get(option, [])
             if not subclaims:
@@ -326,6 +669,11 @@ def validate_invariants(plan: dict[str, Any], collector: Collector, source_root:
                     "/claims",
                     f"MCQ option {option!r} must have exactly one option conclusion; found {len(conclusions)}",
                 )
+        if incomplete:
+            collector.mcq_blocker = "incomplete input"
+        else:
+            validate_option_verdicts(answer_unit, claims, option_subclaims, option_conclusions,
+                                     collector, has_blocker=bool(gaps))
         extras = sorted((set(option_subclaims) | set(option_conclusions)) - set(options))
         if extras:
             collector.add("FACT_CLAIM_DISPOSITIONS", "/claims", f"orphan MCQ option claims: {extras}")
@@ -333,6 +681,7 @@ def validate_invariants(plan: dict[str, Any], collector: Collector, source_root:
         answer_unit.get("mcq_options")
         or answer_unit.get("selected_option") is not None
         or answer_unit.get("closest_options")
+        or "target_verdict" in answer_unit
         or option_subclaims
         or option_conclusions
     ):
@@ -340,7 +689,9 @@ def validate_invariants(plan: dict[str, Any], collector: Collector, source_root:
     elif answer_unit.get("polarity") is not None:
         collector.add("FACT_CLAIM_DISPOSITIONS", "/answer_unit/polarity", "non-MCQ unit must leave polarity null")
 
-    # All eight classification arrays use the same supported lock contract.
+    validate_evidence(plan, claims, routes, collector)
+
+    # Validate only the classifications that affect this unit.
     classification_ids: set[str] = set()
     for name in CLASSIFICATION_FIELDS:
         for index, lock in enumerate(plan.get(name, [])):
@@ -368,22 +719,15 @@ def validate_invariants(plan: dict[str, Any], collector: Collector, source_root:
     # Exact role counts are supported only by typed facts for the same entity/value.
     for entity_id, entity in entities.items():
         entity_type = entity.get("entity_type")
-        capacities = set(entity.get("capacities", []))
-        impossible = (
-            (entity_type == "trust" and capacities != {"trust"})
-            or (entity_type == "purpose_trust" and capacities != {"purpose_trust"})
-            or (
-                entity_type == "foundation"
-                and (
-                    "foundation" not in capacities
-                    or bool(capacities & {"trust", "purpose_trust", "corporate_trustee", "corporate_councillor", "corporate_member", "corporate_director"})
-                )
-            )
-            or (entity_type == "human" and bool(capacities & {"trust", "purpose_trust", "foundation", "corporate_trustee", "corporate_councillor", "corporate_member", "corporate_director"}))
-            or (entity_type == "corporate" and bool(capacities & {"trust", "purpose_trust", "foundation"}))
-        )
-        if impossible or not capacities:
-            collector.add("ENTITY_CAPACITY", f"/entities/{entity_id}", "entity type and asserted capacities are incompatible")
+        capacities = set(entity["capacities"])
+        if entity_type in NON_ACTORS and entity_type not in capacities:
+            collector.add("ENTITY_CAPACITY", f"/entities/{entity_id}", "identify the asset or arrangement in its own capacity")
+        if entity_type not in NON_ACTORS and capacities & NON_ACTORS:
+            collector.add("ENTITY_CAPACITY", f"/entities/{entity_id}", "a person and the asset or arrangement must be separate entities")
+        if entity_type == "human" and capacities & {"corporate_trustee", "company", "partnership", "investment_fund"}:
+            collector.add("ENTITY_CAPACITY", f"/entities/{entity_id}", "a human cannot hold an organisational capacity")
+        if entity_type in NON_ACTORS and capacities != {entity_type}:
+            collector.add("ENTITY_CAPACITY", f"/entities/{entity_id}", "do not assign personal roles to assets or arrangements")
         seen_kinds: set[str] = set()
         for index, cardinality in enumerate(entity.get("cardinalities", [])):
             path = f"/entities/{entity_id}/cardinalities/{index}"
@@ -398,7 +742,7 @@ def validate_invariants(plan: dict[str, Any], collector: Collector, source_root:
                 collector.add("ENTITY_CARDINALITY_SUPPORT", f"{path}/count", "exact cardinality lacks a supplied fact")
             for fact_id in fact_ids:
                 fact = facts.get(fact_id, {})
-                if fact.get("kind") != "cardinality" or fact.get("subject_id") != entity_id or fact.get("value") != count or fact.get("disposition") not in SUCCESS_DISPOSITIONS:
+                if fact.get("kind") != "cardinality" or fact.get("subject_id") != entity_id or type(fact.get("value")) is not type(count) or fact.get("value") != count or fact.get("disposition") not in SUCCESS_DISPOSITIONS:
                     collector.add("ENTITY_CARDINALITY_SUPPORT", f"{path}/fact_ids", f"fact {fact_id!r} does not support this entity cardinality")
 
     # Namespace lists are authoritative, and all route/access paths must be safe and listed.
@@ -440,6 +784,18 @@ def validate_invariants(plan: dict[str, Any], collector: Collector, source_root:
             "/source_access/allowlist_sha256",
             "frozen allowlist hash does not match the declared allowlist",
         )
+    prohibited = set(access["forbidden_paths"]) | set(access["prior_answer_paths"])
+    prohibited.update(route["source"]["path"] for route in routes.values() if route["verdict"] == "forbidden")
+    blocked = {item.casefold() for item in prohibited}
+    excluded = re.compile(r"Course[- ]Manual[- ]Self[- ]Assessment[- ]Answers|Appendices\.|Course Manual\.", re.IGNORECASE)
+    for list_name, entries in (("allowlist", allowlist), ("actual_open", actual_open)):
+        for index, entry in enumerate(entries):
+            relative = entry["path"]
+            if relative.casefold() in blocked or excluded.match(PurePosixPath(relative).name):
+                blocked.add(relative.casefold())
+                collector.add("FORBIDDEN_SOURCE_ACCESS", f"/source_access/{list_name}/{index}",
+                              "forbidden or prior-answer file cannot be opened or converted to check-only access")
+
     allow_by_key: dict[tuple[str, str], dict[str, Any]] = {}
     for index, entry in enumerate(allowlist):
         key = (entry.get("namespace"), entry.get("path"))
@@ -451,9 +807,13 @@ def validate_invariants(plan: dict[str, Any], collector: Collector, source_root:
     open_keys: set[tuple[str, str]] = set()
     actual_by_key: dict[tuple[str, str], dict[str, Any]] = {}
     course_manifest = load_source_manifest(source_root, collector)
+    course_names = {path.casefold() for path in course_manifest}
+    course_text: dict[str, str] = {}
     for namespace in ("exam_question", "exam_attachment"):
-        if namespace_paths.get(namespace, set()).intersection(course_manifest):
-            collector.add("SOURCE_NAMESPACE", f"/namespaces/{namespace}", "course files cannot be relabelled as question files")
+        for relative in namespace_paths.get(namespace, set()):
+            if PurePosixPath(relative).name.casefold() in course_names:
+                collector.add("SOURCE_NAMESPACE", f"/namespaces/{namespace}", "course files cannot be relabelled as question files")
+                blocked.add(relative.casefold())
     for index, entry in enumerate(actual_open):
         key = (entry.get("namespace"), entry.get("path"))
         if key in open_keys:
@@ -468,27 +828,63 @@ def validate_invariants(plan: dict[str, Any], collector: Collector, source_root:
                 f"/source_access/actual_open/{index}/role",
                 "actual-open role does not match the frozen allowlist role",
             )
-        relative_path = entry.get("path")
-        if isinstance(relative_path, str) and is_safe_relative_path(relative_path):
-            file_path = source_root / relative_path
-            if file_path.is_symlink():
-                collector.add("SOURCE_FILE_INTEGRITY", f"/source_access/actual_open/{index}/path", "actual-open source cannot be a symlink")
-            elif not file_path.is_file():
-                collector.add("SOURCE_FILE_INTEGRITY", f"/source_access/actual_open/{index}/path", "actual-open path is not a real file under source root")
-            else:
-                try:
-                    file_path.resolve().relative_to(source_root.resolve())
-                except ValueError:
-                    collector.add("SOURCE_FILE_INTEGRITY", f"/source_access/actual_open/{index}/path", "actual-open source resolves outside source root")
-                actual_hash = sha256_bytes(file_path.read_bytes())
-                if entry.get("sha256") != actual_hash:
-                    collector.add("SOURCE_FILE_INTEGRITY", f"/source_access/actual_open/{index}/sha256", "declared SHA-256 does not match file bytes")
-                if entry.get("namespace") in COURSE_NAMESPACES and course_manifest.get(relative_path) != actual_hash:
-                    collector.add("SOURCE_FILE_INTEGRITY", f"/source_access/actual_open/{index}", "course source is absent from SOURCE-MANIFEST.json or its manifest hash differs")
+        relative_path = entry["path"]
+        error_path = f"/source_access/actual_open/{index}"
+        if not is_safe_relative_path(relative_path):
+            collector.add("SOURCE_FILE_INTEGRITY", error_path, "source path is not a canonical relative path")
+            continue
+        if key not in allow_by_key or relative_path.casefold() in blocked:
+            continue
+        if relative_path not in namespace_paths[entry["namespace"]]:
+            continue
+        is_course = entry["namespace"] in COURSE_NAMESPACES
+        if is_course and relative_path not in course_manifest:
+            collector.add("SOURCE_FILE_INTEGRITY", error_path, "course source is absent from SOURCE-MANIFEST.json")
+            continue
+        file_path = source_root / relative_path
+        try:
+            resolved = file_path.resolve(strict=True)
+            if resolved != source_root.resolve() / relative_path or not resolved.is_file():
+                raise ValueError("source must be a regular file without symlinks under the source root")
+            data = resolved.read_bytes()
+            actual_hash = sha256_bytes(data)
+            if entry["sha256"] != actual_hash:
+                collector.add("SOURCE_FILE_INTEGRITY", f"{error_path}/sha256", "declared SHA-256 does not match file bytes")
+            if is_course:
+                if course_manifest[relative_path] != actual_hash:
+                    collector.add("SOURCE_FILE_INTEGRITY", error_path, "course source differs from its manifest hash")
+                else:
+                    course_text[relative_path] = data.decode("utf-8")
+        except (OSError, RuntimeError, ValueError) as error:
+            collector.add("SOURCE_FILE_INTEGRITY", error_path, f"cannot verify source: {error}")
+
+    for key in sorted(allow_by_key.keys() - open_keys):
+        collector.add("SOURCE_ALLOWLIST", "/source_access/actual_open", f"missing actual-open entry {key!r}")
+
+    # Roles belong to files. A second passage in an incorporated file can be rejected.
+    verdicts_by_source: dict[tuple[str, str], set[str]] = {}
+    for route in routes.values():
+        source = route["source"]
+        verdicts_by_source.setdefault((source["namespace"], source["path"]), set()).add(route["verdict"])
+    for key, entry in allow_by_key.items():
+        verdicts = verdicts_by_source.get(key, set())
+        expected_role = ("incorporated" if "incorporated" in verdicts else
+                         "conditional" if "conditional" in verdicts else
+                         "check_only" if "checked_not_relevant" in verdicts else None)
+        if entry["role"] != expected_role:
+            collector.add("SOURCE_ALLOWLIST", "/source_access/allowlist", f"file role lacks a matching route for {key!r}")
 
     for route_id, route_item in routes.items():
         source = route_item.get("source", {})
         key = (source.get("namespace"), source.get("path"))
+        text = course_text.get(source["path"])
+        if (rendering and text is not None and route_item["verdict"] == "incorporated"
+                and source.get("pdf_page") is None and re.search(r"(?m)^### (?:Syllabus )?PDF page \d+", text)):
+            collector.add("SOURCE_PINPOINT", f"/routes/{route_id}/source/pdf_page",
+                          "incorporated course passages with page markers require a PDF position")
+        if text is not None and not course_pinpoint_matches(text, source):
+            collector.add("SOURCE_PINPOINT", f"/routes/{route_id}/source",
+                          "course pinpoint not found in the verified file or specified PDF page")
         requirement = route_item.get("requirement")
         verdict = route_item.get("verdict")
         allowed = allow_by_key.get(key)
@@ -519,7 +915,10 @@ def validate_invariants(plan: dict[str, Any], collector: Collector, source_root:
                     "incorporated route source is missing from the actual-open ledger",
                 )
             trigger_ids = route_item.get("triggering_fact_ids", [])
-            if not trigger_ids or not any(facts.get(fact_id, {}).get("disposition") in SUCCESS_DISPOSITIONS for fact_id in trigger_ids):
+            trigger_states = set(SUCCESS_DISPOSITIONS)
+            if incomplete and source["namespace"] in {"exam_question", "exam_attachment"}:
+                trigger_states.add("input gap")
+            if not trigger_ids or not any(facts.get(fact_id, {}).get("disposition") in trigger_states for fact_id in trigger_ids):
                 collector.add("SOURCE_ALLOWLIST", f"/routes/{route_id}/triggering_fact_ids", "incorporated route requires a supporting trigger fact")
         elif verdict == "conditional" and allowed is None:
             collector.add(
@@ -527,30 +926,12 @@ def validate_invariants(plan: dict[str, Any], collector: Collector, source_root:
                 f"/routes/{route_id}/source",
                 "conditional route must be represented in the frozen allowlist",
             )
-        elif verdict == "checked_not_relevant":
-            if allowed is None or opened is None or allowed.get("role") != "check_only" or opened.get("role") != "check_only":
-                collector.add("SOURCE_ALLOWLIST", f"/routes/{route_id}/source", "checked-not-relevant route requires a real check-only open")
+        elif verdict == "checked_not_relevant" and (allowed is None or opened is None):
+            collector.add("SOURCE_ALLOWLIST", f"/routes/{route_id}/source", "a checked passage requires an actual open")
 
-    prohibited = set(access.get("forbidden_paths", [])) | set(access.get("prior_answer_paths", []))
-    forbidden_route_paths = {
-        route.get("source", {}).get("path")
-        for route in routes.values()
-        if route.get("verdict") == "forbidden"
-    }
-    prohibited |= {item for item in forbidden_route_paths if isinstance(item, str)}
-    for list_name, entries in (("allowlist", allowlist), ("actual_open", actual_open)):
-        for index, entry in enumerate(entries):
-            if entry.get("path") in prohibited:
-                collector.add(
-                    "FORBIDDEN_SOURCE_ACCESS",
-                    f"/source_access/{list_name}/{index}",
-                    "forbidden or prior-answer file cannot be opened or converted to check-only access",
-                )
-
-    # A route may participate in several independent relationship sets.  Its
-    # verdict is derived from the union of selected memberships, so an unresolved
-    # set cannot contradict a separate selected prerequisite/sequence membership.
+    # A selected exclusive alternative cannot be reinstated by another group.
     route_memberships: dict[str, set[str]] = {route_id: set() for route_id in routes}
+    rejected_alternatives: set[str] = set()
     selected_routes: set[str] = set()
     unresolved_routes: set[str] = set()
     seen_set_ids: set[str] = set()
@@ -588,6 +969,8 @@ def validate_invariants(plan: dict[str, Any], collector: Collector, source_root:
             for fact_id in deciding:
                 if fact_id in facts and facts[fact_id].get("disposition") not in SUCCESS_DISPOSITIONS:
                     collector.add("BRANCH_DECIDING_FACT", path, f"relationship set relies on non-deciding fact {fact_id!r}")
+            if kind == "XOR":
+                rejected_alternatives.update(set(route_ids) - set(selected))
             selected_routes.update(selected)
         elif state == "unresolved":
             if selected:
@@ -606,6 +989,8 @@ def validate_invariants(plan: dict[str, Any], collector: Collector, source_root:
                 f"route/set membership mismatch: declared={sorted(declared)}, actual={sorted(actual)}",
             )
         verdict = route.get("verdict")
+        if route_id in rejected_alternatives and route_id in selected_routes:
+            collector.add("RELATIONSHIP_SELECTION", f"/routes/{route_id}", "a rejected exclusive alternative cannot be selected by another group")
         if route_id in selected_routes and verdict != "incorporated":
             collector.add("RELATIONSHIP_SELECTION", f"/routes/{route_id}/verdict", "route selected by a relationship set must be incorporated")
         if route_id in unresolved_routes and route_id not in selected_routes and verdict != "conditional":
@@ -613,195 +998,48 @@ def validate_invariants(plan: dict[str, Any], collector: Collector, source_root:
         if declared and verdict == "incorporated" and route_id not in selected_routes:
             collector.add("RELATIONSHIP_SELECTION", f"/routes/{route_id}/verdict", "incorporated route needs at least one selected relationship-set basis")
 
-    # Document chain: actor authority, counts, embedded notice business and
-    # complex trust/foundation bundles.
-    chain = plan.get("requested_document_chain", {})
-    instruments = index_unique(chain.get("instruments", []), "/requested_document_chain/instruments", collector)
-    sequence_seen: set[int] = set()
-    component_ids: set[str] = set()
-    attachment_ids: set[str] = set()
-    record_ids: set[str] = set()
-    execution_ids: set[str] = set()
-    for instrument_id, instrument in instruments.items():
-        sequence = instrument.get("sequence")
-        if sequence in sequence_seen:
-            collector.add("DOCUMENT_COUNT_RECONCILIATION", f"/requested_document_chain/instruments/{instrument_id}/sequence", "instrument sequence must be unique")
-        sequence_seen.add(sequence)
-        actor_id = instrument.get("actor_id")
-        if actor_id not in entities:
-            collector.add("CORPORATE_ACTOR_AUTHORITY", f"/requested_document_chain/instruments/{instrument_id}/actor_id", f"unknown actor {actor_id!r}")
-        actor = entities.get(actor_id, {})
-        if actor.get("entity_type") in {"trust", "purpose_trust"} or bool(set(actor.get("capacities", [])) & {"trust", "purpose_trust"}):
-            collector.add("ENTITY_CAPACITY", f"/requested_document_chain/instruments/{instrument_id}/actor_id", "a trust or purpose trust is not a legal instrument actor; identify its trustee")
-        signatories = instrument.get("signatories", [])
-        if not signatories or any(signatory.get("human") is not True for signatory in signatories):
-            collector.add("CORPORATE_ACTOR_AUTHORITY", f"/requested_document_chain/instruments/{instrument_id}/signatories", "operative instrument requires one or more human signatories")
-        upstream_id = instrument.get("upstream_authority_instrument_id")
-        authority_refs = [("upstream_authority_instrument_id", upstream_id)] + [
-            (f"signatories/{index}/authority_instrument_id", signatory.get("authority_instrument_id"))
-            for index, signatory in enumerate(signatories)
-        ]
-        for field_name, authority_id in authority_refs:
-            if authority_id is None:
-                continue
-            authority_path = f"/requested_document_chain/instruments/{instrument_id}/{field_name}"
-            if authority_id == instrument_id:
-                collector.add("CORPORATE_ACTOR_AUTHORITY", authority_path, "authority reference cannot point to the instrument itself")
-            elif authority_id not in instruments:
-                collector.add("CORPORATE_ACTOR_AUTHORITY", authority_path, f"authority reference points to unknown instrument {authority_id!r}")
-            elif instruments[authority_id].get("sequence", 0) >= instrument.get("sequence", 0):
-                collector.add("CORPORATE_ACTOR_AUTHORITY", authority_path, "authority instrument must precede the instrument that relies on it")
-        corporate_target_actor = actor.get("entity_type") == "corporate" and bool(
-            CORPORATE_UPSTREAM_CAPACITIES & set(actor.get("capacities", []))
-        ) and instrument.get("target_act") is True
-        if corporate_target_actor:
-            if not upstream_id or upstream_id == instrument_id or upstream_id not in instruments:
-                collector.add("CORPORATE_ACTOR_AUTHORITY", f"/requested_document_chain/instruments/{instrument_id}/upstream_authority_instrument_id", "corporate member/director needs a distinct upstream authority instrument")
-            else:
-                upstream = instruments[upstream_id]
-                if upstream.get("kind") != "upstream_authority" or upstream.get("actor_id") != actor_id or upstream.get("target_act"):
-                    collector.add("CORPORATE_ACTOR_AUTHORITY", f"/requested_document_chain/instruments/{upstream_id}", "upstream authority must belong to the same corporate actor and precede the target act")
-                if upstream.get("sequence", 0) >= instrument.get("sequence", 0):
-                    collector.add("CORPORATE_ACTOR_AUTHORITY", f"/requested_document_chain/instruments/{instrument_id}/sequence", "upstream authority must precede the target instrument")
-                if any(signatory.get("authority_instrument_id") != upstream_id for signatory in signatories):
-                    collector.add("CORPORATE_ACTOR_AUTHORITY", f"/requested_document_chain/instruments/{instrument_id}/signatories", "each human signatory must derive authority from the distinct upstream instrument")
+    instruments, fields = validate_documents(plan, routes, entities, gaps, collector)
+    calculations = {row["id"]: row for row in plan.get("calculations", [])}
+    affected_known: set[str] = set()
+    for group in (facts, claims, routes, instruments, fields, calculations, seen_set_ids):
+        duplicates = affected_known.intersection(group)
+        if duplicates:
+            collector.add("MATERIALS_GAP_PRESERVATION", "/materials_gaps",
+                          f"ambiguous ids shared between record types: {sorted(duplicates)}")
+        affected_known.update(group)
 
-        for component in instrument.get("operative_components", []):
-            component_id = component.get("id")
-            if component_id in component_ids:
-                collector.add("DOCUMENT_COUNT_RECONCILIATION", f"/requested_document_chain/instruments/{instrument_id}/operative_components", f"duplicate component id {component_id!r}")
-            component_ids.add(component_id)
-            validate_gap_backing(component, f"/requested_document_chain/instruments/{instrument_id}/operative_components/{component_id}", gaps, collector)
-        for attachment in instrument.get("attachments", []):
-            attachment_id = attachment.get("id")
-            if attachment_id in attachment_ids:
-                collector.add("DOCUMENT_COUNT_RECONCILIATION", f"/requested_document_chain/instruments/{instrument_id}/attachments", f"duplicate attachment id {attachment_id!r}")
-            attachment_ids.add(attachment_id)
-            validate_gap_backing(attachment, f"/requested_document_chain/instruments/{instrument_id}/attachments/{attachment_id}", gaps, collector)
-        for record in instrument.get("records_filings", []):
-            record_id = record.get("id")
-            if record_id in record_ids:
-                collector.add("DOCUMENT_COUNT_RECONCILIATION", f"/requested_document_chain/instruments/{instrument_id}/records_filings", f"duplicate record/filing id {record_id!r}")
-            record_ids.add(record_id)
-            validate_gap_backing(record, f"/requested_document_chain/instruments/{instrument_id}/records_filings/{record_id}", gaps, collector)
-        execution = instrument.get("execution", {})
-        execution_id = execution.get("id")
-        if execution_id in execution_ids:
-            collector.add("DOCUMENT_COUNT_RECONCILIATION", f"/requested_document_chain/instruments/{instrument_id}/execution", f"duplicate execution id {execution_id!r}")
-        execution_ids.add(execution_id)
-        validate_gap_backing(execution, f"/requested_document_chain/instruments/{instrument_id}/execution", gaps, collector)
+    for route_id, row in routes.items():
+        if (row["verdict"] == "conditional") != row["unresolved"] or (row["unresolved"] and not row["gap_ids"]):
+            collector.add("MATERIALS_GAP_PRESERVATION", f"/routes/{route_id}",
+                          "a live conditional route must identify its gap; use checked_not_relevant for a rejected passage")
+        for gap_id in row["gap_ids"]:
+            if gap_id in gaps and route_id not in gaps[gap_id]["affected_ids"]:
+                collector.add("MATERIALS_GAP_PRESERVATION", f"/routes/{route_id}/gap_ids", "gap must identify the affected route")
+    for cid, row in calculations.items():
+        ids = row.get("gap_ids", [])
+        if bool(ids) != row.get("unresolved", False) or any(cid not in gaps.get(g, {}).get("affected_ids", []) for g in ids):
+            collector.add("MATERIALS_GAP_PRESERVATION", f"/calculations/{cid}", "unresolved workings and their gaps must point to each other")
 
-        if chain.get("required"):
-            has_content = (
-                any(item.get("status") in INCLUDED_STATUSES for item in instrument.get("operative_components", []))
-                or any(item.get("status") in INCLUDED_STATUSES for item in instrument.get("attachments", []))
-                or any(item.get("status") in INCLUDED_STATUSES for item in instrument.get("records_filings", []))
-            )
-            if not has_content:
-                collector.add("DOCUMENT_COUNT_RECONCILIATION", f"/requested_document_chain/instruments/{instrument_id}", "requested instrument has no produced or placeholder-backed content")
-
-        if instrument.get("kind") == "notice" and instrument.get("action_business"):
-            selected_components = set(instrument.get("selected_action_component_ids", []))
-            included_sources = {
-                item.get("source_component_id")
-                for item in instrument.get("operative_components", [])
-                if item.get("status") in INCLUDED_STATUSES
-            }
-            missing = sorted(selected_components - included_sources)
-            if not selected_components:
-                collector.add("ACTION_NOTICE_COMPONENTS", f"/requested_document_chain/instruments/{instrument_id}/selected_action_component_ids", "action notice must identify selected action-precedent operatives")
-            if missing:
-                collector.add("ACTION_NOTICE_COMPONENTS", f"/requested_document_chain/instruments/{instrument_id}/operative_components", f"notice omits selected action-precedent operatives: {missing}")
-
-    computed = {
-        "instruments": len(instruments),
-        "operative_components": sum(
-            1
-            for instrument in instruments.values()
-            for item in instrument.get("operative_components", [])
-            if item.get("status") in INCLUDED_STATUSES
-        ),
-        "attachments": sum(
-            1
-            for instrument in instruments.values()
-            for item in instrument.get("attachments", [])
-            if item.get("status") in INCLUDED_STATUSES
-        ),
-        "execution_blocks": sum(
-            1 for instrument in instruments.values() if instrument.get("execution", {}).get("status") in INCLUDED_STATUSES
-        ),
-        "records_filings": sum(
-            1
-            for instrument in instruments.values()
-            for item in instrument.get("records_filings", [])
-            if item.get("status") in INCLUDED_STATUSES
-        ),
-    }
-    expected = chain.get("expected_counts", {})
-    actual = chain.get("actual_counts", {})
-    if expected != actual:
-        collector.add("DOCUMENT_COUNT_RECONCILIATION", "/requested_document_chain", f"expected and actual counts differ: expected={expected}, actual={actual}")
-    if actual != computed:
-        collector.add("DOCUMENT_COUNT_RECONCILIATION", "/requested_document_chain/actual_counts", f"declared actual counts do not match included document components: declared={actual}, computed={computed}")
-    if chain.get("required") and not instruments:
-        collector.add("DOCUMENT_COUNT_RECONCILIATION", "/requested_document_chain/instruments", "requested document chain is empty")
-
-    if chain.get("complex_transaction"):
-        # Trust and foundation matters do not share a fixed
-        # conveyance/facility/security/register-of-charges bundle.  A complex
-        # chain is therefore checked generically: it must retain more than one
-        # distinct included document component and, where the route declares a
-        # records/filings stage, that stage must contain an actual produced entry.
-        included_component_ids = {
-            item.get("id")
-            for instrument in instruments.values()
-            for item in instrument.get("operative_components", [])
-            if item.get("status") in INCLUDED_STATUSES
-        }
-        included_attachment_ids = {
-            item.get("id")
-            for instrument in instruments.values()
-            for item in instrument.get("attachments", [])
-            if item.get("status") in INCLUDED_STATUSES
-        }
-        included_record_ids = {
-            item.get("id")
-            for instrument in instruments.values()
-            for item in instrument.get("records_filings", [])
-            if item.get("status") in INCLUDED_STATUSES
-        }
-        included_document_ids = included_component_ids | included_attachment_ids | included_record_ids
-        if len(included_document_ids) < 2 and len(instruments) < 2:
-            collector.add(
-                "COMPLEX_TRANSACTION_DOCUMENTS",
-                "/requested_document_chain/instruments",
-                "complex trust/foundation transaction must retain at least two distinct included documents or instruments",
-            )
-        declared_records = any(instrument.get("records_filings") for instrument in instruments.values())
-        produced_records = any(
-            item.get("status") == "produced"
-            for instrument in instruments.values()
-            for item in instrument.get("records_filings", [])
-        )
-        if declared_records and not produced_records:
-            collector.add(
-                "COMPLEX_TRANSACTION_DOCUMENTS",
-                "/requested_document_chain/instruments",
-                "complex trust/foundation transaction declares records or filings but has no actual produced entry",
-            )
-
-    # Every unresolved route/form point stays conditional or is represented by a placeholder.
-    for route_id, route in routes.items():
-        if route.get("unresolved"):
-            if route.get("verdict") != "conditional" or not route.get("gap_ids"):
-                collector.add("MATERIALS_GAP_PRESERVATION", f"/routes/{route_id}", "unresolved route must remain conditional and cite a materials gap")
-    affected_known = set(routes) | component_ids | attachment_ids | record_ids | execution_ids | set(instruments)
+    affected = set()
     for gap_id, gap in gaps.items():
-        if not gap.get("affected_ids"):
-            collector.add("MATERIALS_GAP_PRESERVATION", f"/materials_gaps/{gap_id}/affected_ids", "materials gap must identify affected route or document fields")
-        for affected_id in gap.get("affected_ids", []):
-            if affected_id not in affected_known:
-                collector.add("MATERIALS_GAP_PRESERVATION", f"/materials_gaps/{gap_id}/affected_ids", f"gap points to unknown affected id {affected_id!r}")
+        path = f"/materials_gaps/{gap_id}/affected_ids"
+        if not gap["affected_ids"]:
+            collector.add("MATERIALS_GAP_PRESERVATION", path, "identify what the gap affects")
+        for target in gap["affected_ids"]:
+            affected.add(target)
+            if target not in affected_known:
+                collector.add("MATERIALS_GAP_PRESERVATION", path, f"gap points to unknown id {target!r}")
+            linked = fields.get(target) or calculations.get(target)
+            if linked and (not linked.get("unresolved") or gap_id not in linked.get("gap_ids", [])):
+                collector.add("MATERIALS_GAP_PRESERVATION", path, "gap points to a finished or unlinked field")
+    if rendering:
+        for field, rows in (("facts", facts), ("claims", claims)):
+            for key, row in rows.items():
+                if row["disposition"] in GAP_DISPOSITIONS and key not in affected:
+                    collector.add("MATERIALS_GAP_PRESERVATION", f"/{field}/{key}", "unresolved row needs its own affected-id link")
+        for group in plan["route_relationship_sets"]:
+            if group["selection_state"] == "unresolved" and not affected.intersection([group["id"], *group["route_ids"]]):
+                collector.add("MATERIALS_GAP_PRESERVATION", "/route_relationship_sets", "an unresolved relationship needs a gap covering that set or route")
 
     # Every mandatory incorporated route contributes a specific final assertion.
     traces_by_route: dict[str, list[dict[str, Any]]] = {}
@@ -825,16 +1063,11 @@ def validate_invariants(plan: dict[str, Any], collector: Collector, source_root:
     decision = authorization.get("decision")
     input_complete = authorization.get("input_complete")
     outcome = authorization.get("materials_outcome")
-    has_input_gap = any(fact.get("disposition") == "input gap" for fact in facts.values())
-    has_placeholders = bool(gaps) or any(
-        item.get("status") in {"placeholder", "conditional"}
-        for instrument in instruments.values()
-        for collection in ("operative_components", "attachments", "records_filings")
-        for item in instrument.get(collection, [])
-    )
+    has_input_gap = any(row["disposition"] == "input gap" for rows in (facts, claims) for row in rows.values())
+    has_placeholders = bool(gaps)
     if input_complete is False and decision != "do_not_render":
         collector.add("RENDER_GATE", "/render_authorization/decision", "incomplete input cannot authorize rendering")
-    if input_complete is False and not has_input_gap:
+    if input_complete is False and not any(row["disposition"] == "input gap" for row in facts.values()):
         collector.add("RENDER_GATE", "/render_authorization/input_complete", "incomplete input must be represented by an input-gap fact")
     if has_input_gap and (input_complete is not False or decision != "do_not_render"):
         collector.add("RENDER_GATE", "/render_authorization", "input-gap disposition requires incomplete input and do-not-render")
@@ -862,8 +1095,11 @@ def validate_gap_backing(
 ) -> None:
     gap_ids = item.get("gap_ids", [])
     reference_ids(gap_ids, gaps, "MATERIALS_GAP_PRESERVATION", f"{path}/gap_ids", collector)
-    if item.get("unresolved"):
-        if item.get("status") not in {"placeholder", "conditional"} or not gap_ids:
+    for gap_id in gap_ids:
+        if gap_id in gaps and item["id"] not in gaps[gap_id]["affected_ids"]:
+            collector.add("MATERIALS_GAP_PRESERVATION", path, "gap must identify the affected document field")
+    if gap_ids or item["unresolved"] or item["status"] in {"placeholder", "conditional"}:
+        if not item["unresolved"] or item["status"] not in {"placeholder", "conditional"} or not gap_ids:
             collector.add("MATERIALS_GAP_PRESERVATION", path, "unresolved document/form point must be conditional or placeholder-backed")
 
 
@@ -877,7 +1113,8 @@ def build_report(
     issues = sorted(set(collector.issues))
     status = "ERROR" if exit_code == 2 else ("VALID" if exit_code == 0 else "INVALID")
     invariants = [
-        {"code": code, "status": "FAIL" if code in collector.failed_invariants else "PASS"}
+        {"code": code, "status": "FAIL" if code in collector.failed_invariants
+         else "NOT_RUN" if exit_code == 2 or "SCHEMA" in collector.failed_invariants else "PASS"}
         for code in INVARIANT_CODES
     ]
     report: dict[str, Any] = {
@@ -895,6 +1132,8 @@ def build_report(
         "invariants": invariants,
         "issues": [issue.as_dict() for issue in issues],
     }
+    if exit_code == 0 and collector.mcq_blocker:
+        report["mcq_blocker"] = collector.mcq_blocker
     if error is not None:
         report["error"] = error
     return report
@@ -902,7 +1141,10 @@ def build_report(
 
 def validate(plan: dict[str, Any], schema: dict[str, Any], source_root: Path = ROOT) -> tuple[dict[str, Any], int]:
     collector = Collector()
-    schema_walk(plan, schema, schema, "", collector)
+    if isinstance(plan, dict) and plan.get("schema_version") == "route-plan-v2":
+        collector.schema("/schema_version", "create a fresh course plan using route-plan-v2.1; older plans cannot certify this answer")
+    else:
+        schema_walk(plan, schema, schema, "", collector)
     if not collector.issues:
         validate_invariants(plan, collector, source_root)
     exit_code = 0 if not collector.issues else 1

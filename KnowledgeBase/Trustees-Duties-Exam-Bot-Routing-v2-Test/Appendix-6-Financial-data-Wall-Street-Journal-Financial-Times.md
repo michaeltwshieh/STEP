@@ -42,3 +42,14 @@ LAST stands for the price of the last transaction and is the price of the stock 
 NET CHG indicates the relationship between the LAST and the closing price the day before, with a + or - figure.
 
 The share price information published in the Financial Times , as well as the online shares prices, for stocks listed on the London Stock Exchange is in a similar, but not identical format, with the price of stocks expressed in pence. So, for example, if BP's share price is expressed as 453.25, this means £4.531⁄4 per share.
+<!-- VERIFIED_LAYOUT_TRANSCRIPTIONS_V1 -->
+## Verified layout transcriptions
+
+### Dividend yield and quote units (Appendices PDF pp. 19–20)
+
+**Source conflict.** Page 19 defines YLD% as the dividend as a percentage
+of price, then reverses the division in its next sentence. Applying the
+definition to the Exxon row gives annual DIV ÷ LAST × 100 = 2.35 ÷ 125.85
+× 100 ≈ 1.87%. The table actually prints 2.12%. Distinguish a request to
+read the quoted field from a request to calculate yield. The discrepancy
+is unresolved. Page 20 quotes London prices in pence, so 453.25p = £4.5325.

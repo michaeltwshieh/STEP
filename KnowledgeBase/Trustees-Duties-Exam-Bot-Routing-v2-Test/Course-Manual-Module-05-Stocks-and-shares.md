@@ -1296,6 +1296,32 @@ By the end of this module you should be able to:
 - (a) Calculate the performance of the composite benchmark comprising all three indexes.
 - (b) Calculate the contribution of each stock to the performance of the portfolio.
 - (c) Assess the performance of the portfolio by comparing it to the composite benchmark.
+<!-- VERIFIED_LAYOUT_TRANSCRIPTIONS_V1 -->
+## Verified layout transcriptions
+
+### Policy specimens (Course Manual PDF p. 157)
+
+Section 6.2 cites Appendix 21. The two investment policy specimens are in
+Appendices 22 and 22A, Appendices PDF pp. 145–147 and 149–151.
+
+### Composite benchmark (Course Manual PDF p. 159)
+
+The FTSE World, Ex US fell 5%. The printed intermediate multiplication
+omits the minus sign, but the contribution and total retain it.
+The 12-month benchmark is 0.50 × 10% + 0.25 × 15% + 0.25 × (−5%)
+= 5.00% + 3.75% − 1.25% = 7.50%.
+
+### Contribution table (Course Manual PDF pp. 160–161)
+
+Note v uses portfolio weight (%) × relative performance (%) ÷ 100 for the
+contribution in percentage points. The index weighting is a comparison
+column. First Group gives 7.9 × 14.3 ÷ 100 ≈ +1.13 and Vodafone gives
+5.5 × (−23.2) ÷ 100 ≈ −1.28.
+
+**Source conflict.** The HBOS row actually prints 5.0, 1.7, 1915.3 and
++0.76. Using 5.0 × 1915.3 ÷ 100 gives +95.765 percentage points, which
+cannot reconcile to +0.76. The intended relative performance is unresolved.
+Do not silently replace it or use this row as a worked calculation.
 
 ## Footnotes
 

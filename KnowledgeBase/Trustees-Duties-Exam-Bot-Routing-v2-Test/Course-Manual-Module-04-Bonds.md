@@ -1428,7 +1428,13 @@ A price of 80 gives (10\div80\times100=12.5\%).  Current yield excludes
 the capital gain or loss recognised when the bond reaches face value at
 maturity.
 
-### Yield to maturity (Course Manual PDF p. 97)
+### Floating-rate coupons (Course Manual PDF p. 96)
+
+**Arithmetic conflict.** The spread of 45 basis points adds 0.45 percentage
+points to each rate. SONIA at 3.25% gives 3.70%. SOFR at 3.35% gives 3.80%,
+although the page prints 3.7% for the US example.
+
+### Yield to maturity (Course Manual PDF pp. 97–98)
 
 Yield to maturity includes current income and the gain or loss at maturity.  In
 the source's displayed notation:
@@ -1449,6 +1455,20 @@ For a $100,000 bond with a 10% annual coupon paid semi-annually, the source's
 five-month example gives accrued interest of $4,166.66.  The quoted clean price
 excludes accrued interest.  The buyer's invoiced price is the clean price plus
 accrued interest.
+
+Footnote 70 on p. 102 uses $10,000 × 150 ÷ 360. The printed $4,166.66
+truncates the result. Rounding to the nearest cent gives $4,166.67.
+Page 103 separately addresses entitlement after the ex-dividend cut-off.
+
+### Quote units and spreads (Course Manual PDF pp. 103–105, 111, 124)
+
+Page 103 uses decimal quotes, so 98.75 on $10,000 face is $9,875. Page 111
+also describes US government bond quotations in thirty-seconds. Use the
+stated quotation convention. In Examples 4.1–4.3 the face amount changes from
+$1,000 to $100,000. The quoted current yields use 10 per 100 face throughout,
+giving 10%, 12.5% and 8% at prices of 100, 80 and 125 respectively.
+
+A yield spread of 350 basis points is a difference of 3.50 percentage points.
 
 ## Footnotes
 

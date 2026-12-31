@@ -212,6 +212,21 @@ open orders before buying or selling on their own account.
 ## Example 4: The London Stock Exchange
 
 The LSE was originally an open-outcry auction-style commodities exchange, which later permitted the trade of marketable securities. Quasi-auctions of shares attended by buyers and sellers were organised in the trading pits beside the stock's trading post. A similar open-outcry, auction-style market continued until a computerised trading platform known as SEAQ (Stock Exchange Automated Quotes) was introduced in the so-called 'Big Bang' of 1986. SEAQ is a quote-driven trading programme that operates in a manner similar to NASDAQ in Example 2, above. In 1997, the LSE introduced the trading platform known as SETS (Stock Exchange electronic Trading System), which originally traded large-cap stocks that were components of the FTSE-100, and has subsequently extended to FTSE-250 stocks and ETFs on an order-matching basis. Accordingly, SEAQ, the quote-driven system, now trades small- and mid-cap stocks outside the FTSE-350. There is also the SETSqx system (the so-called quotes and crosses trading platform), which combines order-matching and quote-driven market making.
+<!-- VERIFIED_LAYOUT_TRANSCRIPTIONS_V1 -->
+## Verified layout transcriptions
+
+### Market orders, limits and market-maker quotes (Appendices PDF pp. 26–27)
+
+In the opening row on p. 26, 500 is the buy quantity and 400 the sell
+quantity, both at market price. The illustrated £1.53 equilibrium count
+excludes both market orders. Buyers at 153 or higher total
+200 + 250 + 500 + 750 = 1,700. Sellers at 153 or lower total
+250 + 400 + 500 + 600 = 1,750. The prose uses “offer” for those buyers
+and “bid” for those sellers. Check the side and price limit in the table.
+
+Page 27 lists dealer bid, bid quantity in thousands, offer and offer
+quantity in thousands. BARC bids 600p and offers 603p for 50,000 shares
+on each side. The investor selling 10,000 receives the bid of £6 per share.
 
 ## Footnotes
 

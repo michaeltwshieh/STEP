@@ -75,6 +75,15 @@ total ($m)
 | Warburg Pincus                | NY             |                             51,730 |
 | Hg Capital                    | London         |                             51,365 |
 | 20. Bain Capital              | Boston         |                             37,105 |
+<!-- VERIFIED_LAYOUT_TRANSCRIPTIONS_V1 -->
+## Verified layout transcriptions
+
+### Five-year fundraising in $ millions (Appendices PDF pp. 111–112)
+
+Page 111 lists 20 firms for 2020. Page 112 is a separate 2025 table.
+It shows ten rows through Hg Capital and then “20. Bain Capital” with
+37,105. The intervening ranks are absent. Do not infer rank 11 from
+the physical position of the Bain Capital row.
 
 ## Footnotes
 

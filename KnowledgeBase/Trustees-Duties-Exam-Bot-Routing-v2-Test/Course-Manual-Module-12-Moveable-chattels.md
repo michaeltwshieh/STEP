@@ -322,6 +322,15 @@ By the end of this module you should be able to:
 6. Identify some of the investment characteristics and pitfalls often encountered when investing trust funds in the purchase of antiques or valuable works of art.
 7. When accepting high-value works of art or other personal chattels into trust, such as the contents of a dwellinghouse, explain how trustees satisfy their duty of care to protect and preserve their value.
 8. Review a trustee's power to insure trust property. When and it what circumstances should a trustee exercise such power in relation to personal chattels held in trust and what risks, if any, can be covered?
+<!-- VERIFIED_LAYOUT_TRANSCRIPTIONS_V1 -->
+## Verified layout transcriptions
+
+### Chattel transfer specimens (Course Manual PDF p. 322)
+
+Section 1.1 cites Appendix 20, the trust administration agreement. The deed
+of gift and the short bill of sale incorporating its provisions are in
+Appendix 21, Appendices PDF pp. 143–144. Check footnote 202 on p. 322 for
+the registration issue and its stated jurisdiction and bankruptcy context.
 
 ## Footnotes
 

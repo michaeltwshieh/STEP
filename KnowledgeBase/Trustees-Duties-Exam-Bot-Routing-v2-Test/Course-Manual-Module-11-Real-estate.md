@@ -367,6 +367,19 @@ By the end of this module you should be able to:
 6. How, if at all, can the investment performance of real estate be measured?
 7. How, if at all, can trustees set a benchmark to monitor and compare the total performance return of real estate held in trust?
 8. How should a trustee monitor the investment performance of real estate purchased or acquired by the trustee and held in trust?
+<!-- VERIFIED_LAYOUT_TRANSCRIPTIONS_V1 -->
+## Verified layout transcriptions
+
+### Property total return (Course Manual PDF pp. 314–315)
+
+The result in Example 11.1 resolves the grouping of the printed fraction.
+Use net rental income after expenses and the signed change in value for
+the same period. Multiply the whole return by 100 to express a percentage.
+
+TR (%) = 100 × [net income + (ending value − beginning value)] ÷ beginning value
+
+100 × [$50,000 + ($1,100,000 − $1,000,000)] ÷ $1,000,000 = 15% p.a.
+This comprises 5% net income and 10% capital appreciation.
 
 ## Footnotes
 

@@ -401,3 +401,40 @@ This Partnership Agreement may be executed in counterparts each of which shall b
 IN WITNESS WHEREOF this Agreement has been executed by the parties hereto on the date which appears on the first page.
 
 Executed on behalf of ABC Corp. ) by [director] in the presence of ) [secretary] ) Executed by XYZ in the ) presence of [witness] ) )
+<!-- VERIFIED_LAYOUT_TRANSCRIPTIONS_V1 -->
+## Verified layout transcriptions
+
+### Authority and drawdowns (Appendices PDF pp. 113, 116, 118–120)
+
+Page 116 contains clause 2 on establishment and registration. Compare
+clause 2.2 with the delegation power in clause 10.2. The contents attribute
+clause 11 to the manager, but the operative heading and text name the GP.
+Clause 11.4 empowers the GP to issue Drawdown Notices. Clause 9 covers
+contributions. Neither supplies a complete drawdown procedure. Clause
+12.1(a) cites an absent clause 10.5. Check clause 10.4 for replacement.
+
+### Participation and votes (Appendices PDF pp. 115–116, 122, 124)
+
+Ordinary Consent requires more than 50% of Total Participations and
+Special Consent at least 75%. Both require written consent. Total
+Participations aggregate the limited partners' capital contributions.
+At a quorate meeting, clause 18.7 requires approval by limited partners
+present in person or by proxy representing at least 50%, plus any further
+approval the particular action requires. Check clause 16.2 for GP removal.
+
+### Fees (Appendices PDF pp. 115–116, 121)
+
+- Under clause 13.2 the partnership pays the GP 0.5% of each limited
+  partner's quarter-end capital account NAV (2% p.a.) within 14 days
+  after period end. Check first and final period adjustments.
+- Under clause 13.3 the 20% performance fee is payable within 14 days of
+  disposal and before any distribution of Capital Proceeds. For Capital
+  Gain deduct allowable disposal expenses and acquisition cost. Check the
+  allocation to each account under clause 14. On termination the alternative
+  base is the excess of each limited partner's capital account plus
+  distributions over that partner's contributions.
+
+### Execution (Appendices PDF p. 128)
+
+The corporate party executes through its director in the presence of its
+secretary. The individual executes in the presence of a witness.

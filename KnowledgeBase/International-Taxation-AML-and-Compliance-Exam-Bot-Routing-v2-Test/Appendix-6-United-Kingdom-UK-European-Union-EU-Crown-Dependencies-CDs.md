@@ -45,6 +45,8 @@ United Kingdom (UK), European Union (EU), Crown Dependencies (CDs)
 and British Overseas Territories (BOTs) sanctions regimes against
 Russia, Russian citizens and entities
 
+> **Editorial check · PDF p. 87** This paper states a publication date of 31 August 2022. Treat its figures and examples as dated. Read §2.2 on freezes with the automatic exemptions and licence applications on PDF p. 89 before making an absolute claim.
+
 ### PDF page 88
 
 ## 3. Economic sanctions

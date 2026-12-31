@@ -1,45 +1,31 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "route-plan.schema.json",
-  "title": "International Taxation AML and Compliance Exam Bot deterministic RoutePlan",
+  "title": "International Taxation, AML and Compliance practice RoutePlan",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "schema_version",
     "exam_code",
     "plan_id",
-    "case_refs",
     "answer_unit",
     "namespaces",
-    "jurisdiction_factors",
-    "trust_architecture",
-    "actor_capacities",
-    "power_characteristics",
-    "relationships",
-    "lifecycle_stages",
-    "governing_instruments",
-    "standing",
     "facts",
     "claims",
     "entities",
     "routes",
     "source_access",
     "route_relationship_sets",
-    "requested_document_chain",
     "materials_gaps",
     "final_trace",
     "render_authorization",
     "render_gate"
   ],
   "properties": {
-    "schema_version": {"const": "route-plan-v2"},
+    "schema_version": {"const": "route-plan-v2.1"},
     "exam_code": {"const": "CLI35"},
     "plan_id": {"$ref": "#/$defs/id"},
-    "case_refs": {
-      "type": "array",
-      "items": {"$ref": "#/$defs/nonEmptyString"},
-      "uniqueItems": true
-    },
+    "case_refs": {"type": "array", "items": {"$ref": "#/$defs/nonEmptyString"}, "uniqueItems": true},
     "answer_unit": {
       "type": "object",
       "additionalProperties": false,
@@ -54,7 +40,8 @@
         "polarity",
         "mcq_options",
         "selected_option",
-        "closest_options"
+        "closest_options",
+        "calculation_required"
       ],
       "properties": {
         "id": {"$ref": "#/$defs/id"},
@@ -62,7 +49,7 @@
         "question_ref": {"$ref": "#/$defs/nonEmptyString"},
         "subpart_ref": {"$ref": "#/$defs/nonEmptyString"},
         "command_word": {"$ref": "#/$defs/nonEmptyString"},
-        "marks": {"type": ["integer", "null"], "minimum": 0},
+        "marks": {"type": ["number", "null"], "minimum": 0},
         "requested_deliverables": {
           "type": "array",
           "minItems": 1,
@@ -70,6 +57,8 @@
           "uniqueItems": true
         },
         "polarity": {"enum": [null, "correct", "incorrect", "not", "except", "best", "other"]},
+        "target_verdict": {"enum": ["supported", "refuted"]},
+        "calculation_required": {"type": "boolean"},
         "mcq_options": {
           "type": "array",
           "items": {"type": "string", "pattern": "^[A-Z]$"},
@@ -95,76 +84,37 @@
       }
     },
     "jurisdiction_factors": {"$ref": "#/$defs/jurisdictionFactorList"},
-    "trust_architecture": {"$ref": "#/$defs/classificationLockList"},
+    "entity_and_account_status": {"$ref": "#/$defs/classificationLockList"},
     "actor_capacities": {"$ref": "#/$defs/classificationLockList"},
-    "power_characteristics": {"$ref": "#/$defs/classificationLockList"},
+    "obligations_and_exceptions": {"$ref": "#/$defs/classificationLockList"},
     "relationships": {"$ref": "#/$defs/classificationLockList"},
     "lifecycle_stages": {"$ref": "#/$defs/classificationLockList"},
-    "governing_instruments": {"$ref": "#/$defs/classificationLockList"},
-    "standing": {"$ref": "#/$defs/classificationLockList"},
-    "facts": {
-      "type": "array",
-      "minItems": 1,
-      "items": {"$ref": "#/$defs/fact"}
-    },
-    "claims": {
-      "type": "array",
-      "minItems": 1,
-      "items": {"$ref": "#/$defs/claim"}
-    },
-    "entities": {
-      "type": "array",
-      "minItems": 1,
-      "items": {"$ref": "#/$defs/entity"}
-    },
-    "routes": {
-      "type": "array",
-      "minItems": 1,
-      "items": {"$ref": "#/$defs/route"}
-    },
+    "tax_basis_and_period": {"$ref": "#/$defs/classificationLockList"},
+    "applicable_regimes": {"$ref": "#/$defs/classificationLockList"},
+    "facts": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/fact"}},
+    "claims": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "calculations": {"type": "array", "items": {"$ref": "#/$defs/calculation"}},
+    "entities": {"type": "array", "items": {"$ref": "#/$defs/entity"}},
+    "routes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/route"}},
     "source_access": {"$ref": "#/$defs/sourceAccess"},
-    "route_relationship_sets": {
-      "type": "array",
-      "items": {"$ref": "#/$defs/routeRelationshipSet"}
-    },
+    "route_relationship_sets": {"type": "array", "items": {"$ref": "#/$defs/routeRelationshipSet"}},
     "requested_document_chain": {"$ref": "#/$defs/documentChain"},
-    "materials_gaps": {
-      "type": "array",
-      "items": {"$ref": "#/$defs/materialsGap"}
-    },
-    "final_trace": {
-      "type": "array",
-      "items": {"$ref": "#/$defs/traceEntry"}
-    },
+    "materials_gaps": {"type": "array", "items": {"$ref": "#/$defs/materialsGap"}},
+    "final_trace": {"type": "array", "items": {"$ref": "#/$defs/traceEntry"}},
     "render_authorization": {"$ref": "#/$defs/renderAuthorization"},
     "render_gate": {
       "type": "object",
       "additionalProperties": false,
       "required": ["status", "validation_report"],
-      "properties": {
-        "status": {"const": "not_rendered"},
-        "validation_report": {"type": "null"}
-      }
+      "properties": {"status": {"const": "not_rendered"}, "validation_report": {"type": "null"}}
     }
   },
   "$defs": {
-    "nonEmptyString": {"type": "string", "minLength": 1},
+    "nonEmptyString": {"type": "string", "minLength": 1, "pattern": "\\S"},
     "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$"},
-    "path": {
-      "type": "string",
-      "minLength": 1,
-      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
-    },
-    "idList": {
-      "type": "array",
-      "items": {"$ref": "#/$defs/id"},
-      "uniqueItems": true
-    },
-    "pathList": {
-      "type": "array",
-      "items": {"$ref": "#/$defs/path"},
-      "uniqueItems": true
-    },
+    "path": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},
+    "idList": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+    "pathList": {"type": "array", "items": {"$ref": "#/$defs/path"}, "uniqueItems": true},
     "classificationLock": {
       "type": "object",
       "additionalProperties": false,
@@ -174,18 +124,10 @@
         "state": {"enum": ["supplied", "choice_delegated", "genuinely_unknown"]},
         "value": {"type": ["string", "null"]},
         "deciding_fact_ids": {"$ref": "#/$defs/idList"},
-        "alternatives": {
-          "type": "array",
-          "items": {"$ref": "#/$defs/nonEmptyString"},
-          "uniqueItems": true
-        }
+        "alternatives": {"type": "array", "items": {"$ref": "#/$defs/nonEmptyString"}, "uniqueItems": true}
       }
     },
-    "classificationLockList": {
-      "type": "array",
-      "minItems": 1,
-      "items": {"$ref": "#/$defs/classificationLock"}
-    },
+    "classificationLockList": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/classificationLock"}},
     "jurisdictionFactor": {
       "type": "object",
       "additionalProperties": false,
@@ -194,13 +136,10 @@
         "id": {"$ref": "#/$defs/id"},
         "kind": {
           "enum": [
-            "proper_law",
+            "governing_law",
             "forum",
             "place_of_administration",
-            "party_connecting_factor",
             "asset_situs",
-            "transferor_incorporation",
-            "foundation_registration",
             "tax_residence",
             "domicile",
             "income_source",
@@ -208,24 +147,17 @@
             "management_and_control",
             "reporting_jurisdiction",
             "regulator",
-            "financial_intelligence_unit"
+            "financial_intelligence_unit",
+            "other"
           ]
         },
         "state": {"enum": ["supplied", "choice_delegated", "genuinely_unknown"]},
         "value": {"type": ["string", "null"]},
         "deciding_fact_ids": {"$ref": "#/$defs/idList"},
-        "alternatives": {
-          "type": "array",
-          "items": {"$ref": "#/$defs/nonEmptyString"},
-          "uniqueItems": true
-        }
+        "alternatives": {"type": "array", "items": {"$ref": "#/$defs/nonEmptyString"}, "uniqueItems": true}
       }
     },
-    "jurisdictionFactorList": {
-      "type": "array",
-      "minItems": 1,
-      "items": {"$ref": "#/$defs/jurisdictionFactor"}
-    },
+    "jurisdictionFactorList": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/jurisdictionFactor"}},
     "disposition": {
       "enum": [
         "used - outcome",
@@ -258,18 +190,17 @@
             "regime_entity",
             "actor_capacity",
             "transaction_relationship",
-            "legal_relationship",
-            "trust_relationship",
-            "purpose_trust_relationship",
-            "foundation_relationship",
+            "account_status",
+            "reporting_period",
+            "ownership",
+            "control",
             "lifecycle_stage",
-            "governing_instrument",
             "branch_decision",
             "cardinality"
           ]
         },
         "subject_id": {"type": ["string", "null"], "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$"},
-        "value": {"type": ["string", "integer", "boolean", "null"]},
+        "value": {"type": ["string", "number", "boolean", "null"]},
         "text": {"$ref": "#/$defs/nonEmptyString"},
         "material": {"type": "boolean"},
         "disposition": {"$ref": "#/$defs/disposition"}
@@ -282,16 +213,42 @@
       "properties": {
         "id": {"$ref": "#/$defs/id"},
         "kind": {
-          "enum": [
-            "mcq_subclaim",
-            "mcq_option_conclusion",
-            "answer_assertion",
-            "document_assertion"
-          ]
+          "enum": ["mcq_subclaim", "mcq_option_conclusion", "answer_assertion", "document_assertion"]
         },
+        "route_ids": {"$ref": "#/$defs/idList"},
         "option": {"type": ["string", "null"], "pattern": "^[A-Z]$"},
+        "logic": {"enum": ["all", "any", "neither", "exactly_one"]},
+        "ranking_reason": {"$ref": "#/$defs/nonEmptyString"},
         "text": {"$ref": "#/$defs/nonEmptyString"},
         "disposition": {"$ref": "#/$defs/disposition"}
+      }
+    },
+    "calculation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "route_ids",
+        "inputs",
+        "formula",
+        "substitution",
+        "units",
+        "rounding",
+        "result",
+        "independent_check"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "route_ids": {"$ref": "#/$defs/idList"},
+        "inputs": {"$ref": "#/$defs/nonEmptyString"},
+        "formula": {"$ref": "#/$defs/nonEmptyString"},
+        "substitution": {"$ref": "#/$defs/nonEmptyString"},
+        "units": {"$ref": "#/$defs/nonEmptyString"},
+        "rounding": {"$ref": "#/$defs/nonEmptyString"},
+        "result": {"$ref": "#/$defs/nonEmptyString"},
+        "independent_check": {"$ref": "#/$defs/nonEmptyString"},
+        "unresolved": {"type": "boolean"},
+        "gap_ids": {"$ref": "#/$defs/idList"}
       }
     },
     "entity": {
@@ -300,11 +257,57 @@
       "required": ["id", "entity_type", "capacities", "cardinalities"],
       "properties": {
         "id": {"$ref": "#/$defs/id"},
-        "entity_type": {"enum": ["human", "corporate", "trust", "purpose_trust", "foundation", "partnership", "company", "financial_institution", "service_provider", "tax_authority"]},
+        "entity_type": {
+          "enum": [
+            "unspecified",
+            "human",
+            "corporate",
+            "trust",
+            "purpose_trust",
+            "foundation",
+            "partnership",
+            "company",
+            "financial_institution",
+            "service_provider",
+            "tax_authority",
+            "regulator",
+            "financial_intelligence_unit",
+            "account"
+          ]
+        },
         "capacities": {
           "type": "array",
           "items": {
             "enum": [
+              "taxpayer",
+              "customer",
+              "account_holder",
+              "account",
+              "regulator",
+              "financial_intelligence_unit",
+              "reportable_person",
+              "controlling_person",
+              "financial_institution",
+              "reporting_financial_institution",
+              "non_reporting_financial_institution",
+              "non_financial_entity",
+              "trust_company_service_provider",
+              "compliance_officer",
+              "mlro",
+              "nominated_officer",
+              "tax_authority",
+              "competent_authority",
+              "partnership",
+              "partner",
+              "company",
+              "shareholder",
+              "nominee",
+              "beneficial_owner",
+              "director",
+              "corporate_director",
+              "officer",
+              "signatory",
+              "service_provider",
               "settlor",
               "trust",
               "purpose_trust",
@@ -319,47 +322,21 @@
               "corporate_councillor",
               "guardian",
               "life_tenant",
-              "appointor",
               "investment_manager",
-              "delegate",
               "agent",
               "principal",
-              "transferor",
-              "transferee",
-              "secured_creditor",
-              "beneficial_owner",
               "member",
-              "corporate_member",
-              "director",
-              "corporate_director",
-              "officer",
-              "signatory",
-              "liquidator",
-              "creditor",
-              "taxpayer",
-              "reportable_person",
-              "controlling_person",
-              "reporting_financial_institution",
-              "non_financial_entity",
-              "trust_company_service_provider",
-              "compliance_officer",
-              "mlro",
-              "nominated_officer",
-              "tax_authority",
-              "competent_authority",
-              "partnership",
-              "company",
-              "financial_institution",
-              "service_provider",
+              "importer",
+              "distributor",
+              "buyer",
+              "seller",
               "other"
             ]
           },
-          "uniqueItems": true
+          "uniqueItems": true,
+          "minItems": 1
         },
-        "cardinalities": {
-          "type": "array",
-          "items": {"$ref": "#/$defs/cardinality"}
-        }
+        "cardinalities": {"type": "array", "items": {"$ref": "#/$defs/cardinality"}}
       }
     },
     "cardinality": {
@@ -371,12 +348,16 @@
           "enum": [
             "directors",
             "trustees",
-            "protectors",
-            "enforcers",
+            "beneficiaries",
+            "controllers",
+            "controlling_persons",
+            "accounts",
+            "account_holders",
+            "shareholders",
+            "partners",
             "councillors",
-            "guardians",
-            "members",
             "signatories",
+            "reports",
             "other"
           ]
         },
@@ -391,7 +372,8 @@
       "properties": {
         "namespace": {"enum": ["exam_question", "exam_attachment", "course_manual", "course_appendix"]},
         "path": {"$ref": "#/$defs/path"},
-        "pinpoint": {"$ref": "#/$defs/nonEmptyString"}
+        "pinpoint": {"$ref": "#/$defs/nonEmptyString"},
+        "pdf_page": {"type": "integer", "minimum": 1}
       }
     },
     "route": {
@@ -418,9 +400,7 @@
         "triggering_fact_ids": {"$ref": "#/$defs/idList"},
         "deciding_fact_ids": {"$ref": "#/$defs/idList"},
         "unique_contribution": {"$ref": "#/$defs/nonEmptyString"},
-        "deliverable_scope": {
-          "enum": ["requested output", "necessary companion", "background/check only"]
-        },
+        "deliverable_scope": {"enum": ["requested output", "necessary companion", "background/check only"]},
         "relationship_set_ids": {"$ref": "#/$defs/idList"},
         "unresolved": {"type": "boolean"},
         "gap_ids": {"$ref": "#/$defs/idList"}
@@ -450,19 +430,19 @@
     "sourceAccess": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["allowlist_frozen", "allowlist_sha256", "allowlist", "actual_open", "forbidden_paths", "prior_answer_paths"],
+      "required": [
+        "allowlist_frozen",
+        "allowlist_sha256",
+        "allowlist",
+        "actual_open",
+        "forbidden_paths",
+        "prior_answer_paths"
+      ],
       "properties": {
         "allowlist_frozen": {"const": true},
         "allowlist_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-        "allowlist": {
-          "type": "array",
-          "items": {"$ref": "#/$defs/accessEntry"}
-        },
-        "actual_open": {
-          "type": "array",
-          "minItems": 1,
-          "items": {"$ref": "#/$defs/actualOpenEntry"}
-        },
+        "allowlist": {"type": "array", "items": {"$ref": "#/$defs/accessEntry"}},
+        "actual_open": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/actualOpenEntry"}},
         "forbidden_paths": {"$ref": "#/$defs/pathList"},
         "prior_answer_paths": {"$ref": "#/$defs/pathList"}
       }
@@ -483,11 +463,12 @@
     "signatory": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["human", "name_or_placeholder", "authority_instrument_id"],
+      "required": ["human", "name_or_placeholder", "is_placeholder"],
       "properties": {
-        "human": {"type": "boolean"},
+        "human": {"const": true},
         "name_or_placeholder": {"$ref": "#/$defs/nonEmptyString"},
-        "authority_instrument_id": {"type": ["string", "null"], "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$"}
+        "is_placeholder": {"type": "boolean"},
+        "authority_route_ids": {"$ref": "#/$defs/idList"}
       }
     },
     "component": {
@@ -510,26 +491,13 @@
         "id": {"$ref": "#/$defs/id"},
         "kind": {
           "enum": [
-            "conveyance_bill_of_sale",
-            "facility",
-            "security",
-            "registry",
-            "trust_property_transfer",
-            "trust_fund",
-            "deed",
             "schedule",
-            "foundation_endowment",
-            "foundation_charter",
-            "foundation_registration",
-            "tax_residence",
-            "domicile",
-            "income_source",
-            "incorporation",
-            "management_and_control",
-            "reporting_jurisdiction",
-            "regulator",
-            "financial_intelligence_unit",
-            "certificate",
+            "account_statement",
+            "financial_statements",
+            "supporting_records",
+            "identity_evidence",
+            "self_certification",
+            "transaction_record",
             "consent",
             "other"
           ]
@@ -547,20 +515,16 @@
         "id": {"$ref": "#/$defs/id"},
         "kind": {
           "enum": [
-            "register_of_charges",
-            "internal_register",
-            "external_filing",
-            "minutes",
-            "accounts",
+            "client_record",
+            "regulatory_filing",
+            "suspicious_activity_report",
+            "tax_report",
+            "risk_register",
             "trust_register",
+            "beneficial_ownership_register",
             "trust_accounts",
-            "trustee_minutes",
-            "foundation_register",
-            "foundation_accounts",
-            "council_minutes",
-            "certificate_of_registration",
-            "release",
-            "receipt",
+            "company_accounts",
+            "disclosure_log",
             "other"
           ]
         },
@@ -577,103 +541,74 @@
         "sequence",
         "kind",
         "actor_id",
-        "target_act",
-        "upstream_authority_instrument_id",
         "target_instrument",
-        "signatories",
-        "action_business",
-        "selected_action_component_ids",
         "operative_components",
         "attachments",
-        "execution",
-        "records_filings"
+        "execution_required",
+        "execution_blocks",
+        "records_filings",
+        "route_ids"
       ],
       "properties": {
         "id": {"$ref": "#/$defs/id"},
         "sequence": {"type": "integer", "minimum": 1},
         "kind": {
           "enum": [
-            "upstream_authority",
+            "clause",
+            "risk_register",
+            "risk_plan",
             "notice",
-            "resolution",
-            "agreement",
-            "conveyance",
-            "security",
-            "registry_document",
-            "account",
-            "deed",
-            "trust_deed",
-            "deed_of_settlement",
-            "declaration_of_trust",
-            "purpose_trust_deed",
-            "deed_of_appointment",
-            "deed_of_resettlement",
-            "deed_of_release",
-            "deed_of_variation",
-            "trustee_resolution",
-            "protector_consent",
-            "protector_direction",
-            "enforcer_appointment",
-            "foundation_charter",
-            "foundation_regulations",
-            "foundation_registration",
-            "tax_residence",
-            "domicile",
-            "income_source",
-            "incorporation",
-            "management_and_control",
-            "reporting_jurisdiction",
-            "regulator",
-            "financial_intelligence_unit",
-            "foundation_council_resolution",
-            "power_of_attorney",
-            "statement_of_wishes",
-            "irrevocable_instruction",
-            "memorandum",
+            "compliance_policy",
+            "account_schedule",
+            "checklist",
+            "report",
+            "suspicious_activity_report",
+            "due_diligence_record",
+            "disclosure_request",
+            "tax_report",
+            "self_certification",
             "other"
           ]
         },
-        "actor_id": {"$ref": "#/$defs/id"},
-        "target_act": {"type": "boolean"},
-        "upstream_authority_instrument_id": {"type": ["string", "null"], "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$"},
+        "actor_id": {"type": ["string", "null"], "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$"},
         "target_instrument": {"$ref": "#/$defs/nonEmptyString"},
-        "signatories": {
-          "type": "array",
-          "minItems": 1,
-          "items": {"$ref": "#/$defs/signatory"}
-        },
-        "action_business": {"type": "boolean"},
-        "selected_action_component_ids": {"$ref": "#/$defs/idList"},
-        "operative_components": {
-          "type": "array",
-          "items": {"$ref": "#/$defs/component"}
-        },
-        "attachments": {
-          "type": "array",
-          "items": {"$ref": "#/$defs/attachment"}
-        },
-        "execution": {"$ref": "#/$defs/executionBlock"},
-        "records_filings": {
-          "type": "array",
-          "items": {"$ref": "#/$defs/recordFiling"}
-        }
+        "operative_components": {"type": "array", "items": {"$ref": "#/$defs/component"}},
+        "attachments": {"type": "array", "items": {"$ref": "#/$defs/attachment"}},
+        "records_filings": {"type": "array", "items": {"$ref": "#/$defs/recordFiling"}},
+        "scope": {"enum": ["complete", "extract", "working"]},
+        "route_ids": {"$ref": "#/$defs/idList"},
+        "execution_required": {"type": "boolean"},
+        "execution_blocks": {"type": "array", "items": {"$ref": "#/$defs/executionBlock"}}
       }
     },
     "executionBlock": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "status", "unresolved", "gap_ids"],
+      "required": ["id", "status", "unresolved", "gap_ids", "actor_id", "signatories"],
       "properties": {
         "id": {"$ref": "#/$defs/id"},
-        "status": {"enum": ["produced", "placeholder", "conditional", "omitted"]},
+        "status": {"enum": ["produced", "placeholder", "conditional"]},
         "unresolved": {"type": "boolean"},
-        "gap_ids": {"$ref": "#/$defs/idList"}
+        "gap_ids": {"$ref": "#/$defs/idList"},
+        "actor_id": {"$ref": "#/$defs/id"},
+        "signatories": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/signatory"}
+        }
       }
     },
     "countSet": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["instruments", "operative_components", "attachments", "execution_blocks", "records_filings"],
+      "required": [
+        "instruments",
+        "operative_components",
+        "attachments",
+        "execution_blocks",
+        "records_filings"
+      ],
       "properties": {
         "instruments": {"type": "integer", "minimum": 0},
         "operative_components": {"type": "integer", "minimum": 0},
@@ -685,14 +620,10 @@
     "documentChain": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["required", "complex_transaction", "instruments", "expected_counts", "actual_counts"],
+      "required": ["required", "instruments", "expected_counts", "actual_counts"],
       "properties": {
         "required": {"type": "boolean"},
-        "complex_transaction": {"type": "boolean"},
-        "instruments": {
-          "type": "array",
-          "items": {"$ref": "#/$defs/instrument"}
-        },
+        "instruments": {"type": "array", "items": {"$ref": "#/$defs/instrument"}},
         "expected_counts": {"$ref": "#/$defs/countSet"},
         "actual_counts": {"$ref": "#/$defs/countSet"}
       }

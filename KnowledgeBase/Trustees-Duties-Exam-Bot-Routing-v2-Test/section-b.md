@@ -1,72 +1,115 @@
-# Section B - prose and drafting adapter
+# CLI34 · Section B · Prose, calculations and drafting
 
-Run `Content.md`, `routing-core.md` and the RoutePlan validator before drafting. The
-adapter never repairs a failed plan. A valid plan is a structural gate, not evidence
-that an answer is legally correct or exam-accurate.
+Prepare the relevant entries below while applying `routing-core.md`. Validate
+before writing the answer. Check the completed response against the same plan.
 
-## Sub-part adapter
+## Match the task
 
-Split the question by sub-part, command word, marks, facts and requested deliverable.
-Set `PROSE` for advice, analysis, discussion, comparison or assessment. Set
-`DRAFTING` for a requested IPS, investment management agreement, trust administration
-agreement, deed of gift, deed of release, resolution, notice or other operative
-instrument. Open the named appendix before drafting. Count its clauses, schedules,
-signatures and execution blocks. Preserve the source's parties and blanks. Do not
-invent a bill of sale, attachment, delegation, statutory power or authority absent from
-the package. Advice about an existing document remains prose.
+1. Map each command to its deliverable, available marks, limit, audience and
+   material facts. Use the original numbering. Allocate depth in proportion to
+   the marks and complexity. A request for three reasons needs three distinct
+   relevant reasons. Never claim a mark per point without a supplied scheme.
+2. For “identify” or “list”, name the requested items. For “explain”, connect
+   the rule to its reason or consequence. For “compare”, use the same criteria
+   on both sides. For “evaluate” or “discuss”, weigh the material alternatives
+   and reach a supported view. For “advise”, answer the decision, apply the
+   relevant facts and explain the practical consequence for the named person.
+3. Use `PROSE` for an explanatory report or client letter, including any
+   appropriate greeting, direct advice and close. Use `DRAFTING` for the
+   requested operational document. If both advice and an instrument are
+   required, plan them separately and reconcile their facts and conclusions.
+4. For a calculation show the formula, substituted inputs, units, rounding
+   and result **in the practice answer**. Explain its effect where requested.
+   For a clause or other document requested on its own, put only the
+   necessary figures in it and keep unrequested workings in the separate
+   verification notes. Keep the arithmetic check separate.
 
-## Application and calculations
+Treat a requested payoff diagram as analytical work in `PROSE`. Include the
+diagram itself with labelled axes, units, payoff or profit basis, events,
+dates and any discontinuities. Identify the payoff on either side of each
+boundary and show any necessary workings. No signature is required.
 
-Build a coverage list from the command word, marks, facts and governing module, then
-apply each rule to the supplied trustee, trust objective, asset, manager, figures,
-date and jurisdiction. Keep the investment decision, manager delegation, supervision,
-transfer, accounting and review stages distinct. For return, allocation, bond,
-duration, performance or percentage questions show inputs, units, formula and rounding
-in the private check panel. Explain whether the source uses nominal or real return,
-income or total return, percentage points or percentages, and benchmark or actual
-return. Do not import a market fact or current standard to close a gap.
+For investment advice connect the actual objective, beneficiaries, horizon,
+income and liquidity needs, risk constraints and proposed asset to the power
+and standard of care. Distinguish appointment, mandate, implementation and
+ongoing review. Address only issues material to the question. An underlying
+company requires attention to the trustee's shareholder role and any separate
+directorship. Do not infer control, an exemption or a power from a title.
 
-## Assessed workings and review
+## Draft only what was requested
 
-When the question asks for a calculation, show the formula, substitutions, units, rounding and result in the answer. Explain what the number means for the decision. Independently check signs, periods, denominators and totals in the review panel. Use the local layout transcription to check fractions and table columns. Flag unresolved ambiguity. If a figure is unreadable, identify the missing input instead of guessing.
+Use the exact applicable precedent or procedural passage. Read the entire
+relevant form, including incorporated text and schedules. Preserve operative
+wording, required parts and execution structure within the requested scope.
+A request for one clause does not call for the whole agreement. Populate
+supplied particulars consistently. Do not transplant specimen names, numbers,
+powers, assumptions or restrictions into the scenario. Mark unresolved fields
+visibly. Avoid inventing a form where the course supplies only principles.
 
-For a multipart question, keep each part's labels and answer in order. Scale the analysis to the marks. A client letter needs an appropriate greeting, advice addressed to the client and a close. For a comparison, apply the same criteria to both alternatives. For an operative document, insert the supplied particulars consistently and flag every unresolved blank. Do not turn a request for advice into a form.
+- Choose the investment policy statement by its mandate. Appendix 22 covers
+  long-term growth with an allocation exhibit. Appendix 22A addresses
+  purchasing power, income and residential property requirements. Compare
+  both when the facts could fit either. Verify the selected specimen in full.
+  Appendix 23 is a risk questionnaire. Appendix 10 is the management agreement.
+- Distinguish Appendix 19 (release and indemnity) from Appendix 20 (trust
+  administration). For a chattel transfer check Module 12 and **Appendix 21**.
+  PDF p. 143 contains the deed of gift. Page 144 contains a bill of sale
+  skeleton that expressly incorporates the preceding recitals and operative
+  provisions. The deed’s property schedule precedes the bill on p. 144.
+  Use both pages and check the incorporated gift warranty for a sale.
+  Preserve its own title and execution wording. Flag abbreviated execution
+  details and any mismatch between the specimen and the actual transaction.
+  Do not assume consideration, a warranty, delivery or clean title.
 
-## Writing and citation
+## Record the requested document
 
-Write in the candidate's own British-English prose, with direct application and no
-free-standing exposition. Reword substantive law and avoid invented authorities. Name
-only cases, Acts, statutory sections, instrument clauses and financial concepts found
-in the opened materials. In prose, cite the authority in the normal form and relate it
-to the facts. Do not cite the course manual, page numbers or route metadata in
-`SUBMIT THIS`. A drafted precedent follows the opened appendix's wording and structure.
+For a rendered draft set `requested_document_chain.required` to true. Record
+one entry per requested instrument in `instruments` and link its `route_ids`
+to the incorporated guidance. Record at least one substantive
+`operative_components` item. Set `scope` to `complete`, `working` or `extract`.
+Use `clause` for a standalone clause. Use the supporting claim ID as
+`source_component_id` or give a stable label for a provision in the cited
+source. The label does not replace a route and pinpoint. Include attachments
+and records only when the task and source call for them.
 
-## Output format
+For a complete specimen, check the actual execution wording. Appendix 22A
+p. 151 has separate trustee and investment manager blocks. Appendix 22 p. 146
+has a date and signature. Appendices 10 and 20 have two parties signing.
+Use `investment_policy_statement` for the selected policy, `agreement` for the
+mandate or administration agreement, `questionnaire` for a risk form, and
+`deed_of_gift`, `deed_of_release` or `bill_of_sale` for the document requested.
+An unsigned outline is a working document. Use only the relevant specimen
+routes for each document, even if a comparison involves another example.
 
-Return two blocks.
+Set `execution_required` according to the selected source and requested scope.
+Use `false` and `execution_blocks: []` for an unsigned working document or
+standalone clause. If signing is required, record each block separately with
+its own ID, responsible `actor_id`, status, unresolved flag, gap IDs and
+`signatories`. For each signer use `human: true`, `name_or_placeholder` and
+`is_placeholder`.
+Use `authority_route_ids` to identify any distinct supporting permission in
+the question, exhibit or source. Never invent an extra approval or signer.
 
-`SUBMIT THIS` contains only the complete submit-ready answer. It must contain each
-requested sub-part, any requested document in the appendix's structure and no source
-tags, route IDs, private checks or unsupported assumptions.
+Use a visible `placeholder` plus an execution gap if a required name is
+missing. Use `actor_id: null` on an unsigned item only if no actor is given.
+Derive `expected_counts` from the selected scope and compare with
+`actual_counts`. Count each instrument once and each `produced` or
+`placeholder` component, attachment, execution block and record once.
+Reconcile the draft against those counts and disclose every unresolved field.
 
-`DO NOT SUBMIT - for your check` contains:
+## Practice response
 
-- coverage and any unticked item with its reason;
-- authorities cited and exact source files and headings used;
-- the independent second-module cross-check and relevance verdict;
-- RoutePlan `VALID`, render decision, plan ID, canonical hash and validation report;
-- risk and confidence;
-- every materials gap and the `Verify:` action required.
+Default to two clearly separated sections unless another format is
+requested. Keep the overall response proportionate.
 
-## Done when
+- **Practice answer** contains the requested work in original British-English
+  prose, suitable for its audience. Name relevant verified legal authorities
+  naturally. Include any decisive conditions, visible placeholders and
+  assessed workings here. Omit route metadata and course page tags.
+- **Verification notes** identify the incorporated course passages by module
+  or appendix, heading and PDF position. Add any significant uncertainty,
+  its effect and the single most useful check. Mention a cross-check only
+  if performed. Keep technical reports and private reasoning out.
 
-- Every sub-part and command word is answered, and every material fact is applied.
-- Drafting used the exact opened appendix, including all operative parts and execution.
-- Coverage, authorities, sources, second pass and gaps are recorded in the check block.
-- The answer has a conclusion where the question calls for analysis and no unsupported authority.
-- Numeric work shows inputs, formula, units and rounding.
-- The submitted block contains no source tags, page references, markdown residue or private metadata.
-- The validator returned zero and the render decision permits output. A `render_with_placeholders`
-  answer visibly labels every unresolved placeholder; `do_not_render` produces no substantive answer.
-
-Before an upload, run `submission-checklist.md`.
+For `do_not_render`, provide only the relevant gap or blocking issue for that
+part. Keep other independent parts in the order requested.

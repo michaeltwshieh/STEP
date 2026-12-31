@@ -90,11 +90,11 @@ to emerging and changing risks.
 
 | Principle      | Description                                                                                       |
 |----------------|---------------------------------------------------------------------------------------------------|
-| P roportionate | Risk management activities must be proportionate to the level of risks faced by the organisation. |
-| A ligned       | Risk management needs to be aligned with the other activities in the organisation.                |
-| C omprehensive | To be fully effective, the risk management approach must be comprehensive.                        |
-| E mbedded      | Risk management activities need to be embedded within the organisation.                           |
-| D ynamic       | Risk management activities must be dynamic and responsive to emerging and changing risks.         |
+| Proportionate | Risk management activities must be proportionate to the level of risks faced by the organisation. |
+| Aligned       | Risk management needs to be aligned with the other activities in the organisation.                |
+| Comprehensive | To be fully effective, the risk management approach must be comprehensive.                        |
+| Embedded      | Risk management activities need to be embedded within the organisation.                           |
+| Dynamic       | Risk management activities must be dynamic and responsive to emerging and changing risks.         |
 
 ### PDF page 197
 
@@ -332,6 +332,8 @@ A financial services business can then prioritise which risk factors should be a
 Having ascertained and prioritised risk, a financial services business should put in place a contingency plan (or other risk mitigants) for this risk. It should ask itself, 'What can be done if this actually happens? '  and then begin to compose the steps it thinks are necessary to alleviate or deal with the risk.
 
 Some risk factors are out of a financial services business's control, but may be alleviated by having a long-term plan of diversification. For example, in recent years the UK has changed its position on both inheritance tax on non-domiciled UK residents and capital gains tax applied to UK-sited property, which has affected many structures managed by financial services businesses in offshore financial centres. Prior to that it has changed its position on pensions in several ways, and in 2006 it made substantial changes to its tax regime for trusts.
+
+> **Editorial check · PDF p. 202** Section 2.2.2 gives an illustrative 1–10 impact scale and traffic-light categories. It supplies no fixed multiplication rule, weights or colour cut-offs. Distinguish any scoring method supplied by the question from the course examples.
 
 ### PDF page 203
 

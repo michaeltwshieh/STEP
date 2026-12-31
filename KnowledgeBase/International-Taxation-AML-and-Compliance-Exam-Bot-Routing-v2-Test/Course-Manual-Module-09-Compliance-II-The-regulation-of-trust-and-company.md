@@ -299,6 +299,8 @@ As mentioned in Module 8 section 11.5, the Group of International Finance Centre
 Supervisors (GIFCS) is a group of offshore financial centres established in 1980 which
 promotes the adoption of international regulatory standards especially in the fiduciary
 
+> **Editorial check · PDF p. 261** The GIFCS cross-reference to Module 8 §11.5 points to the Wolfsberg Group. GIFCS is in Module 8 §11.7 (PDF p. 247). The present discussion continues under the printed numbering §2.2.1 on PDF p. 262. The full Standard is in Appendix 3.
+
 ### PDF page 262
 
 sector.[182] The GIFCS published its Standard on the Regulation of Trust and Company

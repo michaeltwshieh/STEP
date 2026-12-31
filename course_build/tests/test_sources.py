@@ -1,5 +1,6 @@
 """Compare derived files with the downloaded editions, without writing any output."""
 from collections import Counter
+import io
 import json
 import re
 import unittest
@@ -10,7 +11,8 @@ import pypdfium2 as pdfium
 from course_build.catalog import MODULES, sections, BOTS
 from course_build.sources import CORE, ROOT, NAMES, inspect
 from course_build.convert import compact, trim, verify_start
-from course_build.split import read_inputs
+from course_build.split import read_inputs, compose, render
+from split_corpus import slug
 from course_build.package import assemble
 
 
@@ -66,7 +68,13 @@ class SourceTests(unittest.TestCase):
     def test_rendering_files(self):
         for code in NAMES:
             folder=ROOT/"KnowledgeBase"/NAMES[code]
-            images=list((folder/"figures").glob("*.webp"))
+            if folder.exists():
+                images=list((folder/"figures").glob("*.webp"))
+            else:
+                # The split archive is optional. Exercise the real PDF renderer
+                # in memory, without creating any solution files in KnowledgeBase.
+                _,figures=compose(code,read_inputs(code),slug)
+                images=[io.BytesIO(blob) for blob in render(code,figures).values()]
             self.assertTrue(images)
             for p in images:
                 with Image.open(p) as im:

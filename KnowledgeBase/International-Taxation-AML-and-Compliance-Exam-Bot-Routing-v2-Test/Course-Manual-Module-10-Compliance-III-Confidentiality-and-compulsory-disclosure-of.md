@@ -813,6 +813,8 @@ of large trusts, or a fastidious client, trust accounts may be prepared more fre
 For small trusts or trusts where there has been little or no significant activity, the
 accounting period may be longer.
 
+> **Editorial check · PDF p. 290** Section 2.4 places preparation of trust and underlying company statements outside the examinable syllabus. For a beneficiary’s request, check the trustee’s duties to keep records and render current accounts (PDF pp. 287–289 and n.234), local law (§1.2) and any terms governing form or frequency (§§2.4–2.5).
+
 ### PDF page 291
 
 The accounts may be drawn up to the date of the anniversary of the creation
@@ -860,6 +862,8 @@ on the part of one or more of the following:
 - the custodian nominees of investment brokers (to whom powers of investment
 and/or holding investments have been delegated)
 - other delegates or agents retained by the trustees.
+
+> **Editorial check · PDF p. 291** The audit clause 17.2 here, clause 17.3 on PDF p. 295 and clause 17.4 in footnote 214 on p. 280 refer to a separate Trusts course. This course’s Appendix 1 concerns tax information exchange. The cited trust instrument is absent.
 
 ### PDF page 292
 

@@ -42,6 +42,22 @@ are approaching retirement. There are 10 cousins in generation three (G3), four 
 in the business. Some of G3 are married and G4 has now started to enter the world.
 
 > Layout note — The four G2 siblings each own 25% and work in the business. Of ten G3 cousins, four work in the business. The text does not reproduce each family connection in the diagram.
+<!-- VERIFIED_LAYOUT_TRANSCRIPTIONS_V1 -->
+## Verified layout transcriptions
+
+### Family connections (Appendices PDF pp. 5–6)
+
+The diagram on p. 5 shows twins branching from a shared stem and dotted
+links for adoptive or foster children. On p. 6 crossed symbols show the
+deceased founders, green fill indicates work in the business and 25 means
+25% ownership. An unfilled spouse symbol is separate from a descendant.
+
+| G2 branch in birth order | G3 children | G3 working in business | G4 descendants |
+|---|---:|---:|---:|
+| John | 2 | 1 | 2 |
+| Anne (Ann in prose) | 2 | 0 | 2 |
+| Jean | 2 | 1 | 0 |
+| Tom | 4 | 2 | 1 |
 
 ## Footnotes
 

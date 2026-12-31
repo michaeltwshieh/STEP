@@ -341,6 +341,8 @@ on regulated exchanges.
 The PSC regime requires entities to keep their own up to date PSC information on their
 own register and to confirm the details on the PSC register annually. This is done via
 
+> **Editorial check · PDF p. 315** This passage gives 10 July 2026 for 6MLD adoption following the discussion of Directive 2024/1640 (PDF p. 313). Module 1 (pp. 15–16) gives 10 July 2027 in the context of Regulation 2024/1624. Keep the separate register access dates distinct. Flag any unresolved adoption date.
+
 ### PDF page 316
 
 the new Confirmation Statement process introduced in June 2016 that replaced the
@@ -456,6 +458,8 @@ Registered agents are required to retain the following information on the ultima
 The Cayman Islands is an example of a jurisdiction which has tried to comply with international standards of transparency by adopting a compromise between FATF methodology (i) and (ii), as referenced in section 1.5 above.
 
 Companies incorporated in the Cayman Islands (save for those listed on the Cayman stock exchange and regulated investment funds) are now required to maintain a Register of Beneficial Ownership at the company's registered office. The prescribed information in the register is not open to the public, but the government can get access to it when the need arises. Information in the register must be provided electronically by the regulated service provider managing the company to the Cayman Islands' Competent Authority. The database of the Competent Authority may then only be searched on a lawful request being made by the Cayman Islands' or the UK's law enforcement authorities. In this way an element of confidentiality is preserved.
+
+> **Editorial check · PDF p. 318** The BVI passage uses ‘25% or more’ or other control and separate 15-day periods for the entity and its agent. Compare the Bahamas (PDF p. 322), DIFC and Hong Kong (p. 323) before transferring a percentage, deadline or control test between jurisdictions.
 
 ### PDF page 319
 
@@ -722,6 +726,8 @@ In principle, all UK trusts have to register, although there are some exclusions
 
 A trust which has UK tax liabilities will still have to register even if it falls within one of the exempt categories.
 
+> **Editorial check · PDF p. 325** The 30-day creation or change statement precedes the 1 September 2022 update on PDF p. 326. For registration, check that update, exclusions, tax liability and the separate Will trust period. Avoid assuming that every change has the creation deadline.
+
 ### PDF page 326
 
 Registration is generally required either by 5 October or 31 January after the end of the tax year in which the tax liability arises.
@@ -753,6 +759,8 @@ The following information will need to be registered:
 - identity information in respect of each of the beneficial owners of the trust, together with details of the nature and extent of their beneficial ownership.
 
 The beneficial owners include the settlor, the trustees, the beneficiaries and anybody who holds certain powers in relation to the trust, including the power to amend the trust, to make distributions or to change the trustees. It also includes anybody who is required to consent to the exercise of any of these powers. It also includes anybody named in a letter of wishes as a potential beneficiary.s.
+
+> **Editorial check · PDF p. 326** The updated summary specifies 90 days from creation or two years from death for a Will trust. It mentions a UK-resident trustee for the non-UK business-relationship route. Section 6.4.2 uses broader conditional wording. Identify the date, trustee residence and independent tax or land triggers. Distinguish direct land acquisition from acquisition by a company (PDF p. 329).
 
 ### PDF page 327
 

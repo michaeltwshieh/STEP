@@ -91,6 +91,8 @@ automatic exchange of tax information, inaugurating the era of a second standard
 information exchange in which tax information will be shared periodically and systematically
 between parties.
 
+> **Editorial check · PDF p. 6** For exchange on request distinguish the Global Forum’s anticipated relevance standard here from the treaty and TIEA examples in Module 6 §§1.1 and 1.3 (manual PDF pp. 160–161). The historical FATCA example applies 30% to US-sourced withholdable income. For the actual reporting destination under each IGA compare Module 6 §2.2 (manual PDF p. 164).
+
 ### PDF page 7
 
 Appendix 1: A brief history of the modern tax related disclosure and exchange of information initiatives

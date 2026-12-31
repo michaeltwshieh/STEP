@@ -235,3 +235,15 @@ Title:
 Signed for and on behalf of XYZ Investment Management Inc., by Name:
 
 Title:
+<!-- VERIFIED_LAYOUT_TRANSCRIPTIONS_V1 -->
+## Verified layout transcriptions
+
+### Notices and attachments (Appendices PDF pp. 39, 42–44)
+
+The two address and fax blocks on p. 42 belong to clause 13.3, first the
+Fund and then the Investment Manager. Clause 13.4 follows both blocks.
+Clause 9.1 refers to fee particulars in Appendix A and clause 13.4 to
+authorised persons in Appendix B. Neither attachment is supplied in this
+specimen. Keep the references and flag the missing particulars. The two
+execution blocks on p. 44 are for the Fund and the Investment Manager,
+each with a signature line, name and title.

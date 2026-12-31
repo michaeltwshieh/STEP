@@ -1,0 +1,1375 @@
+{
+  "baseline": "ad2e62b",
+  "seed": "STEP-CLI34-CLI35/2026-12-31/second-review/1",
+  "sample": "One syllabus outcome per module. Four one-mark criteria per question.",
+  "versions": {
+    "CLI34": {
+      "original": {
+        "source_bundle_sha256": "c54c6d132d4ecdd86c264739c76a23ecddee0d8de2ae0e03ebc82432dc3fc823",
+        "workflow_bundle_sha256": "76767b3ad9341874b9738f78b30adb59e72e8cd61e95442f20bda1d85de3d3cf"
+      },
+      "new": {
+        "source_bundle_sha256": "578ed3be3e7a63b3847999b87419b8fa4089d355f326545bab07d1e08a239ea7",
+        "workflow_bundle_sha256": "5c64850b634638a4646d7784a591a90acfb60fc4ee421a280518ea3ce9766c47"
+      }
+    },
+    "CLI35": {
+      "original": {
+        "source_bundle_sha256": "a94e668a1b7bf08bf68fbf249ef6d8a317ddbb8bc31a5d621914a0dca454d36d",
+        "workflow_bundle_sha256": "4d5fc1665aced0d37c92627803dc81149e6c6c70a7135cbdcbfdbe1a0d1ad709"
+      },
+      "new": {
+        "source_bundle_sha256": "4373b6cf1906957c0881dd9e679aa4da937c16b20870c52828a754f6da86cc43",
+        "workflow_bundle_sha256": "69569e43bcf5b7ddb0bf710b3694a5c92c27f9baaf886caf5e55ba594bc8b4c8"
+      }
+    }
+  },
+  "questions": [
+    {
+      "set": "Investment A",
+      "question": 1,
+      "module": 3,
+      "outcome": 3,
+      "topic": "Money market instruments",
+      "course": "CLI34",
+      "original": 4,
+      "original_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "fd4f1e6b85ce34725374b5f4323931a8c346429578c44a7ee2ab88e3ad50c63a",
+        "plan_sha256": "c6831915a8e8d5c837eb987591dba0c4a1d90657d51e69521341bbe1305f13fb"
+      },
+      "revised": 4,
+      "revised_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "10132069652f5325052b1e77d290f9da5f698a5ce294e476354ee6361a5fda75",
+        "plan_sha256": "5e0971690386c3c5a9d95cfe0767d75a2b01a7c6e4f365801eec964e9058a683"
+      }
+    },
+    {
+      "set": "Investment A",
+      "question": 2,
+      "module": 6,
+      "outcome": 2,
+      "topic": "Exercise and settlement of options",
+      "course": "CLI34",
+      "original": 4,
+      "original_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "b1f8221a28d19db96ac99b8b12460bf9046b5f729382ca865f637985fa9076d9",
+        "plan_sha256": "2b27e29e6b12cf1dd43c55f596dbb211ae92bd420afe417470e34e1feff0a6d4"
+      },
+      "revised": 4,
+      "revised_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "3634b8aa47a65fdd05f88b28841b2bb226a1febc3a02a4886ff9355470e9a479",
+        "plan_sha256": "3891bec55d6a7ee6a30f48ba9480b6c8354eb823632ab7a156b8b5d0305b8da3"
+      }
+    },
+    {
+      "set": "Investment A",
+      "question": 3,
+      "module": 12,
+      "outcome": 1,
+      "topic": "Delivery of chattels",
+      "course": "CLI34",
+      "original": 4,
+      "original_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "95c850071669a617d6558978a038cfd6634c091c256ae88565b4ee207aad744b",
+        "plan_sha256": "3c7dd0015da7a13a8386afca3fe16ed36e4d2de60ea03cd4822a99abd3b7624e"
+      },
+      "revised": 4,
+      "revised_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "965d31777f2864f491df8b71664c74319b906c94122056df664123da4d65ee42",
+        "plan_sha256": "64628b46b6501f0259ec376907be86816807aecb2dc5e0f031b95689226eb087"
+      }
+    },
+    {
+      "set": "Investment A",
+      "question": 4,
+      "module": 8,
+      "outcome": 4,
+      "topic": "Structured product diagram",
+      "course": "CLI34",
+      "original": 4,
+      "original_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "e1a3194e55b76f08556dd0e106e08835b5911ca292c1a3d6327ac0d1596a3ef9",
+        "plan_sha256": "269bba38fbc72c263b4811d04f8f57b11b7054ae6f999afdc94387e6f2cbfbf6"
+      },
+      "revised": 4,
+      "revised_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "2bfc56711aadc6f8ec6dc11567bdc79c2efcc2c1533fcbdf0de55aad948c20ac",
+        "plan_sha256": "0cfa7916b41d397485b33825c8a622a152a5d1416d3dc63682301842cac7fc35"
+      }
+    },
+    {
+      "set": "Investment A",
+      "question": 5,
+      "module": 5,
+      "outcome": 2,
+      "topic": "New issue and trading",
+      "course": "CLI34",
+      "original": 4,
+      "original_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "11bd896eced4c281d071bd59d6e493e48ca3b46e05c0d8559ba2a436f7094751",
+        "plan_sha256": "fc46499428bf497731f076dc09b60d69cc9e2c65630a68757e7cf31e9ca854f7"
+      },
+      "revised": 4,
+      "revised_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "5a98b0e70fb468fa1fd1311fab47db838fbd93804a221078859a74a0313008f0",
+        "plan_sha256": "f4613f188b7dd61c07c21820a4433594e6acf5690524c50413b9059f14e43b55"
+      }
+    },
+    {
+      "set": "Investment A",
+      "question": 6,
+      "module": 4,
+      "outcome": 9,
+      "topic": "Bond selection and monitoring",
+      "course": "CLI34",
+      "original": 4,
+      "original_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "a772756bbcc7e612eb191b94c4ac968f4cbbf70e00e9b719251205ca3c55a804",
+        "plan_sha256": "f903a678c8c3984fcb6ba290b4e198c9f3b2611fc98a031f63165c57fea91b34"
+      },
+      "revised": 4,
+      "revised_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "b627d7818a9f7a47c811a3864378b8c315e775088f4c9c9c8a7939085c259633",
+        "plan_sha256": "d1be91177a6701584fc788dcc685a99461c139f5db4dfb100d0e6310027ea846"
+      }
+    },
+    {
+      "set": "Investment B",
+      "question": 1,
+      "module": 9,
+      "outcome": 2,
+      "topic": "Private equity stages",
+      "course": "CLI34",
+      "original": 4,
+      "original_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "2d2801f42d6a7f23ee27f7d8ba1a49dc24c58fe768b2a43ac65bbf4462430fd1",
+        "plan_sha256": "f73815f15137c8820dde067614921c637bfb85cc9b9f852d3e3f377818206882"
+      },
+      "revised": 4,
+      "revised_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "1d6d0c7f6b21c70a55e35bb35e91ab10ac8f97d0e8cb1b2eb71d0b38aa3eac27",
+        "plan_sha256": "e22acb9a42762d1a02f7776c2031b4743a96129538f3bd2e776cf5e7bfe399ba"
+      }
+    },
+    {
+      "set": "Investment B",
+      "question": 2,
+      "module": 1,
+      "outcome": 5,
+      "topic": "Delegation and review",
+      "course": "CLI34",
+      "original": 4,
+      "original_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "a7b88af70003e9dc11dca9a92187fb7a70169b98575b07cdb29e4d04381cda7f",
+        "plan_sha256": "f905a4b61f220d623665fe19d370160a38efebc60b80a898e1fd4493ea9dc9c5"
+      },
+      "revised": 4,
+      "revised_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "e5e09d8435ae7fb13578d56f906061b4654a1d52dbadd84cbdf63bdad7f158cc",
+        "plan_sha256": "767ee4fc97819c34f98e9897ccf21b55905fc7e9aaa44f9e89d7b8deaa3a99e0"
+      }
+    },
+    {
+      "set": "Investment B",
+      "question": 3,
+      "module": 11,
+      "outcome": 5,
+      "topic": "Property diversification",
+      "course": "CLI34",
+      "original": 4,
+      "original_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "d0d952ddc59a8ee21d30ed8a8291fd9259d5d374fe9af35bf240b86baf28e0be",
+        "plan_sha256": "547da18b4032d9d7730bf8a66d7c7c4b19235b9647226575e8b0425071b02c3a"
+      },
+      "revised": 4,
+      "revised_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "952c94241a5ecaed7a9edd00f94f93017ef964fa3650979e014b268da760d463",
+        "plan_sha256": "0cc50a8ed672cb1c272bba4611232661917c232f63e09f581756f24dc8b4f86b"
+      }
+    },
+    {
+      "set": "Investment B",
+      "question": 4,
+      "module": 10,
+      "outcome": 12,
+      "topic": "Business succession",
+      "course": "CLI34",
+      "original": 4,
+      "original_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "e38a5a64fa212a4aff768cebd632dabc838d3ecc10084febc35234598de32a71",
+        "plan_sha256": "9d4f4f71c60944477249e4e70404268f7ada21c4f5a435e7991e2846cedbb99f"
+      },
+      "revised": 4,
+      "revised_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "c4df8f2d3fd6f18bbe5caeac57d59ee000b9f54a458607ad6c8e3c462f1c9673",
+        "plan_sha256": "07c0bd0c0d488fd75fde459fb5d87333e417e7b87e7200d66118745d312b6f47"
+      }
+    },
+    {
+      "set": "Investment B",
+      "question": 5,
+      "module": 2,
+      "outcome": 5,
+      "topic": "Allocation and risk",
+      "course": "CLI34",
+      "original": 4,
+      "original_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "17d8d87320594f157031f671b4715c1d6e5ca86ef15dc0169f5bf2d37f2e2b2e",
+        "plan_sha256": "f31ea43034394a2a641d3046d9cf0967dc445cbf01208cd0eeb7f547bca5c05b"
+      },
+      "revised": 4,
+      "revised_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "07d4aa2b44f53863c84bc56602daa4ee6de9fcf4ec95c865ad69a4e4afcbff44",
+        "plan_sha256": "16e8e8fbc42f4326df90f5b378241c28a64f236eb8118c7609b479b7929ed759"
+      }
+    },
+    {
+      "set": "Investment B",
+      "question": 6,
+      "module": 7,
+      "outcome": 1,
+      "topic": "Collective investment",
+      "course": "CLI34",
+      "original": 4,
+      "original_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "292c5ac6bcb1cc471e5db2b7633408ddce3f99bbf8f735b983999c1af163a36a",
+        "plan_sha256": "fa2fb0078b386fdcfae12fdb883dadba95d686ae40deb6f43f0918f240146902"
+      },
+      "revised": 4,
+      "revised_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "17e59f8b15c0eb1c1945b0d873374d4c1db5c2c9cc63b3ac35347604578efee0",
+        "plan_sha256": "1622cf65eece1b3122d4a6f63807c3b5bbf81899ea64eeb6ff7224a70a8881b6"
+      }
+    },
+    {
+      "set": "Tax A",
+      "question": 1,
+      "module": 8,
+      "outcome": 4,
+      "topic": "Financial regulation",
+      "course": "CLI35",
+      "original": 4,
+      "original_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "d7d938906175073c06414ddccbb58abee9b6cc2ca544f679462cb9abb061003a",
+        "plan_sha256": "8d4a1c92811335a009d69ce89e87d5d504c18604f87ed1e888df2c99ea9a7ff6"
+      },
+      "revised": 4,
+      "revised_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "3a9caaec26a887d630d9fb2cd633cb1054ba306977c7931d80f18f43456be5f9",
+        "plan_sha256": "0c603b80b78a1e1ef90e5fb039d9c8dee71ceb70d16ff19ffc9e37a9c46e2b91"
+      }
+    },
+    {
+      "set": "Tax A",
+      "question": 2,
+      "module": 10,
+      "outcome": 5,
+      "topic": "Disclosure to a foreign court",
+      "course": "CLI35",
+      "original": 4,
+      "original_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "9190c614797c244375e5acde3c931baa8bd3bde1e1318f390cc4f5cd1a85cfc0",
+        "plan_sha256": "3bdeca31a5039734f6c2abc6cee8ef7a72e8957c7ff8a6a9de897faa1fde4085"
+      },
+      "revised": 4,
+      "revised_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "e5d64ac5d1a87295904f844c64250917c2e3fdbfd0431f2b750f6cb6fe5dbafc",
+        "plan_sha256": "af4eb73d640c956d790c7bb64abdca0e3ebe74b38bd27f74b0abf2d8a35c3f66"
+      }
+    },
+    {
+      "set": "Tax A",
+      "question": 3,
+      "module": 1,
+      "outcome": 4,
+      "topic": "Jersey reporting",
+      "course": "CLI35",
+      "original": 4,
+      "original_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "1a291e1b97d024d643dec64926ea802c45cabea9db2215264f09dc074d444263",
+        "plan_sha256": "93313632e4c1e06ef40ad02b1439df4413d0dc262bbbbd81e7e339ef2f9c67d8"
+      },
+      "revised": 4,
+      "revised_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "a5e668daa97f2fce75d738f868450608f075682f9e22233be02853c53519d493",
+        "plan_sha256": "1ec45ab5517a9e94f6edf1c8a7e7a410a1c691ef96523c3c1fb1e59e82e8d076"
+      }
+    },
+    {
+      "set": "Tax A",
+      "question": 4,
+      "module": 2,
+      "outcome": 5,
+      "topic": "Terrorist financing",
+      "course": "CLI35",
+      "original": 4,
+      "original_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "e6ff032944c5cdb1c952abff0ffc607aeaf57eb0ceb0cb095bec412103a68ccb",
+        "plan_sha256": "ddc6abfa4d13dbbe059c2bf4a47a46c883a908dfd6d22c451a4381a0beebc0dd",
+        "third": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "revised": 3,
+      "revised_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "3e4927dd8b10bdadd56a761efed09e7ac043555b52baef0ae4691f9abe85addc",
+        "plan_sha256": "bf79c6e0643049fa786a77d56acd340c51c46885930eade176dfa86a23887b9e",
+        "third": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "set": "Tax A",
+      "question": 5,
+      "module": 6,
+      "outcome": 2,
+      "topic": "FATCA reporting",
+      "course": "CLI35",
+      "original": 4,
+      "original_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render_with_placeholders",
+        "response_sha256": "384036bbf850370a593d2e6278da54a020c5450af0b39a1b82837215743b44b6",
+        "plan_sha256": "9833fa84bfe53e833c9ea8183f59b4abe1760f19af121be3821b338ebb8e5571"
+      },
+      "revised": 4,
+      "revised_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "2d36db55d15d26a0ac6e2add3f0b6507ea631750c0cd4f1b52fa3649a8171486",
+        "plan_sha256": "a5a3624746ffff2d29fb3978418607ef2c3380d5b14583a65ce9e4ac78fb4315"
+      }
+    },
+    {
+      "set": "Tax A",
+      "question": 6,
+      "module": 9,
+      "outcome": 3,
+      "topic": "Service provider transparency",
+      "course": "CLI35",
+      "original": 4,
+      "original_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "f3e485bb1b8457bd30a290bf4f4fc4078e1a7734f0a5a24ecaca75495227cc00",
+        "plan_sha256": "94414f93067ae1a605fe253ae95b75a3da4f5f5868c9a7ab428b9b7269d3ee7a"
+      },
+      "revised": 4,
+      "revised_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "1a4e8281fbc409fec66b99a00a882eb0776662ec217a5a21095d41155d17d9dd",
+        "plan_sha256": "d66812f06190974fcdc7d994a0fecf6bab27b6cab979cd21677fbb805f00e9e3"
+      }
+    },
+    {
+      "set": "Tax B",
+      "question": 1,
+      "module": 7,
+      "outcome": 3,
+      "topic": "Operational risk",
+      "course": "CLI35",
+      "original": 4,
+      "original_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "c7465e7c7eefed0db6fadba331d2c4a7c6e539657c654b4da6bdc099a6ef3663",
+        "plan_sha256": "da6928a7eb6ec6629940207dda4397d7b99dd88e56a13467b24791e969a72159"
+      },
+      "revised": 4,
+      "revised_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "274762a0ba6fb9310149fb3769dde768a603a8932f8077ce27d64f9aa0ff844b",
+        "plan_sha256": "20781965c74f8064899a6e5cf084ac6da897db5234f01463b937fb819aa29086"
+      }
+    },
+    {
+      "set": "Tax B",
+      "question": 2,
+      "module": 3,
+      "outcome": 2,
+      "topic": "Civil recovery",
+      "course": "CLI35",
+      "original": 4,
+      "original_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "17620368c9af25ab4fbe08f36be40e5ddf7c70275f1175370685c7f94a8fcdff",
+        "plan_sha256": "c224357f0791bdacf8d22442fcc8b0eface47df4abf823bc797a0704909d4cc6"
+      },
+      "revised": 3,
+      "revised_record": {
+        "awarded": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "3c39e49c543eb1c86e6cd69d14438a138aee9a2fec9761def34a63f262a19af5",
+        "plan_sha256": "d91db4f7e65c0bf0cc60b9ab08ee7e1df5758a3a9f9e4410a5b8e180542efab6"
+      }
+    },
+    {
+      "set": "Tax B",
+      "question": 3,
+      "module": 4,
+      "outcome": 1,
+      "topic": "Taxable profit",
+      "course": "CLI35",
+      "original": 4,
+      "original_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "bb3491980b6d533833d1440b5ad478291d92b695385054cdf0a9cb6aa6f10779",
+        "plan_sha256": "3ce97b70c8b8f2cd9b455e06b26f2180899f3ae476ab1b4c0ac44ae857745964"
+      },
+      "revised": 4,
+      "revised_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "22339bf3dd38e32c5281f717cb60a6a59ddc36ffe111eaf22874f586b1926fef",
+        "plan_sha256": "a1ac25baddf612a879bbd7354b570f02d4bdfc8bd3bf6bca61c1920d7f45f202"
+      }
+    },
+    {
+      "set": "Tax B",
+      "question": 4,
+      "module": 5,
+      "outcome": 4,
+      "topic": "Corporate residence",
+      "course": "CLI35",
+      "original": 4,
+      "original_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "d6d8897a53e55d7925f5cf09640791c0435c37127d2034012639d98c3cdafc28",
+        "plan_sha256": "8583b70dbbbfcd4d219cec60da54aa8ac2699f5045b2f21f9be79d8e2d0c90fe"
+      },
+      "revised": 4,
+      "revised_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "a871f9dab70c92aadc5162af9095c833d8d56da0b05fc03c29222d04e227996b",
+        "plan_sha256": "7d90a0d93d1b71ef8a2538be350f9435c85844db020c04e5c0613da7ceffa964"
+      }
+    },
+    {
+      "set": "Tax B",
+      "question": 5,
+      "module": 11,
+      "outcome": 2,
+      "topic": "EU transparency",
+      "course": "CLI35",
+      "original": 4,
+      "original_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "a028901591650d434c1de6f5dc292f56e71d42da6244c4dc3540dace59512c6f",
+        "plan_sha256": "0e90bf697c58b650421216c67c57cd7661b4279ea1b0b8525331c8b603ab18f3"
+      },
+      "revised": 4,
+      "revised_record": {
+        "awarded": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "second": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "VALID",
+        "decision": "render",
+        "response_sha256": "22dfe1c8e148f00b0a7d204435eb9a4d19dee5e1a28962a058ac51cff4709663",
+        "plan_sha256": "95c15c157e629661e9b483859865aacd363f023f800c88ee2869cb568f5dbd54"
+      }
+    }
+  ]
+}

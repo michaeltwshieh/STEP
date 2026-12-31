@@ -149,6 +149,8 @@ Launderers often divide a large deposit up into many smaller transactions of amo
 
 The aim is to avoid detection of larger transactions by any monitoring systems and thresholds set by the financial institution.
 
+> **Editorial check · PDF p. 10** The cash reporting figures in §2.1 are examples by jurisdiction. Check suspicion and reporting separately under §§4.4 and 4.6 (PDF pp. 20–22, 26–27). A smaller deposit can still be suspicious.
+
 ### PDF page 11
 
 ## 2.1.2 Use of monetary instruments
@@ -369,6 +371,8 @@ included requirements that the beneficial ownership registers be more adequate a
 accurate and that member states will be required to implement real estate registers
 showing such information as the ownership and acquisition price. The provisions of
 6MLD must be adopted by 10 July 2027. According to 6MLD access to registers of
+
+> **Editorial check · PDF p. 15** Footnote 11 gives a 30-day TRS period. For a dated registration question also check Module 11 §§6.4–6.4.2 (PDF pp. 325–326), including the September 2022 update. Distinguish creation, changes and existing trusts.
 
 ### PDF page 16
 
@@ -882,6 +886,8 @@ conduct, or discloses to such police or Reporting Authority any matter on which 
 a suspicion or belief is based, the disclosure shall not be treated as a breach of any
 restriction upon disclosure of information by any enactment or common law and shall
 not give rise to any civil liability.’
+
+> **Editorial check · PDF p. 27** The final paragraph concerns liability for disclosure. Separately check continued dealings and consent (PDF p. 26), tipping off (p. 28) and civil exposure for assistance (p. 29 and Module 2 §4.5, p. 58).
 
 ### PDF page 28
 

@@ -9,6 +9,19 @@ from .sources import CORE, NAMES, ROOT, inspect, require, sha, target, write
 ANSWERS_FILE = "Course-Manual-Self-Assessment-Answers.md"
 
 
+def outline_entries(code, page, text):
+    """Index practice prompts and restore run-in headings without changing the source."""
+    for line in text.splitlines():
+        if line.startswith("## "):
+            heading = " ".join(line[3:].split())
+            heading = re.sub(r"^(\d+(?:\.\d+)+)(?=[A-Z])", r"\1 ", heading)
+            if re.match(r"\d+(?:\.\d+)*\.? .+|(?:Example|Task) \d|(?:Module \d+: )?Self-assessment questions", heading):
+                yield f"- {heading} · p. {page}"
+        elif code == "CLI35" and page in (70,71) and re.match(r"1\.6\.[123] The UWO ",line):
+            # These numbered scenarios are inline paragraphs in the PDF.
+            yield f"- {line.strip()} · p. {page}"
+
+
 def split_pages(text, count):
     chunks = re.split(r"(?m)^<!-- PDF page (\d+) -->$", text)
     require(not chunks[0].strip() and list(map(int,chunks[1::2])) == list(range(1,count+1)),
@@ -94,8 +107,8 @@ def compose(code, inputs, slug, *, answer_only=False):
                     figures[image] = role,n
                     lines.append(f"[Check original page layout, PDF p. {n}]({image})")
                 refs.extend(f"{note}  *(PDF p. {n})*" for note in notes.get(str(n),[]))
-                for h in re.findall(r"(?m)^## (\d+(?:\.\d+)*\.?\s+[^\n]+)$",text):
-                    outline.append(f"- {' '.join(h.split())} · p. {n}")
+                if role == "Course Manual":
+                    outline.extend(outline_entries(code,n,text))
             if refs:
                 lines += ["## Footnotes",*refs]
             files[path] = "\n\n".join(lines)+"\n"
@@ -122,7 +135,8 @@ def compose(code, inputs, slug, *, answer_only=False):
     require(used == {k for _,k,_ in APPENDICES[code]} - withheld, "Unrouted appendix")
     warnings = WARNINGS[code]
     if withheld:
-        warnings = ("Use Module 6 for FATCA and CRS, including the case studies on PDF pp. 187–189. "
+        warnings = ("Use Module 6 for FATCA Tasks 6.1–6.4 (manual PDF pp. 174–176) and CRS Tasks 6.5–6.8 (pp. 187–189). "
+                    "Separate self-assessment questions start on p. 191. "
                     "The worked solutions are evaluator-only and excluded from this package.\n"
                     + TAX_EXTERNAL_REFERENCE)
     doc.extend(["","## Known source and index warnings","","- "+warnings,"",
@@ -131,7 +145,9 @@ def compose(code, inputs, slug, *, answer_only=False):
         if label in withheld:
             continue
         path = filename("Appendices",label,title,slug)
-        doc.append(f"- **Appendix {label}** — {title} · `{path}`")
+        markers = re.findall(r"(?m)^### PDF page (\d+)$",files[path])
+        span = ("p. "+markers[0] if len(markers)==1 else f"pp. {markers[0]}–{markers[-1]}")
+        doc.append(f"- **Appendix {label}** — {title} · `{path}` · Appendix PDF {span}")
     doc.extend(["","## Module file index and section outlines",""])
     for label,heading,path,a,b,outline in index:
         doc.extend([f"### {heading}",""])

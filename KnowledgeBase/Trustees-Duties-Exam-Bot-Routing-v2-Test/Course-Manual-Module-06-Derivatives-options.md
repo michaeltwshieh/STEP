@@ -671,6 +671,32 @@ dealing costs.
 The source describes premium as intrinsic value plus time value.  An option at
 or out of the money has nil intrinsic value, never a negative intrinsic value.
 
+### Exercise and sale before expiry (Course Manual PDF pp. 179–180)
+
+This is the April $17.50 call bought for $3.30, distinct from the February
+contract on p. 177. The 1 March underlying price is $24.00. For 100 shares,
+ignoring dealing costs, exercise gives ($24.00 − $17.50 − $3.30) × 100 = $320
+net. Selling the option gives ($7.65 − $3.30) × 100 = $435 net. The $115
+difference is the remaining time value of $1.15 per share.
+Footnote 105 on p. 180 calls it a March option. Page 179 gives 1 March as
+the quotation date and April as the expiry of the $7.65 call.
+
+### Cash-settled index options (Course Manual PDF pp. 182–184)
+
+Use the specified currency per point and contract count. In Example 6.9
+the FTSE call pays (9,100 − 9,000) × £10 = £1,000 gross per contract.
+The example mentions multiplying the quoted premium by 100 but gives no
+premium quote. Do not infer the net gain or change the £10 settlement rate.
+In Example 6.10 the SPX put pays (6,050 − 6,000) × $100 = $5,000 gross.
+The $13.50 premium costs $1,350, leaving $3,650 net per contract.
+
+### UK quotation tables (Course Manual PDF p. 187)
+
+Question 7 explicitly uses 1,000 shares per contract and prices in pence.
+The October 185p strike call is quoted at 24p in the first table and 38p
+in the second. Both tables print a market price of 190p. Check the expiry
+heading again in the second table because the columns have rolled forward.
+
 ## Footnotes
 
 96. Including the Argentine Mercado Termino de Buenos Aires; Australian Securities Exchange (ASX); Brazilian BM&F Bovespa; China Financial Futures Exchange (CFFEX); Dubai Mercantile Exchange (DME); EUREX; Euronext, part of Deutsche Borse; Mumbai National Commodity and Derivatives Exchange; NASDAQ Commodities Europe; Osaka Dojima Commodity Exchange (ODE); Shanghai Futures Exchange (SHFE); Singapore Exchange (SGX) and Tokyo Commodity Exchange (TOCOM).  *(PDF p. 170)*

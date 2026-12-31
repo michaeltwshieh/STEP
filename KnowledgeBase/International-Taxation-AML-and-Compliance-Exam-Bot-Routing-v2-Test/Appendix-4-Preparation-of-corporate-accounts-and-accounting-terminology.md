@@ -475,6 +475,8 @@ Tangible assets describe ordinary fixed assets, i.e. assets such as land and bui
 
 This term covers assets of an intangible nature, i.e. assets that you cannot touch, see, feel or smell such as intellectual property (patents, copyrights and registered designs) and goodwill.
 
+> **Editorial check · PDF p. 56** The rule under 400 precedes the line labelled ‘Long-term investments’ at 1,000. The printed totals reconcile using 500 + 100 + 400 = 1,000, then 1,000 + 100 − 400 = 700 net assets. Adding the 1,000 a second time would break the balance sheet.
+
 ### PDF page 57
 
 Appendix 4: Preparation of corporate accounts and accounting terminology
@@ -576,6 +578,8 @@ the unrealised capital gain is credited to a revaluation reserve that is part of
 shareholder’s equitable interest in the company (shareholders’ funds). The gain is not
 credited to the profit and loss as it is an unrealised (paper) gain that has not arisen
 through normal trading activities.
+
+> **Editorial check · PDF p. 58** The retained earnings paragraph calls the reserve ‘distributable’ and ‘unavailable’ in the same sentence. For Bermuda the generalisation about share premium also needs footnote 10. That note distinguishes the prohibition on dividends from share capital or premium from the separate contributed surplus account and its solvency condition.
 
 ### PDF page 59
 
@@ -691,6 +695,8 @@ as a matter of principle, which they intend to follow. The chosen accounting pol
 | Profit on ordinary activities before taxation          | 68,000   |
 | Taxation                                               | (20,000) |
 | Profit after Taxation transferred to Retained Earnings | 48,000   |
+
+> **Editorial check · PDF p. 60** The Appendix 6 §5.2.4 reference does not match this edition’s sanctions appendix. The matching ‘Schedules and notes to the accounts’ heading is Appendix 5 §5.2.4 (PDF p. 79).
 
 ### PDF page 61
 
@@ -909,6 +915,8 @@ Globe Investments Ltd is the underlying asset-holding company of the Livermore T
 | Rental income             |           | 22,700    |
 | Deposit interest          |           | 3,000     |
 
+> **Editorial check · PDF p. 64** Hackins shows the $2,500,000 Makin Trust loan as long-term but describes it as payable on demand. Compare §4.2.2 (PDF p. 54) on current classification. Preserve the specimen as printed and flag the inconsistency for any liquidity calculation.
+
 ### PDF page 65
 
 Appendix 4: Preparation of corporate accounts and accounting terminology
@@ -980,6 +988,8 @@ Retained profit transferred to Reserves 17,250
 |                                         |       | 106,850 |
 | Distributions to Livermore Trust        |       |  89,600 |
 | Retained profit transferred to Reserves |       |  17,250 |
+
+> **Editorial check · PDF p. 65** The first two lines complete the Globe trial balance on PDF p. 64. Both $12,000 and $89,600 are debits. The four prepaid months give $3,000 × 4/12 = $1,000. Allocate $1,500 advice fees as $1,000 company and $500 trust. See the joined accounts check below.
 
 ### PDF page 66
 
@@ -1077,14 +1087,7 @@ operating company. It has been included to refer to those structures where a com
 or a series of companies are used to hold family wealth managed by family members
 in accordance with specific governance rules and objectives that have been set by
 
-**Column view of the same page** (machine extracted, check ambiguous cells)
-
-|                                |   83,800 |
-|--------------------------------|----------|
-| Distributions:                 |          |
-| Beneficiary - A                |   38,000 |
-| Beneficiary - B                |   30,000 |
-| Transferred to Capital Account |   15,800 |
+> **Editorial check · PDF p. 67** The opening $83,800 continues the Livermore income account on PDF p. 66. Distributions total $68,000 and leave $15,800 for capital.
 
 ### PDF page 68
 
@@ -1234,31 +1237,7 @@ directors and signed by:
 AB, director
 CD, director
 
-**Column view of the same page** (machine extracted, check ambiguous cells)
-
-| Fixed assets                          |   note | $         | $          |
-|---------------------------------------|--------|-----------|------------|
-| Land and buildings                    |      2 |           | 4,500,000  |
-| Investments                           |        |           |            |
-| Quoted shares                         |        | 2,024,860 |            |
-| Bonds                                 |      3 | 2,000,000 |            |
-| Market-linked deposits                |      3 | 900,000   |            |
-|                                       |      4 |           | 4,924,860  |
-| Currents assets                       |        |           |            |
-| Debtors and prepayments               |        | 70,150    |            |
-| Cash at bank                          |      5 | 2,244,866 |            |
-|                                       |      6 | 2,315,016 |            |
-| Current liabilities                   |        |           |            |
-| Creditors and accruals                |        | (10,400)  |            |
-| Net current assets                    |      7 |           | 2,304,616  |
-| Total assets less current liabilities |        |           | 11,729,476 |
-| Provision for liabilities             |        |           | (10,000)   |
-| Net assets                            |      8 |           | 11,719,476 |
-| Shareholders' equity                  |        |           | $          |
-| Share capital                         |        |           | 2          |
-| Capital reserve                       |      9 |           | 18,427     |
-| Revaluation reserve                   |     10 |           | 214,191    |
-| Total shareholders' equity            |     10 |           | 11,719,476 |
+> **Editorial check · PDF p. 71** Read the amounts and printed note numbers separately. The checked table below restores the fixed assets subtotal and retained earnings. Match notes by title on PDF pp. 73–74 because some printed references are offset.
 
 ### PDF page 72
 
@@ -1376,12 +1355,6 @@ Issued share capital consists of two fully paid-up shares of $1.00 each. Authori
 | Dividends to equity holders        |                   |                     |                         | (50,000)             | (50,000)         |
 | Balances at 30 June 20__           |                 2 |              18,427 |                 214,191 | 11,486,856           | 11,719,476       |
 
-## Footnotes
-
-10. The Cayman Islands – s.34(2) of the Companies Law 2020 Revision permits the company to distribute from the share premium account; Bermuda – ss.40 and 41 of the Companies Act 1981 as amended provides for the allocation of the consideration received by a Bermudian company when it issues shares between share capital and share premium and s.40(2) prohibits distributions of dividends from share capital or share premium, but s.54(2) acknowledges that so-called capital contributions can be credited to a contributed surplus account which is then distributable to shareholders provided the company is, and remains, solvent; Jersey – s.39 of the Companies (Jersey) Law 1991 Revised Edition 2014 provides for a share premium account for par-value companies, and ss.114(4) and 114(7) state that distributions can be made to shareholders by debiting the share premium account provided the company is, and remains, solvent; the IBC jurisdictions allow IBCs to distribute from capital surplus subject to the usual provisos – see in Bahamas, s.34 of the IBCA 2000 amended; Anguilla – ss.19, 20 and 32 of the IBCA 2000, but not for companies incorporated under their Companies Act; Antigua – ss.30, 31, 51 and 52 of the IBCA 1982 as amended 2006, but not for companies incorporated under their Companies Act; Barbados – IBCA 1991 as amended 2007 but not for companies incorporated under their Companies Act; Saint Vincent and the Grenadines – ss.32, 46 and 47 of the IBCA Consolidated Version 2007; Saint Lucia – IBCA 1999 amended 2006.  *(PDF p. 58)*
-
-11. BVI – under ss.47 and 48 of the BVI Business Companies Act 2004 as amended the consideration paid for shares in entered as credited capital and according to ss.56 and 57 distributions can be made whenever the company passes the statutory solvency test; Guernsey – ss.278, 294 and 301–305 of the Companies (Guernsey) Law 2008; Isle of Man – the Companies Act 2006 applies to the New Manx Vehicle and Pt 11, ss.49–s.58 applies, but not to Manx companies incorporated under the Companies Act 1931 as amended. In Hong Kong, see Pt 6, Division 2, ss.297–301 of the Companies Ord Cap 622.  *(PDF p. 58)*
-
 ## Verified layout transcription
 
 The following searchable transcription preserves the values and headings from the
@@ -1443,3 +1416,61 @@ the authority for column alignment, signs and presentation.
 | Profit on ordinary activities before taxation | 68,000 |
 | Taxation | (20,000) |
 | Profit after Taxation transferred to Retained Earnings | 48,000 |
+
+### Linked company and trust statements (PDF pp. 62–67)
+
+The following arithmetic checks join the split statements. All amounts are dollars.
+Subtraction shows how the unsigned expense, loss and distribution lines affect each total.
+
+| PDF page | Statement | Reconciliation |
+|---|---|---|
+| 62 | Makin Trust income | 94,000 − 5,500 − 75,000 = 13,500 to capital |
+| 62 | Makin Trust capital | 100 + 2,500,000 + 10,600 − 1,000 = 2,509,700 |
+| 63 | Hackins retained profit | 111,000 − 11,460 + 6,000 − 94,000 = 11,540 |
+| 63–64 | Hackins net assets | 2,500,000 + 76,500 − 6,750 − 2,500,000 = 69,750 |
+| 64–65 | Globe trial balance | Debits and credits each total 3,011,600 |
+| 65 | Globe retained profit | 129,850 − 11,000 − 12,000 − 89,600 = 17,250 |
+| 66 | Globe net assets | 2,802,000 + 98,000 − 4,750 − 2,567,900 = 327,350 |
+| 64–66 | Globe equity | 100 share capital + 310,000 opening reserves + 17,250 retained profit = 327,350 |
+| 66–67 | Livermore Trust income | 89,600 − 5,800 = 83,800 before distributions |
+| 67 | Livermore Trust distributions | 38,000 + 30,000 = 68,000 |
+| 67 | Livermore Trust transfer to capital | 83,800 − 68,000 = 15,800 |
+
+### John Doe Investments Ltd — balance sheet at 30 June 20__ (PDF p. 71)
+
+| Item | Printed note | Detail $ | Total $ |
+|---|---:|---:|---:|
+| Land and buildings | 2 | | 4,500,000 |
+| Quoted shares | | 2,024,860 | |
+| Bonds | 3 | 2,000,000 | |
+| Market-linked deposits | 3 | 900,000 | |
+| Investments subtotal | 4 | | 4,924,860 |
+| Fixed assets subtotal | | | 9,424,860 |
+| Debtors and prepayments | | 70,150 | |
+| Cash at bank | 5 | 2,244,866 | |
+| Current assets subtotal | 6 | 2,315,016 | |
+| Creditors and accruals | | (10,400) | |
+| Net current assets | 7 | | 2,304,616 |
+| Total assets less current liabilities | | | 11,729,476 |
+| Provision for liabilities | | | (10,000) |
+| Net assets | 8 | | 11,719,476 |
+| Share capital | | | 2 |
+| Capital reserve | 9 | | 18,427 |
+| Revaluation reserve | 10 | | 214,191 |
+| Retained earnings | 10 | | 11,486,856 |
+| Total shareholders’ equity | 10 | | 11,719,476 |
+
+The subtotal labels describe ruled lines. Preserve both directors’ approval lines
+on PDF p. 71. In the notes on pp. 73–74 the headings are 3 quoted shares and
+bonds, 4 market linked deposits, 5 debtors and prepaid expenses, 6 cash at bank,
+7 creditors and accruals, 8 litigation provision, 9 share capital and 10 changes in equity.
+
+Income statement check (PDF p. 72) — 208,299 − 17,686 − 114,395 + 47,326 = 123,544.
+Retained earnings (PDF p. 74) — 11,413,312 + 123,544 − 50,000 = 11,486,856.
+The 126,871 revaluation gain and 18,427 unrealised exchange profit go to separate reserves.
+
+## Footnotes
+
+10. The Cayman Islands – s.34(2) of the Companies Law 2020 Revision permits the company to distribute from the share premium account; Bermuda – ss.40 and 41 of the Companies Act 1981 as amended provides for the allocation of the consideration received by a Bermudian company when it issues shares between share capital and share premium and s.40(2) prohibits distributions of dividends from share capital or share premium, but s.54(2) acknowledges that so-called capital contributions can be credited to a contributed surplus account which is then distributable to shareholders provided the company is, and remains, solvent; Jersey – s.39 of the Companies (Jersey) Law 1991 Revised Edition 2014 provides for a share premium account for par-value companies, and ss.114(4) and 114(7) state that distributions can be made to shareholders by debiting the share premium account provided the company is, and remains, solvent; the IBC jurisdictions allow IBCs to distribute from capital surplus subject to the usual provisos – see in Bahamas, s.34 of the IBCA 2000 amended; Anguilla – ss.19, 20 and 32 of the IBCA 2000, but not for companies incorporated under their Companies Act; Antigua – ss.30, 31, 51 and 52 of the IBCA 1982 as amended 2006, but not for companies incorporated under their Companies Act; Barbados – IBCA 1991 as amended 2007 but not for companies incorporated under their Companies Act; Saint Vincent and the Grenadines – ss.32, 46 and 47 of the IBCA Consolidated Version 2007; Saint Lucia – IBCA 1999 amended 2006.  *(PDF p. 58)*
+
+11. BVI – under ss.47 and 48 of the BVI Business Companies Act 2004 as amended the consideration paid for shares in entered as credited capital and according to ss.56 and 57 distributions can be made whenever the company passes the statutory solvency test; Guernsey – ss.278, 294 and 301–305 of the Companies (Guernsey) Law 2008; Isle of Man – the Companies Act 2006 applies to the New Manx Vehicle and Pt 11, ss.49–s.58 applies, but not to Manx companies incorporated under the Companies Act 1931 as amended. In Hong Kong, see Pt 6, Division 2, ss.297–301 of the Companies Ord Cap 622.  *(PDF p. 58)*

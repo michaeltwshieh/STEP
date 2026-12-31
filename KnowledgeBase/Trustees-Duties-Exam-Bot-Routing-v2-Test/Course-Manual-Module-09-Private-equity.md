@@ -990,6 +990,19 @@ the decade?
 11. Why is it difficult for retail, modest net worth, investors to invest in private equity?
 12. Identify three alternative methods for retail investors to obtain exposure to private
 equity.
+<!-- VERIFIED_LAYOUT_TRANSCRIPTIONS_V1 -->
+## Verified layout transcriptions
+
+### Market shares and fee bases (Course Manual PDF pp. 251, 262)
+
+The geographical percentages on p. 251 total 60 + 12 + 11 + 8 + 4 = 95%.
+The unallocated five percentage points are unresolved. Preserve the figures
+as printed if the regional breakdown matters.
+
+Page 262 illustrates annual management fees on $1 billion of assets at
+1–2%, giving $10–20 million. Its typical carried interest is 20% of realised
+profit after capital is returned, with an additional hurdle only in some
+cases. Check the actual agreement for the specific fee base and timing.
 
 ## Footnotes
 

@@ -50,7 +50,7 @@ def table_views(md, page):
 
 def flatten(code, inputs, files):
     index = files.pop("Content.md")
-    # Preserve every syllabus page in the same single file as Company Law.
+    # Preserve every page of this course's syllabus in a single file.
     syllabus = inputs["Syllabus"][0]
     starts = {s[1]:f"## Module {i} — {s[2]}" for i,s in enumerate(MODULES[code],1)}
     parts = [files["Syllabus.md"].splitlines()[0]]

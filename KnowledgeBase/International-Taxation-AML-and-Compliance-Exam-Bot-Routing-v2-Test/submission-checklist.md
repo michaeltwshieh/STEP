@@ -1,12 +1,15 @@
-# Before submission
+# CLI35 · Final practice review
 
-The course assessment format has not been independently verified. Apply this checklist
-only when the supplied assessment instructions require an upload.
+Use this for a requested file or final review. No current upload or assessment
+rules have been established here. Do not submit, publish, file or send anything.
 
-- Remove the candidate's name from the answer and filename if the instructions require anonymity.
-- Use the required file type and one file if the instructions require one upload.
-- Check any required cover page fields against the supplied instructions.
-- Confirm every sub-part is answered, the answer opens correctly and figures or tables are legible.
-- Run the final RoutePlan, coverage, authorities, source, gap and mechanical checks.
-- Confirm blind-case-study answers did not open Appendices 7 or 8.
-- Upload before the deadline stated in the supplied assessment instructions.
+1. Match the question numbers, commands, marks, format and any supplied limits.
+2. Confirm each answered unit has a current valid plan permitting that output.
+3. Verify each material claim against the correct course passage and case facts.
+4. Recheck selected option labels, polarity, workings, units and rounding.
+5. Reconcile requested instruments, schedules, execution and any explicit gaps.
+6. Verify dates, jurisdictions and reporting recipients. Confirm no answer
+   key or course Appendix 7 or 8 was used.
+7. Separate the practice answer from verification notes and technical records.
+8. For a requested file, check its readability and any supplied file or anonymity
+   rules without adding candidate identifiers. State any checks still outstanding.

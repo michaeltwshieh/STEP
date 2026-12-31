@@ -770,7 +770,7 @@ capital gain or loss, divided by the beginning price.
 The source uses the common mean of 7% to illustrate that the same expected
 return can have different dispersion and therefore different risk.
 
-### Table 2.2 — annual return summary (Course Manual PDF p. 57)
+### Table 2.2 — annual return summary (Course Manual PDF pp. 57–58)
 
 | Asset class | Arithmetic mean (%) | Standard deviation (%) |
 |---|---:|---:|
@@ -796,6 +796,34 @@ respectively, the source calculates:
 
 The source warns that portfolio risk is not obtained by simply taking the
 weighted average of the individual standard deviations.
+
+### Risk questionnaire (Course Manual PDF p. 60)
+
+Section 4.2 points to Appendix 21. The questionnaire appears in Appendix 23
+on Appendices PDF pp. 153–155. Appendix 21 contains transfer documents.
+
+### Allocation examples (Course Manual PDF pp. 64–68)
+
+The rows below aggregate the printed subcategories as percentages of the fund.
+Each row totals 100%. On p. 66 the first two stock weights complete the income
+example on p. 65. The balanced example begins under section 5.3.
+
+| Example and PDF pages | Cash and money markets | Bonds | Stocks | Alternatives | Real estate | Real assets |
+|---|---:|---:|---:|---:|---:|---:|
+| Risk-averse · 64 | 30 | 45 | 25 | 0 | 0 | 0 |
+| Income and liquidity · 65–66 | 10 | 55 | 35 | 0 | 0 | 0 |
+| Balanced · 66 | 10 | 35 | 40 | 15 | 0 | 0 |
+| Super-rich · 68 | 6 | 20 | 25 | 37 | 10 | 2 |
+
+The balanced model includes 10% structured under bonds and a separate 10% in
+index-linked structured products under alternatives. Count each holding once.
+
+### Signed returns in the two question tables (Course Manual PDF p. 70)
+
+| Annual total return | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 |
+|---|---:|---:|---:|---:|---:|
+| Stock A · question 3 | 4% | 8% | −4% | 7% | 5% |
+| Stock B · question 8 | 8% | −4% | 12% | −6% | 10% |
 
 ## Footnotes
 

@@ -268,3 +268,21 @@ EPS is a quick-and-easy measure of a company's profitability and is said to be a
 | 133 | Return on equity | 100 × operating profit ÷ shareholders’ equity |
 | 133 | Profit margin | 100 × operating profit ÷ total revenue from sales |
 | 134 | Earnings per share | Net profit available to ordinary shareholders ÷ issued shares |
+<!-- VERIFIED_LAYOUT_TRANSCRIPTIONS_V1 -->
+## Verified layout transcriptions
+
+### Ratio inputs and arithmetic checks (Appendices PDF pp. 131–134)
+
+These checks apply the appendix's conventions. The figures use dollars.
+
+| Page | Measure | Inputs and result |
+|---|---|---|
+| 131 | Quick liquidity | Example 3 uses 60,000 cash ÷ 120,000 current liabilities = 0.5. It excludes both receivables and inventory. Current assets total 180,000, giving a current ratio of 1.5. |
+| 131 | Long-term debt to equity | (50,000 bank loan + 100,000 bonds) ÷ 600,000 equity = 0.25. Exclude the 25,000 short-term notes. |
+| 132 | Return on total assets | 150,000 operating profit ÷ 1,000,000 total assets × 100 = 15%. The alternative net-assets base here deducts current liabilities only. |
+| 132–133 | Return on equity | Equity = 1,000,000 − 100,000 − 400,000 = 500,000. The printed formula uses operating profit before interest and tax, giving 150,000 ÷ 500,000 × 100 = 30%. |
+| 133 | Operating margin | 150,000 ÷ 2,000,000 × 100 = 7.5%. |
+| 134 | Earnings per share | Example 7 uses post-tax net profit available to ordinary shareholders, 105,000 ÷ 400,000 = $0.2625 per share. |
+
+Page 132 refers to Example 7 for net assets. Example 7 on p. 134 actually
+illustrates earnings per share. Do not transfer its profit into Example 5.

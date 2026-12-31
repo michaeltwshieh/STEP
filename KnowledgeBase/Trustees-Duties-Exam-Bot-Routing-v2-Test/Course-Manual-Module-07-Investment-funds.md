@@ -1308,6 +1308,43 @@ BHP and GOOG, falls by 20%?
 | Liabilities                                 |           |             |
 | Exxon shares borrowed from PB to short sell |           |   9,000,000 |
 | NAV                                         |           |  10,000,000 |
+<!-- VERIFIED_LAYOUT_TRANSCRIPTIONS_V1 -->
+## Verified layout transcriptions
+
+### Long/short equity and net asset value (Course Manual PDF pp. 215–216)
+
+The fund starts with $1,000,000 of capital. Its $800,000 long and $700,000
+short positions give 150% gross exposure and 10% net long exposure. The
+proceeds of the short sale appear in assets and the obligation to return the
+borrowed shares appears in liabilities. Footnotes 127–132 give the bases.
+
+| One month later, USD | Assets | Liabilities |
+|---|---:|---:|
+| GM long at +10% and Ford owed at −10% | 880,000 | 630,000 |
+| Short sale proceeds | 700,000 | |
+| Uninvested cash | 200,000 | |
+| Interest earned on 900,000 at 25 bp and paid on 700,000 at 26 bp | 2,250 | 1,820 |
+| GM dividend received and Ford dividend reimbursed | 16,000 | 7,000 |
+| Totals | 1,798,250 | 638,820 |
+
+NAV = $1,798,250 − $638,820 = $1,159,430. The gain is $159,430 or 15.94%
+to two decimal places, ignoring dealing costs and other expenses.
+
+### Fund quotation columns and conflicting inputs (Course Manual PDF pp. 220–221)
+
+| Question | Product | NAV | Market price |
+|---|---|---:|---:|
+| 11 | ABC open-ended fund | 36.48 | No price column |
+| 12 | XYZ closed-ended fund | 44.26 | 42.81 |
+| 14 | Investec ETF | 355.28 | 361.82 |
+
+Question 12(a) names ABC even though the accompanying table and part (b)
+name XYZ. Identify the fund before attributing an investment objective.
+
+**Source conflict.** In question 18 the prose names GOOG and states short
+sale proceeds of $8 million. The balance sheet names Exxon and shows proceeds
+of $9 million. Both give a borrowing of $9 million. Identify the discrepancy
+before using the opening NAV. Keep the alternative inputs separate.
 
 ## Footnotes
 

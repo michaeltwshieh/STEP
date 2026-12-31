@@ -122,6 +122,8 @@ def check_package(root: Path = ROOT, allow_development_artifacts: bool = False) 
         manifest = {}
     if manifest.get("schema") != MANIFEST_SCHEMA_V2:
         failures.append(f"unsupported SOURCE-MANIFEST.json schema: {manifest.get('schema')!r}")
+    if manifest.get("course") != "STEP Advanced Certificate in Trustees' Duties - Investment and Management of the Trust Fund":
+        failures.append("incorrect or missing course identity for CLI34")
     exam_code = manifest.get("exam_code")
     if exam_code != "CLI34":
         failures.append("SOURCE-MANIFEST.json exam_code must be CLI34")
@@ -147,6 +149,12 @@ def check_package(root: Path = ROOT, allow_development_artifacts: bool = False) 
         failures.append("stale source references in Content.md")
     module_refs = re.findall(r"^File: `([^`]+)`$", content, flags=re.MULTILINE)
     appendix_refs = re.findall(r"^\s*-\s+\*\*Appendix\b[^`]*`(Appendix-[^`]+\.md)`", content, flags=re.MULTILINE)
+    for label, relative in re.findall(r"^- \*\*Appendix (\w+)\*\*[^\n`]*`([^`]+)`",content,re.MULTILINE):
+        if not relative.startswith(f"Appendix-{label}-"):
+            failures.append(f"wrong registry path for Appendix {label}: {relative}")
+    for label, relative in re.findall(r"^### Module (\d+) [^\n]+\n+File: `([^`]+)`",content,re.MULTILINE):
+        if not relative.startswith(f"Course-Manual-Module-{label.zfill(2)}-"):
+            failures.append(f"wrong registry path for Module {label}: {relative}")
     if len(module_refs) != len(modules) or len(set(module_refs)) != len(modules):
         failures.append(f"Content.md does not contain {len(modules)} unique module registry paths")
     if len(appendix_refs) != len(appendices) or len(set(appendix_refs)) != len(appendices):

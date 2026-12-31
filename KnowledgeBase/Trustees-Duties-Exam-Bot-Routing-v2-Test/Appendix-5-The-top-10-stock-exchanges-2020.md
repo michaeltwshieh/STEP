@@ -191,6 +191,21 @@ There follows a selection of the better-known ECNs/MTFs.
 - Archipelago Exchange (ArcaEx) was acquired by NYSE Euronext and is now known as NYSE Arca; it accounts for 10% of all trades in New York.
 - Turquoise is an MTF based in London that has now been acquired by the London Stock Exchange Group.
 - A number of investment banks, such as Goldman and UBS, have independently established MTFs that fill client orders directly from their own portfolios.
+<!-- VERIFIED_LAYOUT_TRANSCRIPTIONS_V1 -->
+## Verified layout transcriptions
+
+### Exchange comparisons (Appendices PDF pp. 15–16)
+
+The first table is for 2020 and uses USD billions for both columns. The
+second starts on p. 15 and continues on p. 16. Its 2025 market caps are
+in USD trillions and trading volumes in USD billions.
+
+**Source alignment warning.** In 2020 rows 6 and 7 and 2025 row 8, numbers
+start under City and the final cell is empty in the PDF. The numeric pairs
+are 3,936 and 182 (Hong Kong), 3927 and 174 (Euronext), and 4.06 and 182
+(Hong Kong, 2025). Reading them as capitalisation and volume is inferred
+from the surrounding rows. Toronto's 2020 capitalisation prints as “2.056”.
+Flag the ambiguity if the answer depends on these figures.
 
 ## Footnotes
 

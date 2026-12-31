@@ -1,94 +1,197 @@
-# Routing Core - Trustees' Duties Investment and Management
+# CLI34 · Routing v2 for Trustees' Duties
 
-Run this algorithm for every MCQ, prose sub-part and drafting sub-part before using
-`section-a.md` or `section-b.md`. It is workflow only. `Content.md` is the sole map
-of legal sources.
+This is a procedure. Only the opened question and exhibits establish case facts.
+Only the relevant opened course passages support course propositions. Keep a
+short evidence record with verifiable findings, computations and source locations.
+Do not write a narrative of private deliberation.
 
-## 1. Input and mode
+## 1. Define the answer unit
 
-Transcribe the full question, every option, facts, marks, command word, polarity,
-attachments and requested deliverables. Namespace them as `exam_question:*`,
-`exam_attachment:*`, `course_manual:*` or `course_appendix:*`. An exam Appendix 22
-is never course Appendix 22. Split each item into independent answer units and set
-mode to exactly `MCQ`, `PROSE` or `DRAFTING`.
+1. Preserve the question number, labels, shared facts, exact verbs, polarity,
+   dates, figures, units, limits, option text, referenced exhibits and deliverables.
+   Capture each material qualification, including negatives and exceptions.
+2. Split independently answerable parts by output. Keep linked workings and
+   interpretation together. An MCQ about a document stays `MCQ`. Use `PROSE`
+   for explanations, advice, comparisons and standalone calculations. Use
+   `DRAFTING` only to produce the requested instrument, form or operational
+   document. Do not draft a document merely because it is mentioned.
+3. Carry shared facts into each dependent unit. Link later calculations to the
+   original inputs and checked unrounded results. Do not import a conclusion
+   from a different scenario. Keep alternatives separate.
+4. Use the stated marks or `null` when absent. Do not divide a shared total
+   arbitrarily. Missing marks alone do not prevent an answer. If the question
+   itself is cut off or an essential exhibit is missing, ask for the specific
+   missing item. Never invent missing options, figures or a user instruction.
 
-For every unit create the pre-answer RoutePlan before opening substantive files. Record
-the eight classification arrays required by the schema, facts, claims, entities,
-candidate routes, relationship sets, source access, gaps and final trace. Reserve MCQ
-selection and closest options until option analysis is complete.
+Start a fresh plan before course retrieval using `routing-v2/schema/route-plan.schema.json`,
+`schema_version` = `route-plan-v2.1` and `exam_code` = `CLI34`. Always work
+from this course’s current schema. Never reuse a completed plan or its verdict.
+Give facts, claims, calculations, routes, relationship sets and document fields
+distinct IDs. Use `case_refs` only for cases that matter to the question.
 
-## 2. Course-specific classification
+Set `answer_unit.calculation_required` explicitly. Use `true` for arithmetic
+inside any mode, including a numerical MCQ or a calculated clause. Use `false`
+for qualitative comparisons. For non-MCQs leave `polarity` and
+`selected_option` null, `mcq_options` and `closest_options` empty, and omit
+`target_verdict`. Leave conclusions open until verified.
 
-`jurisdiction_factors` records proper law, forum, place of administration, asset situs,
-manager or custodian location, and any connecting factor supplied by the question.
-`trust_architecture` records trust type, settlor directions, protector, underlying
-company and investment mandate. `actor_capacities` records settlor, trustee,
-protector, beneficiary, investment manager, custodian, adviser and company capacities.
-`power_characteristics` distinguishes investment power, administrative power,
-delegation, direction, consent, veto and discretion or duty. `relationships` records
-trustee-beneficiary, trustee-manager, trustee-company and transferor-transferee
-relationships. `lifecycle_stages` runs from mandate and due diligence through
-decision, execution, transfer, supervision, accounts and review. `governing_instruments`
-records legislation, trust instrument, mandate, IPS, agreement, deed and resolution.
-`standing` records who may instruct, decide, approve, challenge, receive information,
-enforce or seek a remedy.
+## 2. Capture facts and classify the problem
 
-Do not infer a risk profile, investment objective, trustee or director count, authority,
-beneficial ownership or asset title from a label. A power to invest is not automatically
-a power to delegate or a power to retain a concentrated asset.
+Give each material fact a disposition and locate it in the question or exhibit.
+Preserve signs, units, qualifiers and exact amounts. Use `subject_id` for a
+recorded entity or `null`. Use `entities: []` when there are no relevant actors
+or assets. When a role is known but legal form is unstated, select entity type
+`unspecified`. Do not guess a legal form. Support each precise count with a
+`cardinality` fact for the same entity, count and kind.
 
-## 3. Fact and claim ledger
+Omit inapplicable classifications. Only include a non-empty list for a dimension
+that affects this question. Use `supplied` with deciding facts or
+`choice_delegated` for an express choice. Mark a relevant unresolved issue
+`genuinely_unknown` with `value: null`. A missing detail matters only where it
+can change the answer.
 
-Record every material fact and every MCQ option claim. Each row has a source need and
-one disposition: `used - outcome`, `used - content`, `supported`, `refuted`, `partly
-true but not best`, `condition`, `not outcome-changing`, `input gap`, `materials gap`,
-or `materials do not resolve`. MCQ options and option claims must be one-to-one. No
-fact or claim may be orphaned.
+- `investment_context` identifies the asset, vehicle, holding and objective.
+- `mandate_and_constraints` covers decision authority, delegation, investment
+  limits, beneficiaries’ needs, liquidity and review duties.
+- `price_and_period` and `risk_and_return` cover cash flows, currency, pricing
+  basis, benchmark, return measure and risk. A pure pricing calculation can
+  use just the question inputs and the relevant formula.
+- `jurisdiction_factors`, `actor_capacities`, `relationships` and
+  `lifecycle_stages` are for questions where the law, parties or stage matter.
+  Distinguish the trustee, manager, custodian, shareholder and board as needed.
 
-## 4. Additive routing and second pass
+## 3. Choose sources before opening course passages
 
-Read the quick map, module outlines, appendix registry and syllabus references. Union
-routes triggered by every option, fact, relationship, requested document and plausible
-interpretation. Do a second pass independently, listing each relationship and each
-stage. Include a route only when it supplies a unique rule, authority, procedure,
-calculation, document component or consequence. A source for a portfolio-return
-calculation must be opened only if it changes the result or confidence. A drafting
-request for an IPS must route to the exact IPS appendix and any companion risk-profile
-form only when the question asks for it.
+1. Use the module owner, issue routes, section outline and appendix registry
+   in `Content.md`. Form a candidate set from each fact, option, requested
+   deliverable and plausible alternative.
+2. Check relationships and stages independently for missing conditions,
+   exceptions, authority, consequences, numerical conventions or document parts.
+   Keep a second source only if it could change a claim, result, drafting
+   component or confidence. A second pass does not require a second file.
+3. Prepare the working directory described in `README.md`. Keep the manifest
+   and original relative filenames. Register the question under `exam_question`,
+   supplied exhibits under `exam_attachment`, modules and `Syllabus.md` under
+   `course_manual` and course appendices under `course_appendix`. An exam
+   appendix stays an exhibit regardless of its number. Workflow files are
+   never answer evidence. Never access the manual answer key.
+4. Freeze `source_access.allowlist` before substantive access. Use one
+   entry per namespace/path with its intended role. Set `allowlist_frozen`
+   to `true`. Compute `allowlist_sha256` from the UTF-8 bytes of Python
+   `json.dumps(allowlist, sort_keys=True, separators=(",", ":"))` using SHA-256.
+5. Open only the declared inputs. Record each distinct file once in `actual_open`
+   with matching role, namespace, path and SHA-256 of its real bytes. Reconcile
+   both lists exactly. If a new file or different role becomes necessary, stop
+   that plan and start a fresh one with the revised scope. Never retrofit a
+   freeze, invent a read or erase an unauthorised access.
 
-## 5. Relationship sets and relevance gate
+## 4. Verify propositions and reconcile routes
 
-Use `XOR` for mutually exclusive regimes, actors, powers or precedents, `AND
-prerequisite` for each required authority, consent or document, `SEQUENCE` for
-decision, execution, transfer and recording, and `OPTIONAL overlay` for a protector
-consent, manager appointment, foreign asset or release activated by supplied facts.
-Keep alternatives isolated. The hard relevance gate asks what fact triggers a route,
-what unique contribution it makes, what answer letter, sentence, confidence,
-calculation or document part changes, and whether it fits the classifications and
-marks. Default to discard.
+Read the governing passage in context, including conditions, exceptions, table
+headers, adjoining pages and relevant `## Footnotes`. Confirm the date, actor,
+applicable regime, authority and stage. A reference to a case or outside text
+does not establish its full contents. Prefer the specific applicable rule to a
+general summary only after checking scope. If a real conflict remains, identify
+both passages and what turns on it. Never silently repair a source from memory.
 
-## 6. Exact verification and document chain
+- Include the actual question as a mandatory incorporated route. Incorporate
+  relevant exhibits. For course evidence give `source.pinpoint` as a precise
+  heading or short exact excerpt. Give each incorporated passage its
+  one-based `pdf_page` within that volume. If several pages matter, record
+  separate routes for them under the same file entry. An editorial check
+  is a prompt to read the passage. It cannot support a claim on its own.
+- Use `mandatory` with `incorporated` and a supporting trigger fact for each
+  contribution used. Use `optional` with `conditional` for unresolved branches
+  or `checked_not_relevant` for a passage actually checked and discarded.
+  File roles follow the strongest passage used, with `incorporated` first,
+  then `conditional`, then `check_only`. A `forbidden` file never enters the
+  allowlist. Distinguish requested outputs from companions and background checks.
+- Use `XOR` only for genuinely exclusive choices, `AND prerequisite` for all
+  required routes, `SEQUENCE` for ordered steps and `OPTIONAL overlay` for an
+  additional route activated by the facts. Match membership both ways. Selected
+  sets need supporting facts. An exclusive route rejected in one set cannot
+  be selected elsewhere. An unresolved set selects nothing. Link a gap to
+  that set or an affected route. Only use `conditional` with `unresolved: true`
+  and matching `gap_ids`. A discarded alternative is `checked_not_relevant` if read.
+- Give every claim one disposition. Use `answer_assertion` or `document_assertion`
+  with `option: null` outside MCQs. Link each resolved claim via `route_ids`
+  to an incorporated module or appendix passage supporting the requested
+  output or a necessary companion. Reference only incorporated routes. A
+  question, syllabus, map or background check alone cannot prove a claim.
+- Give **every** route exactly one `final_trace` entry. Copy `unique_contribution`
+  verbatim into `contribution` and specify the intended `answer_location` or
+  exclusion. Omit `requested_document_chain` for analysis and MCQs. For a
+  requested operational document use the fields in `section-b.md`.
 
-Open the exact heading, clause, footnote or appendix passage. Record filename,
-heading, PDF page position, actor, condition, exception and stage. A footnote citation
-does not prove reproduced wording. For an instrument reconcile legal actor, upstream
-authority, human signatory, instrument and operative-component counts, attachments,
-execution and records. Do not invent a missing deed, bill of sale, schedule or filing.
+## 5. Check numerical work
 
-## 7. Gaps, allowlist and validation
+For each required calculation enter a `calculations` row with `id`, supporting
+`route_ids`, `inputs`, `formula`, `substitution`, `units`, `rounding`, `result`
+and `independent_check`. Use the same evidence rules as for claims. Write all
+these fields as strings except the list of route IDs. For an unstated convention
+verify the matching course method. Preserve precision to the final step.
+Recalculate separately using a reverse calculation, component totals, an
+alternative expression or a boundary check. Resolve any discrepancy before
+selecting or presenting a result.
 
-Freeze the pre-open allowlist and hash, then add every actual open with namespace,
-role and SHA-256. A forbidden source remains forbidden even if called a check source.
-State missing or conflicting materials as a `materials gap`, preserve conditional
-branches and do not replace the gap with outside law. Validate the finished plan with
-the local validator. Exit 0 and `VALID` establish structural validity only. The render
-decision controls output: `render`, `render_with_placeholders` with explicit gaps, or
-`do_not_render` with no substantive answer. Retain plan ID, canonical hash and report
-reference only in the private check trace.
+For a supported partial calculation whose result cannot be settled,
+set `unresolved: true` and `gap_ids` on its row. Identify that row under
+`affected_ids` in the matching gap. Explain what is missing and never present
+a placeholder as a completed calculation.
 
-The Routing v2 candidate has a recorded NO-GO after critical blind-suite failures.
-Structural tests are not evidence of activation or exam accuracy.
+Check the original transcribed row, column, sign and denominator. Never force
+a result to match the nearest option. Show requested workings in the answer.
 
-## Implementation contract
+For investments check the cash-flow dates, currency, income versus total return,
+nominal versus real values, fees, benchmark, weight and percentage-point basis
+as relevant. Distinguish coupon from yield, quote from cash price, holder from
+writer, payoff from profit and annual from period rates. Test that allocations
+reconcile and any stated limits hold. Do not infer a client's objective or risk
+tolerance from a specimen.
 
-Set `schema_version` to `route-plan-v2` and `exam_code` to `CLI34`. A question without a supplied jurisdiction uses `genuinely_unknown`, with the uncertainty made explicit. For an unused classification state why it does not apply. Keep the source paths relative to the working source root. Register manual modules and the single `Syllabus.md` under `course_manual`. Use `course_appendix` for appendix files. Check embedded transcriptions and page references before using numerical results. Show assessed workings in the answer itself whenever requested. Keep the independent arithmetic check in the check panel.
+## 6. Decide whether the unit can be answered
+
+Record `render_authorization`. Keep `render_gate` exactly
+`{"status":"not_rendered","validation_report":null}` in the pre-answer plan.
+
+If the question promised an exhibit but it is missing or unreadable, treat
+that as missing input. If a complete exercise refers to a source outside
+this package without supplying it, record a materials gap for any conclusion
+that needs the source. If the task asks only whether this package contains a
+particular clause, answer that narrow question from the available evidence.
+Do not reconstruct the absent wording.
+
+- **Missing input.** A missing essential fact, option or unreadable exhibit
+  gets an `input gap` fact, `input_complete: false` and `do_not_render`.
+  Request only the blocking input. A fully supplied hypothetical deliberately
+  testing alternatives may be answered conditionally on its stated terms.
+- **Complete and supported.** Use `input_complete: true`, `answerable` and
+  `render` only when no unresolved gap or placeholder remains.
+- **Bounded gap.** With complete input and a useful supported partial answer,
+  record `materials_gaps` with descriptions, affected IDs and `conditional`
+  or `placeholder` resolution. Put all affected fact, claim, route and
+  component IDs in `affected_ids`. Link unresolved routes and document parts
+  back via `gap_ids`. Unresolved routes stay conditional.
+  Use `render_with_placeholders` and `conditional answer`, `partial course coverage`
+  or `answerable with placeholders`. State each condition or blank where it
+  matters in the answer, even in a shortened response.
+- **No supported outcome.** If the course cannot resolve the decisive point,
+  use `materials do not resolve` and `do_not_render`. Give only the precise
+  gap and a useful verification step for that unit. Never guess a letter.
+
+## 7. Validate before answering
+
+Use fresh private `PLAN` and `REPORT` paths outside the package. Set `WORK`
+to the staged source root in `README.md`. Run from this package.
+
+```sh
+python3 -B routing-v2/scripts/validate_route_plan.py "$PLAN" --source-root "$WORK" --output "$REPORT"
+```
+
+Require exit 0 and `VALID` for this exact plan, then enforce its decision.
+Check the report's plan ID, hash and authorisation. Keep validation metadata
+in the working record. If the tool fails, correct the underlying issue and
+rerun before rendering. If validation remains unavailable, identify the block
+without a substantive answer or a claimed pass. Revalidate any changed plan.
+A valid plan cannot establish that the chosen passage supports the claim,
+that arithmetic is correct or that the answer would earn marks.

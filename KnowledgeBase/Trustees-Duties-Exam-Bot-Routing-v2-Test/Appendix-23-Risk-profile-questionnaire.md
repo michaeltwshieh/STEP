@@ -98,3 +98,12 @@ Every investor aspires to withstand a financial crisis. To assess the complex su
 - (b) Sold half your investments
 - (c) Done nothing
 - (d) Bought more
+<!-- VERIFIED_LAYOUT_TRANSCRIPTIONS_V1 -->
+## Verified layout transcriptions
+
+### Missing probabilities (Appendices PDF pp. 153–155)
+
+On p. 154, question 5(c) specifies 25% and 50%, and question 6(c)
+specifies 50% and 25%. Each pair covers only 75% of outcomes. The remaining
+25% is unspecified. The questionnaire supplies no scoring key. Preserve the
+choices without filling the missing probabilities or assigning a numeric score.

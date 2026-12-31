@@ -79,6 +79,8 @@ As is the case with other regulatory bodies, STEP Members have a duty to report
 to STEP those matters which disbar them from acting in a fiduciary capacity, which,
 as previously noted, requires honesty, probity and integrity.
 
+> **Editorial check · PDF p. 220** Voluntary STEP membership and a member’s duty to follow the Code are distinct. PDF p. 221 summarises eight fundamental principles across 16 sections. Footnote 150 links to the Code but does not reproduce its clauses.
+
 ### PDF page 221
 
 Accordingly, STEP Members are under an obligation to promptly inform STEP of:
@@ -396,6 +398,8 @@ Conduct of business rules govern the way business is conducted. The emphasis is 
 - client communications (in particular retainers and costs information)
 - selling practices and required disclosures
 - after-sales information.
+
+> **Editorial check · PDF p. 228** The ‘at least 8%’ capital example in §6.2 is specific to European banks in the course text. Separate prudential requirements from conduct rules, and check the regulated activity before applying any numeric test.
 
 ### PDF page 229
 

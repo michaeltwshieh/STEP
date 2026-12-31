@@ -138,6 +138,8 @@ dismantling of protectionism that was endemic in the 1930s.
 | $1,100  |   11,000 |    9,000 |
 | $1,200  |   12,000 |    8,000 |
 
+> **Editorial check · PDF p. 87** Use demand at the price paid by the buyer ($1,100) and supply at the importer’s net price ($900). Both give 9,000 phones per week. The $200 difference is the tax per phone. Reading a single post-tax row would give different quantities.
+
 ### PDF page 88
 
 ## 3.1 The role of international agreements concerning taxation
@@ -1197,6 +1199,8 @@ of permanency about it as no end to it is envisaged.
 It follows that if the taxpayer has no permanent home in either state, stays in each state
 must all be relevant to habitual abode whatever the reason for them (for example,
 business, holiday or family reasons).
+
+> **Editorial check · PDF p. 113** Under §7.3.1.1 a permanent home in only one state resolves treaty residence. With homes in both states test centre of vital interests. With neither, go straight to habitual abode (§7.3.1.3). Check nationality and mutual agreement only if needed. Section 7.3.3 (PDF p. 114) deals separately with third countries.
 
 ### PDF page 114
 

@@ -126,6 +126,8 @@ can be found at https://www.cima.ky/laws-and-regulations. The old CJA and the mo
 English AML model for comparison purposes can be found at https://www.legislation.
 gov.uk.
 
+> **Editorial check · PDF p. 11** The Guernsey discussion distinguishes the earlier s.38 wording from the 2010 amendment, and s.39 from s.40. Section 2.6 is expressly about the Guernsey CJL. Do not infer the effect of every statute listed in §2.1.
+
 ### PDF page 12
 
 ## 3.2 Guidance
@@ -149,6 +151,8 @@ Section 144(2) of the PoCL is based on s.340(2) of the modern English model and 
 ## 3.5 Definition of suspicion
 
 The offences under ss.133, 134(1) and 135 PoCL (of concealing, etc., assisting another to retain, etc. and transferring 'criminal property') are committed by persons who 'know or suspect' that the property is 'criminal property' as defined by s.144(3). These provisions therefore create a subjective test of knowledge or suspicion. However an offence under s.136 of the PoCL of failing to disclose is committed by any person engaged in the regulated financial sector who fails to make a SAR when 'he knows or suspects or has reasonable grounds for knowing or suspecting that another person is engaged in criminal conduct' (and therefore extends the subjective test to include an alternative objective test of knowledge or suspicion).
+
+> **Editorial check · PDF p. 12** Cayman §3.4 distinguishes the predicate definition from the foreign-conduct defences. Check both limbs of the defence. Section 3.5 distinguishes the substantive offences from s.136 failure to disclose. Compare Bermuda §6.4 (PDF p. 16) and the Isle of Man §7.4 (p. 18) only for a jurisdictional comparison.
 
 ### PDF page 13
 
@@ -232,6 +236,8 @@ The offence of tipping off is found in s.14 of the PoCA and is based on the old 
 ## 4.8 SARs
 
 A defensive requirement to disclose knowledge or suspicion of laundering the proceeds of crime is imposed by s.12 of the PoCA on persons engaged in: (1) accountancy, audit or tax advice or services; and (2) legal or notarial services participating in financial services or real estate transactions. The SAR must be made as soon as practicable and is made to a Nominated Officer, namely the firm's MLRO, and by the MLRO to the Bahamian FIU (to provide a defence to a charge of money laundering). A mandatory suspicious transaction reporting requirement is imposed by s.49 of the FTRA (see section 4.6 above).
+
+> **Editorial check · PDF p. 14** Bahamas citation conflict. Section 4.6 cites FTRA s.14 for the duty and s.20 for failure to report. Section 4.8 cites s.49 for mandatory reporting while referring back to §4.6. Preserve this discrepancy if a section number matters. The defensive PoCA s.12 provision is separate.
 
 ### PDF page 15
 
@@ -382,6 +388,8 @@ current edition is the Anti-Money Laundering and Terrorist Financing Code 2019.
 
 The Manx PoCA is based on the modern English model AML legislation and creates
 three substantive money laundering offences:
+
+> **Editorial check · PDF p. 17** The Bermuda text names the Financial Intelligence ‘Agency’ in §6.6 and ‘Authority’ in §6.8. Preserve the wording of the relevant passage. It does not establish two separate bodies.
 
 ### PDF page 18
 

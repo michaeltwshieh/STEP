@@ -95,3 +95,18 @@ Real Estate 1_% FTSE EPRA Global REIT Total Return Index
 | Private Equity          | 1_%           | Red Rocks Global Listed PE Total Retn Inx |
 | Hedge Funds             | 1_%           | HFRX Global Hedge Fund Index              |
 | Real Estate             | 1_%           | FTSE EPRA Global REIT Total Return Index  |
+<!-- VERIFIED_LAYOUT_TRANSCRIPTIONS_V1 -->
+## Verified layout transcriptions
+
+### Clause 3.2 and Exhibit A (Appendices PDF pp. 145–147)
+
+The text beginning “allocation at the end” is at the **top** of p. 146,
+immediately before section 4. The extraction displaces it below DATED SIGNED.
+The complete clause reads
+
+> 3.2 The Investment Manager shall report to the Trustee at the end of each quarter in accordance with paragraph 7 hereof, and shall confirm that the actual allocation at the end of each quarter is within an allowable range of 10% of the stated weighting and shall compare actual investment performance with the applicable benchmark.
+
+Keep “10% of the stated weighting” distinct from ten percentage points.
+Paragraph 7.1 gives the reporting day. DATED and SIGNED follow paragraph
+7.3. Exhibit A follows on p. 147. The ten weighting cells print “1_%”.
+Treat incomplete weights as blanks until the facts supply an allocation.

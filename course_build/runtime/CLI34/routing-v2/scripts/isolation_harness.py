@@ -20,21 +20,22 @@ import shutil
 import stat
 import subprocess
 import sys
+import tempfile
+import time
 from pathlib import Path, PurePosixPath
 from typing import Any, Iterable
 
 
 ROOT = Path(__file__).resolve().parents[2]
-HARNESS_VERSION = "routing-isolation-harness-v1"
+HARNESS_VERSION = "routing-isolation-harness-v2"
+EXAM_CODE = "CLI34"
 CANDIDATE_PATTERN = re.compile(r"^[A-Za-z][A-Za-z0-9_.-]*$")
 ANSWER_FORBIDDEN_CATEGORIES = ("gold", "kap", "prior_answer", "peer_output")
 ANSWER_FORBIDDEN_NAME = re.compile(
     r"(?:^|[-_ .])(?:answer(?:s|[-_ ]key)?|gold|kap|prior[-_ ]?answer|peer[-_ ]?output)(?:[-_ .]|$)",
     re.IGNORECASE,
 )
-# Trustees' Duties Appendix 7 and Appendix 8 are instructional material, not
-# answer keys.  The international-tax package overrides this with its two
-# worked-solution appendices.
+# The indexed investment appendices are all instructional.
 ANSWER_FORBIDDEN_APPENDIX = None
 SANDBOX_PYTHON = Path("/Library/Developer/CommandLineTools/usr/bin/python3")
 if not SANDBOX_PYTHON.is_file():
@@ -92,6 +93,8 @@ def forbidden_answer_source(path: Path) -> bool:
     answer material later, after answer hashes are locked.
     """
     name = path.name
+    if re.match(r"(?i)(Appendices[.]|Course Manual[.]|CLI34-16(282|306))", name):
+        return True
     return bool(
         (ANSWER_FORBIDDEN_APPENDIX is not None and ANSWER_FORBIDDEN_APPENDIX.match(name))
         or ANSWER_FORBIDDEN_NAME.search(name)
@@ -126,6 +129,7 @@ def sandbox_profile(input_root: Path, output_root: Path) -> str:
 (allow process*)
 (allow signal (target self))
 (allow sysctl-read)
+(allow system-info (info-type "vfs.disk-space"))
 (allow mach-lookup)
 (allow file-read-metadata)
 (allow file-read-data
@@ -168,45 +172,83 @@ def prepare_answer_inputs(
     question: Path,
     workflow_files: Iterable[Path],
     course_files: Iterable[Path],
+    *,
+    include_validator: bool = False,
 ) -> dict[str, Any]:
     paths = run_paths(run_dir, candidate_id)
-    workflow_files = list(workflow_files)
-    course_files = list(course_files)
     if (run_dir / "answer-lock.json").exists():
         raise HarnessError("answer hashes are already locked")
     if paths["input"].exists() or paths["manifest"].exists():
         raise HarnessError(f"candidate input already prepared: {candidate_id}")
 
+    workflow_files = list(workflow_files)
+    course_files = list(course_files)
+    if not workflow_files or not course_files:
+        raise HarnessError("question, selected workflow and at least one course file are required")
+
+    sources = [("question", question)]
+    sources.extend(("workflow", item) for item in workflow_files)
+    sources.extend(("course", item) for item in course_files)
+    for _, source in sources:
+        resolved = ensure_within(source, workspace_root)
+        if forbidden_answer_source(resolved):
+            raise HarnessError(f"answer input contains forbidden answer material: {resolved.name}")
+
+    registry_path = ROOT / "SOURCE-MANIFEST.json"
+    try:
+        registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise HarnessError("package source manifest is unavailable") from error
+    if registry.get("exam_code") != EXAM_CODE:
+        raise HarnessError(f"expected package for {EXAM_CODE}")
+
+    # Check the whole selection before creating any answer tree. A file's name
+    # alone cannot establish its course, edition or suitability as evidence.
+    inputs = []
+    for category, source in sources:
+        resolved = ensure_within(source, workspace_root)
+        digest = sha256(resolved)
+        if category != "question":
+            # The package stores the submission checklist with the sources.
+            # It is workflow guidance only and can never count as evidence.
+            checklist = resolved.name == "submission-checklist.md"
+            registered = registry["files" if category == "course" or checklist else "workflow_files"]
+            if registered.get(resolved.name) != digest or (checklist and category != "workflow"):
+                raise HarnessError(f"unregistered or changed {category} input: {resolved.name}")
+        inputs.append((category, f"{category}/{resolved.name}", resolved, digest))
+
+    if include_validator:
+        # Preserve the validator's package-relative schema and its flat source
+        # paths. The question mirror is declared and has identical bytes.
+        for name in ("routing-v2/scripts/validate_route_plan.py", "routing-v2/schema/route-plan.schema.json"):
+            source = ensure_within(ROOT / name, ROOT)
+            digest = sha256(source)
+            if registry["workflow_files"].get(name) != digest:
+                raise HarnessError(f"unregistered or changed validator input: {name}")
+            inputs.append(("workflow", f"workflow/{name}", source, digest))
+        inputs.append(("workflow", "course/SOURCE-MANIFEST.json", registry_path, sha256(registry_path)))
+        _, virtual, source, digest = inputs[0]
+        inputs.append(("question", f"course/{virtual}", source, digest))
+
     paths["input"].mkdir(parents=True)
     paths["output"].mkdir(parents=True)
     entries: list[dict[str, str]] = []
     seen_virtual: set[str] = set()
-
-    sources: list[tuple[str, Path]] = [("question", question)]
-    sources.extend(("workflow", item) for item in workflow_files)
-    sources.extend(("course", item) for item in course_files)
-    if not sources or not workflow_files or not course_files:
-        raise HarnessError("question, selected workflow and at least one course file are required")
-
-    for category, source in sources:
-        resolved = ensure_within(source, workspace_root)
-        if forbidden_answer_source(resolved):
-            raise HarnessError(f"answer input contains forbidden answer material: {resolved.name}")
-        virtual = safe_virtual_path(f"{category}/{resolved.name}")
+    for category, virtual, source, digest in inputs:
+        virtual = safe_virtual_path(virtual)
         if virtual in seen_virtual:
             raise HarnessError(f"duplicate isolated virtual path: {virtual}")
         seen_virtual.add(virtual)
         destination = paths["input"] / virtual
         destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(resolved, destination)
-        entries.append({
-            "virtual_path": virtual,
-            "category": category,
-            "sha256": sha256(destination),
-        })
+        shutil.copyfile(source, destination)
+        if sha256(destination) != digest:
+            raise HarnessError(f"input changed while staging: {virtual}")
+        entries.append({"virtual_path": virtual, "category": category, "sha256": digest})
 
     manifest = {
         "harness_version": HARNESS_VERSION,
+        "exam_code": EXAM_CODE,
         "candidate_id": candidate_id,
         "input_tree": f"answer-inputs/{candidate_id}",
         "forbidden_categories": list(ANSWER_FORBIDDEN_CATEGORIES),
@@ -227,6 +269,8 @@ def load_manifest(run_dir: Path, candidate_id: str) -> tuple[dict[str, Any], dic
         manifest = json.loads(paths["manifest"].read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as error:
         raise HarnessError(f"candidate manifest unavailable: {candidate_id}") from error
+    if manifest.get("exam_code") != EXAM_CODE or manifest.get("candidate_id") != candidate_id:
+        raise HarnessError(f"answer manifest does not match {EXAM_CODE}/{candidate_id}")
     return manifest, paths
 
 
@@ -319,14 +363,14 @@ def finalize_opened_tree(manifest: dict[str, Any], paths: dict[str, Path]) -> No
     make_read_only_tree(paths["opened"])
 
 
-def sandbox_denials(process_id: int) -> list[dict[str, str]]:
+def sandbox_denials(process_id: int, elapsed: float) -> list[dict[str, str]]:
     predicate = (
         'eventMessage CONTAINS[c] "Sandbox:" AND '
         f'eventMessage CONTAINS[c] "({process_id})" AND '
         'eventMessage CONTAINS[c] "deny("'
     )
     completed = subprocess.run(
-        ["/usr/bin/log", "show", "--last", "1m", "--style", "compact", "--predicate", predicate],
+        ["/usr/bin/log", "show", "--last", f"{max(60, int(elapsed) + 5)}s", "--style", "compact", "--predicate", predicate],
         text=True,
         capture_output=True,
         check=False,
@@ -374,6 +418,7 @@ def sandbox_command(
         "PYTHONDONTWRITEBYTECODE": "1",
         "PYTHONNOUSERSITE": "1",
     }
+    started = time.monotonic()
     process = subprocess.Popen(
         [sandbox_binary, "-f", str(paths["sandbox"].resolve()), *command],
         cwd=paths["opened"],
@@ -390,7 +435,7 @@ def sandbox_command(
         stdout=stdout,
         stderr=stderr,
     )
-    return completed, sandbox_denials(process.pid)
+    return completed, sandbox_denials(process.pid, time.monotonic() - started)
 
 
 def run_answer(
@@ -418,8 +463,13 @@ def run_answer(
         raise
     stdout_path = paths["output"] / "answer.stdout"
     stderr_path = paths["output"] / "answer.stderr"
-    stdout_path.write_text(completed.stdout, encoding="utf-8")
-    stderr_path.write_text(completed.stderr, encoding="utf-8")
+    for path, data in ((stdout_path, completed.stdout), (stderr_path, completed.stderr)):
+        try:
+            with path.open("x", encoding="utf-8") as stream:
+                stream.write(data)
+        except FileExistsError as error:
+            append_event(paths, {"type": "hard_isolation_failure", "reason": "reserved_output_exists"})
+            raise HarnessError(f"reserved answer output already exists: {path.name}") from error
     result = {
         "returncode": completed.returncode,
         "stdout_sha256": sha256(stdout_path),
@@ -493,6 +543,18 @@ def stage_output(run_dir: Path, candidate_id: str, output_file: Path) -> dict[st
     return record_data
 
 
+def verify_command_outputs(paths: dict[str, Path], staged: dict[str, Any]) -> None:
+    events = load_event_ledger(paths)["events"]
+    commands = [e for e in events if e.get("type") == "answer_command"]
+    if len(commands) != 1 or commands[0].get("returncode") != 0:
+        raise HarnessError("expected one successful sandboxed answer command")
+    by_name = {item["path"]: item["sha256"] for item in staged["outputs"]}
+    for stream in ("stdout", "stderr"):
+        digest = commands[0].get(f"{stream}_sha256")
+        if not digest or digest != by_name.get(f"answer.{stream}"):
+            raise HarnessError(f"staged {stream} differs from the answer command")
+
+
 def lock_answers(run_dir: Path, candidate_ids: Iterable[str]) -> dict[str, Any]:
     lock_path = run_dir / "answer-lock.json"
     if lock_path.exists():
@@ -517,9 +579,7 @@ def lock_answers(run_dir: Path, candidate_ids: Iterable[str]) -> dict[str, Any]:
             raise HarnessError(f"candidate has no staged output: {candidate_id}") from error
         if not isinstance(staged, dict) or not isinstance(staged.get("outputs"), list):
             raise HarnessError(f"candidate staged output record is invalid: {candidate_id}")
-        events = load_event_ledger(paths)["events"]
-        if not any(e.get("type")=="answer_command" and e.get("returncode")==0 for e in events):
-            raise HarnessError("no successful sandboxed answer command")
+        verify_command_outputs(paths, staged)
         if not any(item.get("bytes",0)>0 and item["path"]!="answer.stderr" for item in staged["outputs"]):
             raise HarnessError("no nonempty answer staged")
         staged_paths = {item["path"] for item in staged.get("outputs", [])}
@@ -535,13 +595,14 @@ def lock_answers(run_dir: Path, candidate_ids: Iterable[str]) -> dict[str, Any]:
                 f"candidate outputs are not fully staged: {candidate_id}; unstaged={missing}, missing={extra}"
             )
         for item in staged.get("outputs", []):
-            output_path = paths["output"] / item["path"]
+            output_path = ensure_within(paths["output"] / safe_virtual_path(item["path"]), paths["output"])
             if sha256(output_path) != item["sha256"]:
                 raise HarnessError(f"candidate output changed before lock: {candidate_id}/{item['path']}")
             output_path.chmod(stat.S_IRUSR | stat.S_IRGRP | stat.S_IROTH)
         locked.append(staged)
     result = {
         "harness_version": HARNESS_VERSION,
+        "exam_code": EXAM_CODE,
         "state": "LOCKED",
         "candidates": locked,
     }
@@ -568,67 +629,86 @@ def prepare_evaluator_inputs(
     if report["status"] != "PASS":
         raise HarnessError(
             "evaluator inputs cannot be created after a failed isolation report: "
-            f"{report['hard_isolation_failure_count']} hard isolation failure(s)"
+            f"{report['hard_isolation_failure_count']} hard isolation failure(s), {report['audit_errors']}"
         )
+    if lock.get("exam_code") != EXAM_CODE or lock.get("harness_version") != HARNESS_VERSION:
+        raise HarnessError(f"answer lock does not match the {EXAM_CODE} harness")
     if lock.get("state") != "LOCKED" or not lock["candidates"]:
         raise HarnessError("no locked candidates")
     prepared = {p.stem for p in (run_dir/"manifests").glob("*.json")}
     if {item["candidate_id"] for item in lock["candidates"]} != prepared:
         raise HarnessError("lock does not cover all candidates")
+    evaluator_root = run_dir / "evaluator-inputs"
+    if evaluator_root.exists() or evaluator_root.is_symlink():
+        raise HarnessError("evaluator inputs already prepared")
+
+    # Validate every input before staging any files. A missing rubric must be
+    # correctable without discarding or recreating the locked attempt.
+    inputs = []
     for record in lock["candidates"]:
-        paths = run_paths(run_dir, record["candidate_id"])
+        candidate_id = record["candidate_id"]
+        _, paths = load_manifest(run_dir, candidate_id)
         if not record.get("outputs") or record != json.loads(paths["staged"].read_text()):
             raise HarnessError("answer lock disagrees with staging record")
+        verify_command_outputs(paths, record)
         for item in record["outputs"]:
-            source = ensure_within(paths["output"]/safe_virtual_path(item["path"]), paths["output"])
+            source = ensure_within(paths["output"] / safe_virtual_path(item["path"]), paths["output"])
             if sha256(source) != item["sha256"]:
                 raise HarnessError("locked answer hash mismatch")
-    evaluator_root = run_dir / "evaluator-inputs"
-    if evaluator_root.exists():
-        raise HarnessError("evaluator inputs already prepared")
-    evaluator_root.mkdir(parents=True)
-    entries: list[dict[str, Any]] = []
-
-    for candidate in lock["candidates"]:
-        candidate_id = candidate["candidate_id"]
-        paths = run_paths(run_dir, candidate_id)
-        for item in candidate["outputs"]:
-            source = paths["output"] / item["path"]
-            if sha256(source) != item["sha256"]:
-                raise HarnessError(f"locked answer hash mismatch: {candidate_id}/{item['path']}")
             virtual = safe_virtual_path(f"answers/{candidate_id}/{item['path']}")
-            destination = evaluator_root / virtual
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, destination)
-            entries.append({"virtual_path": virtual, "category": "answer", "sha256": sha256(destination)})
+            inputs.append(("answer", virtual, source, item["sha256"]))
 
+    names = set()
     for source in evaluation_files:
         resolved = ensure_within(source, workspace_root)
-        virtual = safe_virtual_path(f"evaluation/{resolved.name}")
-        destination = evaluator_root / virtual
-        if destination.exists():
+        if resolved.name.casefold() in names:
             raise HarnessError(f"duplicate evaluator input basename: {resolved.name}")
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(resolved, destination)
-        entries.append({"virtual_path": virtual, "category": "evaluation", "sha256": sha256(destination)})
+        names.add(resolved.name.casefold())
+        virtual = safe_virtual_path(f"evaluation/{resolved.name}")
+        inputs.append(("evaluation", virtual, resolved, sha256(resolved)))
+    if not names:
+        raise HarnessError("at least one evaluator input is required")
 
-    manifest = {
-        "harness_version": HARNESS_VERSION,
-        "state": "EVALUATOR_READY_AFTER_LOCK",
-        "answer_lock_sha256": sha256(lock_path),
-        "files": sorted(entries, key=lambda item: item["virtual_path"]),
-    }
-    write_json(evaluator_root / "manifest.json", manifest)
-    make_read_only_tree(evaluator_root)
+    # Stage beside the final directory. On macOS a read-only directory can
+    # be renamed in place, but moving it between parents requires write access.
+    with tempfile.TemporaryDirectory(prefix=".evaluator-", dir=run_dir) as temporary:
+        stage = Path(temporary)
+        entries = []
+        for category, virtual, source, digest in inputs:
+            destination = stage / virtual
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            if destination.exists():
+                raise HarnessError(f"duplicate evaluator destination: {virtual}")
+            shutil.copyfile(source, destination)
+            if sha256(destination) != digest:
+                raise HarnessError(f"evaluator input changed while staging: {virtual}")
+            entries.append({"virtual_path": virtual, "category": category, "sha256": digest})
+
+        manifest = {
+            "harness_version": HARNESS_VERSION,
+            "exam_code": EXAM_CODE,
+            "state": "EVALUATOR_READY_AFTER_LOCK",
+            "answer_lock_sha256": sha256(lock_path),
+            "files": sorted(entries, key=lambda item: item["virtual_path"]),
+        }
+        write_json(stage / "manifest.json", manifest)
+        make_read_only_tree(stage)
+        stage.rename(evaluator_root)
     return manifest
 
 
 def isolation_report(run_dir: Path) -> dict[str, Any]:
     event_files = sorted((run_dir / "events").glob("*.json"))
     candidates: list[dict[str, Any]] = []
+    prepared = {p.stem for p in (run_dir / "manifests").glob("*.json")}
+    audit_errors = []
+    if not prepared or prepared != {p.stem for p in event_files}:
+        audit_errors.append("expected one event ledger for every prepared candidate")
     failures = 0
     for path in event_files:
         ledger = load_event_ledger({"events": path})
+        if ledger.get("candidate_id") != path.stem:
+            audit_errors.append(f"candidate mismatch in {path.name}")
         candidate_failures = [
             item for item in ledger["events"] if item.get("type") == "hard_isolation_failure"
         ]
@@ -640,7 +720,9 @@ def isolation_report(run_dir: Path) -> dict[str, Any]:
         })
     return {
         "harness_version": HARNESS_VERSION,
-        "status": "FAIL" if failures else "PASS",
+        "exam_code": EXAM_CODE,
+        "status": "FAIL" if failures or audit_errors else "PASS",
+        "audit_errors": audit_errors,
         "hard_isolation_failure_count": failures,
         "candidates": candidates,
     }
@@ -661,6 +743,8 @@ def main() -> int:
     prepare.add_argument("--question", type=Path, required=True)
     prepare.add_argument("--workflow", action="append", default=[], required=True)
     prepare.add_argument("--course", action="append", default=[], required=True)
+
+    prepare.add_argument("--include-validator", action="store_true")
 
     read = subparsers.add_parser("read")
     read.add_argument("--run-dir", type=Path, required=True)
@@ -705,6 +789,7 @@ def main() -> int:
                 args.question,
                 parse_paths(args.workflow),
                 parse_paths(args.course),
+                include_validator=args.include_validator,
             )
         elif args.command_name == "read":
             sys.stdout.buffer.write(request_open(args.run_dir, args.candidate, args.path))

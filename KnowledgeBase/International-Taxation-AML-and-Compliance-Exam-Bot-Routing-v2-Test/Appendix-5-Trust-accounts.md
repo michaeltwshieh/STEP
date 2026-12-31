@@ -113,6 +113,8 @@ valuation as well as cost). Even so, if trust assets comprise real estate, part 
 been sold and so the real estate original cost has permanently reduced in value, then it
 is correct to show the reduction of the value of the real estate in the balance sheet.
 
+> **Editorial check · PDF p. 77** The company balance sheet cross-reference says Appendix 5 §4.2. In this edition the relevant heading is Appendix 4 §4.2 (PDF p. 53). The same distinction matters for the company accounts mentioned on p. 85.
+
 ### PDF page 78
 
 Sometimes it is difficult to value certain items, such as a right to receive capital on the development of land formerly owned by the trustee. In this event, it is best to show these in the balance sheet at a nominal value only. Shares in unlisted companies are also usually shown at acquisition cost, except where the company has been established by the trustee; in which event, the nominal value of the shares is usually considered more appropriate.
@@ -244,26 +246,7 @@ Capital account 444,540
 As stated above, the shares are shown at cost. An indication of their current market
 value is normally set out in notes to the accounts or a schedule.
 
-**Column view of the same page** (machine extracted, check ambiguous cells)
-
-| Trust [Perpetuity] Period:   | Such period as the Trustees may declare by written instrument                                                    |
-|------------------------------|------------------------------------------------------------------------------------------------------------------|
-| Beneficiaries:               | Such of the following persons as the Trustees in their discretion think fit:                                     |
-| Terms of trust:              | To distribute income and capital at the absolute discretion of the Trustees for the benefit of the Beneficiaries |
-| Investment Managers:         | XYZ Asset Management                                                                                             |
-| Bankers:                     | XYZ Bank Inc                                                                                                     |
-
-| Assets                              | $       |
-|-------------------------------------|---------|
-| Investments                         |         |
-| 100,000 shares in Company A at cost | 165,000 |
-| 150,000 shares in Company B at cost | 130,000 |
-| Cash at bank                        |         |
-| Bank deposit account                | 140,000 |
-| Bank checking account               | 9,540   |
-| Net Assets                          | 444,540 |
-| Trust Fund                          | $       |
-| Capital account                     | 444,540 |
+> **Editorial check · PDF p. 80** The synopsis continues from PDF p. 79. Preserve both beneficiary categories (a) and (b) and the bracketed accountants’ report. The opening balances are repeated in the checked table below.
 
 ### PDF page 81
 
@@ -335,6 +318,8 @@ basis of $450 to capital and $150 to income.
 | 31/01/20__      | Interest                  | 6,000     |                 |               |         |
 |                 |                           | 156,000   |                 |               | 156,000 |
 | 01/07/20__      | Balance b/fwd             | 156,000   |                 |               |         |
+
+> **Editorial check · PDF p. 81** The school fee date is printed as 31/09/20__, which is not a valid calendar date. Preserve the $4,000 item and leave the precise date unresolved. The $10,000 movement is an internal transfer between bank accounts.
 
 ### PDF page 82
 
@@ -581,14 +566,7 @@ effect because it will cost the trust the same amount to set up the company with
 same net assets. In either case, the balance sheet of the trust should reflect the impact
 of the set-up costs.
 
-**Column view of the same page** (machine extracted, check ambiguous cells)
-
-| Illustration                                       | $                                                  |
-|----------------------------------------------------|----------------------------------------------------|
-| Share Capital                                      | 2                                                  |
-| Loan Capital                                       | 20,000                                             |
-| Trust Asset Investment                             | 20,002                                             |
-| The trust asset investment thus comprises $20,002. | The trust asset investment thus comprises $20,002. |
+> **Editorial check · PDF p. 85** The two illustrations are alternatives. The $20,000 is loan capital in one and share premium in the other. Both total $20,002 including the $2 share capital.
 
 ### PDF page 86
 

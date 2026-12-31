@@ -111,6 +111,8 @@ processes.
 1.6. The staff of the Regulator should observe the highest professional and ethical
 standards, including appropriate standards of confidentiality.
 
+> **Editorial check · PDF p. 27** The GIFCS Shareholder Controller definition offers alternatives. Exactly 15% meets either numerical threshold. A holding enabling significant management influence is a separate limb. Check board independence (PDF p. 30) and client money dual signatures (p. 35) separately.
+
 ### PDF page 28
 
 ## 2. Principles for Regulation

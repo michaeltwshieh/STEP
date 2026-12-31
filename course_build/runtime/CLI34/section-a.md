@@ -1,64 +1,73 @@
-# Section A - MCQ Adapter
+# CLI34 · Section A · Single-choice questions
 
-Run `Content.md` and `routing-core.md` first. Do not write the MCQ response until the
-RoutePlan passes the local validator and its render decision permits output. This
-adapter consumes the validated plan and never reconstructs it from a finished answer.
+Use `routing-core.md` for evidence, calculations and validation. This adapter
+defines how to prepare the MCQ fields **before validation** and how to present
+a permitted answer afterwards.
 
-## Option-level analysis
+## Check the stem and every option
 
-Record the complete stem, exact polarity (`correct`, `incorrect`, `not`, `except`,
-`best` or other wording), and each option as an independent proposition. For every
-option check jurisdiction, trust or company vehicle, actor, asset, investment power,
-stage, absolute qualifier and exception. For a quantitative option record all given
-amounts, percentages, periods, units, formula, benchmark and rounding convention.
-Classify each option as `supported`, `refuted`, `partly true but not best`, or
-`materials do not resolve`. Record `selected_option` and `closest_options` in the
-RoutePlan after the analysis. One true phrase cannot rescue a false absolute qualifier
-or a second false proposition.
+1. Preserve the full stem, question qualifiers, stated number of choices and
+   option order. Store the actual option letters in `answer_unit.mcq_options`.
+   If labels are numeric, map them one-to-one to upper-case letters in order
+   and retain the original labels in the question and response. Never invent a
+   missing choice. If multiple selections are required, flag the unsupported
+   format. The schema accepts a single winner.
+2. Identify the proposition being tested. Preserve the exact wording in the
+   question record. Set `polarity` to `correct`, `incorrect`, `not`, `except`,
+   `best` or `other`. Decide whether the target proposition must be `supported`
+   or `refuted`. Target `supported` for `correct` or `best` and `refuted` for
+   `incorrect`. Set `target_verdict` for `other`. For `not` and `except` the
+   default is `refuted`, which can be overridden by an explicit target.
+   Apply the stem's negation once, accounting for negatives inside
+   the options. Do not equate an unproven statement with a false one.
+3. Plan candidate passages across **all** options before freezing access.
+   A named document does not grant access. Check a precedent only where its
+   actual terms could decide the claim. Evaluate each option independently
+   against the same facts, period and applicable rule.
+4. For each letter record at least one `mcq_subclaim` and exactly one
+   `mcq_option_conclusion`. Assign every resolved row its `route_ids`.
+   Evaluate subclaims as `supported`, `refuted` or `materials do not resolve`.
+   Keep an inseparable nested expression as a single proposition. When
+   combining several subclaims, record `logic` on the conclusion. Use `all`
+   for joint requirements, `any` for inclusive “or”, `neither` when all must
+   be false or `exactly_one` for an exclusive choice. Check exceptions and
+   absolute terms before deciding the truth of each proposition.
+5. For a `best` question only, a true but less responsive alternative can
+   have the conclusion `partly true but not best`. Give a specific
+   `ranking_reason` tied to the question’s criterion. Do not use a comparative
+   verdict to conceal an unknown, a false proposition or a genuine tie.
 
-## Source discipline
+Check only relevant distinctions. Identify the legal actor and capacity, asset,
+power, time horizon, restriction and exception. Separate power to invest from
+delegation or retention and commercial risk from legal duty. For numerical
+options compute the requested measure before comparing values. Recheck units,
+fees, dates, denominators, signs and rounding.
 
-Before opening a substantive file, make a per-option access plan from `Content.md` and
-freeze it. A filename printed in an option is not self-authorising. Open the exact
-module section, footnote or appendix passage, including the relevant PDF page marker.
-Use a second source only when it changes the letter or confidence. Do not open a
-drafting appendix simply because an option names an IPS, manager agreement, deed or
-resolution. For a drafting term, the MCQ proposition remains a claim. List only
-incorporated sources in `Sources used`; keep rejected routes in the option explanation.
-The actual-open ledger must equal the frozen allowlist. If the materials do not settle
-the letter, state the gap and do not raise confidence by relying on outside law.
+## Commit or stop
 
-## Closest-two test
+If exactly one verdict matches the target and all option conclusions are
+resolved, set `selected_option` to that letter.
+Set `closest_options` to two distinct declared letters including the selection
+and its strongest rival. Test the decisive difference against the exact passage
+or independently computed result. Re-read the original stem and match the
+selected letter back to the original option text.
 
-Name the two closest options and one outcome-changing distinction, such as actor,
-asset situs, power, stage, condition, exception, percentage-point calculation,
-benchmark or governing source. For `best`, explain why the runner-up is tempting but
-incomplete or conditional.
+For a complete but unresolved question, including a tie or no match, set
+`selected_option: null`, `closest_options` to `[]` or two genuine contenders,
+`materials_outcome` to `materials do not resolve` and `decision` to `do_not_render`.
 
-## Output
+For incomplete input record only supplied options, leave the selection null
+and use the input gap procedure in `routing-core.md`. No option claims are
+needed until the input is complete. In either blocked case state only the
+specific obstacle without suggesting a provisional answer. Check the report's
+`mcq_blocker` when a validated selection is withheld. Distinguish a question
+with more than one match or no match from a gap in the course materials.
 
-- **Answer:** `<letter>` - `<full chosen option>`
-- **Polarity:** exact wording and application
-- **Why:** governing rule, calculation if any, and decisive distinction
-- **Option A:** supported / refuted / partly true but not best / unresolved - reason
-- **Option B:** ...
-- **Option C:** ...
-- **Option D:** ...
-- **Closest two:** `<letters>` - one outcome-changing distinction
-- **Sources used:** exact module/section/appendix filenames
-- **Cross-check:** second source incorporated or discarded and why
-- **RoutePlan validation:** `VALID`, render decision, plan ID, canonical SHA-256 and report
-- **Confidence:** high / medium / low, score out of 10 and verification note if needed
+## Practice response
 
-Repeat the complete format for each item. Do not activate drafting merely because an
-option mentions a document. A synthetic regression pass is not evidence of exam
-accuracy, and unseen Section A material remains an external holdout.
-
-## Done when
-
-- Stem and polarity are exact, every option has a verdict and every material fact has a disposition.
-- Actor, asset, jurisdiction, power, stage, qualifier, exception and any calculation are checked.
-- Governing passages and closest distractor are opened from the frozen allowlist.
-- One letter is committed, or a genuine materials gap is stated.
-- Sources, cross-check, confidence and exact-open attestation are included.
-- Validator exit code is zero, report is retained, and render decision permits output.
+After validation, lead with the original label and chosen option. Give the
+decisive rule and application, any requested workings and the closest distractor's
+specific defect. In a short separate check give the relevant module or appendix,
+heading and PDF position. Honour a request for a shorter answer or an option-by-option
+explanation. Preserve material qualifications. Avoid routine scores, unused
+sources, internal IDs and validation logs. Repeat only for the supplied items.

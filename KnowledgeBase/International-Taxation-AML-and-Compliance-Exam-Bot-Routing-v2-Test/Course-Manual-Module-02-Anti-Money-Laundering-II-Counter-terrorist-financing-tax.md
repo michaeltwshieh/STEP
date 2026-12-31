@@ -186,6 +186,8 @@ legislation. The reporting requirements are generally the same as for money laun
 Where a service provider makes a SAR to obtain exoneration by way of a defence under
 CTF legislation, the service provider must also freeze the relevant funds in the account
 
+> **Editorial check · PDF p. 42** The $10,000–$100,000 range describes typical transfers. It sets no reporting threshold. The CTF freeze provision in §1.5 continues on PDF p. 43 through the Reporting Authority’s instructions.
+
 ### PDF page 43
 
 under management. The funds should remain frozen until the Reporting Authority
@@ -531,6 +533,8 @@ that conduct had been committed in the Bahamas.
 This leads us to draw the inevitable conclusion that a Bahamian trustee who continues
 to manage a trust whilst knowing or suspecting that all or part of the trust fund is
 
+> **Editorial check · PDF p. 49** Read §3.4.3.1 across PDF pp. 48–49. The opening no-duty statement describes the earlier Cayman position. The text then introduces the 1 December 2017 tax fraud amendment and gives a different result.
+
 ### PDF page 50
 
 or derives from foreign tax evasion is guilty of money laundering in the Bahamas.
@@ -727,6 +731,8 @@ Having identified an account that is held, substantially owned or effectively co
 by a US Person, an FFI is required to disclose Account Information and Financial Activity
 (including the identity of the beneficial owner, assets and earnings of the trust) to the
 local Competent Authority (or directly to the IRS).[42]
+
+> **Editorial check · PDF p. 53** The FATCA summary runs two alternatives together after ‘substantial presence test’. Separate the individual account from the offshore company account. This page says ‘50% or more’ of profits. Compare Module 6 PDF pp. 162 and 168 (‘more than half’ of earnings) before deciding an exact 50% case.
 
 ### PDF page 54
 

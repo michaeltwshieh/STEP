@@ -159,3 +159,18 @@ The format of a typical income statement looks like this.
 ## 3. Certifying the financial statements as being true and fair
 
 As we know, the accounts of a public company are prepared in accordance with onshore accounting principles (GAAP, SSAPs, FRSs) and regulations. The objective of these principles and regulations is to ensure that the accounts are accurate, true and give a fair presentation of the company's financial position. They are audited by an independent firm of accountants who must sign off, thereby certifying that they are accurate.
+<!-- VERIFIED_LAYOUT_TRANSCRIPTIONS_V1 -->
+## Verified layout transcriptions
+
+### XYZ Inc. statement totals (Appendices PDF pp. 136–138)
+
+Page 136 labels the balance sheet in $000s. Current assets of 690 plus
+fixed assets of 3,020 equal total assets of 3,710. Current liabilities of
+650 plus long-term liabilities of 720 and equity of 2,340 also equal 3,710.
+The equity subtotal includes accumulated retained earnings of 1,290.
+
+Page 138 gives the 12-month income statement without a separate unit label.
+Sales of 2,880 less cost of goods sold of 1,020 give gross profit of 1,860.
+Deduct expenses of 1,020 for operating profit of 840. Deduct interest of
+110 and tax of 320 for net profit of 410. Deduct dividends of 35 for the
+year's retained earnings of 375. Page 137's sole-trader example is separate.
