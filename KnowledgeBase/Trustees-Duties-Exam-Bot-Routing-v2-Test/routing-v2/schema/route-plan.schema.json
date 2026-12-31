@@ -58,6 +58,7 @@
         },
         "polarity": {"enum": [null, "correct", "incorrect", "not", "except", "best", "other"]},
         "target_verdict": {"enum": ["supported", "refuted"]},
+        "practice_choice": {"$ref": "#/$defs/practiceChoice"},
         "calculation_required": {"type": "boolean"},
         "mcq_options": {
           "type": "array",
@@ -110,6 +111,25 @@
     }
   },
   "$defs": {
+    "practiceChoice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "basis", "qualification", "literal_rule", "limitation", "why_selected",
+        "why_rival_weaker", "rule_route_id", "uniquely_defensible", "general_qualitative"
+      ],
+      "properties": {
+        "basis": {"enum": ["ordinary_assumption", "minor_wording"]},
+        "qualification": {"$ref": "#/$defs/nonEmptyString"},
+        "literal_rule": {"$ref": "#/$defs/nonEmptyString"},
+        "limitation": {"$ref": "#/$defs/nonEmptyString"},
+        "why_selected": {"$ref": "#/$defs/nonEmptyString"},
+        "why_rival_weaker": {"$ref": "#/$defs/nonEmptyString"},
+        "rule_route_id": {"$ref": "#/$defs/id"},
+        "uniquely_defensible": {"const": true},
+        "general_qualitative": {"const": true}
+      }
+    },
     "nonEmptyString": {"type": "string", "minLength": 1, "pattern": "\\S"},
     "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$"},
     "path": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},

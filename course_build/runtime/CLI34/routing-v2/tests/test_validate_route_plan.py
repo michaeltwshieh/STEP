@@ -873,6 +873,111 @@ Restored denominator
         del plan["routes"][1]["source"]["pdf_page"]
         self.assert_invalid(plan, "SOURCE_PINPOINT")
 
+    def qualified_mcq(self, uncertain="A"):
+        rule = "Standard requests normally receive an initial review before a decision."
+        question = ("What typically happens to a standard request? "
+                    "A. An initial check. B. A decision without the usual review.")
+        self.question_path.write_text(question)
+        plan = self.sourced_plan()
+        self.as_mcq(plan, "A", ["A", "B"])
+        plan["facts"][0].update(text="A standard request.", value="standard")
+        plan["entities"] = []
+        plan["facts"][0]["subject_id"] = None
+        plan.pop("actor_capacities", None)
+        plan["answer_unit"].update(command_word="typically", practice_choice=dict(
+            basis="minor_wording" if uncertain == "A" else "ordinary_assumption",
+            qualification="Read check as the initial review in the ordinary process.",
+            literal_rule=rule, limitation="The passage allows exceptional handling.",
+            why_selected="The stated normal step is a review.",
+            why_rival_weaker="Bypassing review needs an exception absent from the facts.",
+            rule_route_id="rule", uniquely_defensible=True, general_qualitative=True))
+        source = plan["routes"][1]["source"]
+        passage = self.source_root / source["path"]
+        passage.write_text("### PDF page 5\n\n## Governing test\n\n" + rule)
+        digest = hashlib.sha256(passage.read_bytes()).hexdigest()
+        files = {passage.name: digest}
+        (self.source_root / "SOURCE-MANIFEST.json").write_text(json.dumps(dict(
+            exam_code=VALIDATOR.EXAM_CODE, files=files, bundle_sha256=allowlist_hash(files))))
+        plan["source_access"]["actual_open"][1]["sha256"] = digest
+        ids = []
+        for row in plan["claims"]:
+            row["text"] = "Initial check" if row["option"] == "A" else "Bypass review"
+            if row["option"] == uncertain:
+                row["disposition"] = "materials do not resolve"
+                ids.append(row["id"])
+        plan["materials_gaps"] = [dict(id="scope", resolution="conditional",
+            description="The ordinary process is stated, not every exception.", affected_ids=ids)]
+        plan["render_authorization"].update(decision="render_with_placeholders",
+                                            materials_outcome="conditional answer")
+        return plan
+
+    def test_practice_choice_can_qualify_the_winner_or_an_uncertain_rival(self):
+        for disputed in ("A", "B"):
+            plan = self.qualified_mcq(disputed)
+            report, status = self.validate(plan)
+            self.assertEqual(status, 0, report)
+            self.assertEqual(report["mcq_selection"], "best_available_practice")
+            del plan["answer_unit"]["practice_choice"]
+            self.assert_invalid(plan, "FACT_CLAIM_DISPOSITIONS")
+        plan = self.sourced_plan()
+        self.as_mcq(plan, "A", ["A", "B"])
+        self.assertEqual(self.validate(plan)[0]["mcq_selection"], "strict")
+
+    def test_practice_choice_needs_disclosure_and_verified_evidence(self):
+        for field in ("literal_rule", "qualification", "limitation", "why_selected", "why_rival_weaker"):
+            plan = self.qualified_mcq()
+            del plan["answer_unit"]["practice_choice"][field]
+            self.assert_invalid(plan, "SCHEMA")
+        for field in ("general_qualitative", "uniquely_defensible"):
+            plan = self.qualified_mcq()
+            plan["answer_unit"]["practice_choice"][field] = False
+            self.assert_invalid(plan, "SCHEMA")
+        plan = self.qualified_mcq()
+        plan["render_authorization"]["decision"] = "render"
+        self.assert_invalid(plan, "FACT_CLAIM_DISPOSITIONS")
+        plan = self.qualified_mcq()
+        plan["answer_unit"]["practice_choice"]["rule_route_id"] = "route1"
+        self.assert_invalid(plan, "FACT_CLAIM_DISPOSITIONS")
+        plan = self.qualified_mcq()
+        plan["claims"][0]["route_ids"] = []
+        self.assert_invalid(plan, "FACT_CLAIM_DISPOSITIONS")
+        plan = self.qualified_mcq()
+        plan["routes"][1]["source"]["pdf_page"] = 9
+        self.assert_invalid(plan, "SOURCE_PINPOINT")
+
+    def test_practice_rule_must_be_on_the_cited_page(self):
+        plan = self.qualified_mcq()
+        plan["answer_unit"]["practice_choice"]["literal_rule"] = "All requests are approved automatically."
+        self.assert_invalid(plan, "SOURCE_PINPOINT")
+
+    def test_practice_choice_never_overrides_ties_or_refutations(self):
+        for verdict in ("supported", "refuted", "materials do not resolve"):
+            plan = self.qualified_mcq()
+            for row in plan["claims"]:
+                row["disposition"] = verdict
+            self.assert_invalid(plan, "FACT_CLAIM_DISPOSITIONS")
+        plan = self.qualified_mcq("B")
+        plan["answer_unit"]["selected_option"] = "B"
+        self.assert_invalid(plan, "FACT_CLAIM_DISPOSITIONS")
+
+    def test_practice_choice_preserves_strict_boundaries(self):
+        for polarity in ("not", "except", "incorrect"):
+            plan = self.qualified_mcq()
+            plan["answer_unit"]["polarity"] = polarity
+            self.assert_invalid(plan, "FACT_CLAIM_DISPOSITIONS")
+        plan = self.qualified_mcq()
+        plan["answer_unit"]["calculation_required"] = True
+        self.assert_invalid(plan, "FACT_CLAIM_DISPOSITIONS")
+        plan = self.qualified_mcq()
+        plan["jurisdiction_factors"] = [dict(self.classification("j","State X"),kind="governing_law")]
+        self.assert_invalid(plan, "FACT_CLAIM_DISPOSITIONS")
+        plan = self.qualified_mcq()
+        plan["render_authorization"]["input_complete"] = False
+        self.assert_invalid(plan, "RENDER_GATE")
+        plan = self.qualified_mcq()
+        plan["facts"][0]["disposition"] = "input gap"
+        self.assert_invalid(plan, "RENDER_GATE")
+
     def test_mcq_blocker_distinguishes_a_tie_no_match_and_missing_evidence(self):
         for verdict, reason in (("supported", "multiple matching options"),
                                 ("refuted", "no matching option"),

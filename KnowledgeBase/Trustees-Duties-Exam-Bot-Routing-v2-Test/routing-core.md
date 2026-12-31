@@ -167,6 +167,10 @@ Do not reconstruct the absent wording.
   testing alternatives may be answered conditionally on its stated terms.
 - **Complete and supported.** Use `input_complete: true`, `answerable` and
   `render` only when no unresolved gap or placeholder remains.
+- **Qualified MCQ.** Only the narrow `practice_choice` exception in
+  `section-a.md` permits a letter with one unresolved option conclusion.
+  Preserve the literal rule and disclose the qualification. A complete
+  question with a genuine tie or no course support stays blocked.
 - **Bounded gap.** With complete input and a useful supported partial answer,
   record `materials_gaps` with descriptions, affected IDs and `conditional`
   or `placeholder` resolution. Put all affected fact, claim, route and

@@ -27,21 +27,21 @@
   "has_introduction": false,
   "module_count": 11,
   "schema": "exam-routing-v2-source-manifest-v2",
-  "workflow_bundle_sha256": "69569e43bcf5b7ddb0bf710b3694a5c92c27f9baaf886caf5e55ba594bc8b4c8",
+  "workflow_bundle_sha256": "192414ee1200f48616816c6127c7551b4ef027ce19607543b419bc81954fd222",
   "workflow_files": {
     "AGENTS.md": "a40380cdd1cb0371e6e364a98e1d792f0f9e45aa9d79dedaed592deab7dee88e",
     "CLAUDE.md": "a1ba23bde2cbcd146e82156b0d20563dac090c5c2695196dc8c01061c1646909",
     "Content.md": "94de370957ea2754f9f565853bf5db64e98143a6bf13fd3105c20ce1d718ebe3",
     "README.md": "b87e12833a237b3158a812ec5927412cf4a96c7101ca74b0d1017bd60043d36e",
-    "routing-core.md": "4b303d96f5f7c5e176662f60fc8298dbc229117987522a3966944668f6d2d168",
-    "routing-v2/schema/route-plan.schema.json": "d6969462f112ee2e94fada131ab3df55117f401596e7a65591608e6ba5c2c83c",
+    "routing-core.md": "dcceaaf4cf45de509f7e7fd64110502433e9870afa1e8649bfe639075bdc205f",
+    "routing-v2/schema/route-plan.schema.json": "43a54d535fab71b83b0430eb5982509dbc18ef00a906344da9e1869f3e7ffecd",
     "routing-v2/scripts/check_package.py": "bbc5b3343980fe83a83ce097b676d88d3237bed58b24d00403980950ab07d4d9",
     "routing-v2/scripts/isolation_harness.py": "1b4628aa91c9a1e74b1b394d7d2866a434cfe1e707cc6bffe61e163b842f60d7",
-    "routing-v2/scripts/validate_route_plan.py": "46f5da118fcc7cea97db4d8c3b73d6fea897e9c9bd371805d038cfe17c330ff8",
+    "routing-v2/scripts/validate_route_plan.py": "3e9058391ce5fbd19d82a2a3940912b8115f3fa7f09e27720c37d37e837c48c0",
     "routing-v2/tests/test_check_package.py": "a2a9dbbda2d57b32bcd69ec1fba5407831de83ccc915be38343bc0e01619ab5b",
     "routing-v2/tests/test_isolation_harness.py": "369816efcf820d7845441f291b6d2dae34b99f88817e5af085c6a11a877e41e0",
-    "routing-v2/tests/test_validate_route_plan.py": "9aa24a5f1aebb75795ff6f381bbc539561311a332776d2f61edf69d08d8d0e14",
-    "section-a.md": "4bdc79e1e3bf5bcfc285545f959efb84153b3404ec013d20a6f299486555b996",
+    "routing-v2/tests/test_validate_route_plan.py": "e95eec935861a7c7d067a47fcd5ad9880362bd73140792387d24ecab00353915",
+    "section-a.md": "1a349feee1ea7ce4bd84089d118b6ae3b8c011bf0de428e247b1e1ff1d992d03",
     "section-b.md": "e696c4ca33a7b6380e6afa2298b99146bb5991db7a0e683f17e9b15ed56a26c6"
   }
 }

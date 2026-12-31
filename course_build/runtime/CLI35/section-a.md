@@ -45,14 +45,43 @@ period against the precise passage. Course Appendices 7 and 8 are excluded.
 
 ## Commit or stop
 
-If exactly one verdict matches the target and all option conclusions are
-resolved, set `selected_option` to that letter.
+**Strict selection.** If exactly one verdict matches the target and all option
+conclusions are resolved, select that letter and omit `practice_choice`.
+Keep the literal verdicts and the original polarity in every mode.
 Set `closest_options` to two distinct declared letters including the selection
 and its strongest rival. Test the decisive difference against the exact passage
 or independently computed result. Re-read the original stem and match the
 selected letter back to the original option text.
 
-For a complete but unresolved question, including a tie or no match, set
+**Best available practice choice.** For a complete, positive qualitative question,
+consider whether an ordinary assumption or a small wording qualification leaves
+one uniquely defensible answer. “Likely” or “typically” may indicate that an
+ordinary reading is wanted. Those words alone never justify choosing a letter.
+
+- Keep the literal course rule and option text intact. Record the limited
+  proposition and its conclusion as `materials do not resolve`. Never relabel a
+  contradicted proposition as uncertain. Exactly one conclusion may be uncertain.
+  Either select the unique supported option and show why the uncertain rival
+  is weaker, or select the uncertain option only when the course supports its
+  ordinary reading and every other option is refuted. Include the uncertain
+  option in `closest_options`.
+- Withhold if another reasonable reading could change the winner, the premise
+  is missing, there is no course basis, two answers compete equally, or the
+  choice would require guessing. Never use this exception for a negative stem,
+  exact wording, calculations, figures, thresholds, deadlines, explicit
+  jurisdictional rules, or to reverse the polarity. Record any relevant
+  jurisdiction in `jurisdiction_factors`. Do not drop it to enable this path.
+- Put `practice_choice` on `answer_unit` only for this path. Set `basis` to
+  `ordinary_assumption` or `minor_wording`. State `qualification`, `literal_rule`,
+  `limitation`, `why_selected` and `why_rival_weaker`. Set `general_qualitative`
+  and `uniquely_defensible` true only if both tests hold. Use `rule_route_id`
+  for the selected conclusion’s incorporated course passage. In `literal_rule`
+  quote a short, exact excerpt from that page. Link all uncertain
+  claims to the actual supporting passages via `route_ids`. Record a conditional
+  gap covering their IDs only. Use `input_complete: true`, `conditional answer`
+  and `render_with_placeholders`. No other unresolved issue may remain.
+
+**Withhold.** For a complete question with no defensible selection, set
 `selected_option: null`, `closest_options` to `[]` or two genuine contenders,
 `materials_outcome` to `materials do not resolve` and `decision` to `do_not_render`.
 
@@ -65,7 +94,13 @@ with more than one match or no match from a gap in the course materials.
 
 ## Practice response
 
-After validation, lead with the original label and chosen option. Give the
+If the valid report says `best_available_practice`, lead with **Best available
+practice choice — [letter]**, followed by the original option. Give the literal
+course rule and precise source, the assumption or wording caveat, the limitation,
+why this choice fits and why the closest rival is weaker. Keep this qualification
+visible even for a short answer. Do not present the choice as unconditionally correct.
+
+For a `strict` selection, lead with the original label and chosen option. Give the
 decisive rule and application, any requested workings and the closest distractor's
 specific defect. In a short separate check give the relevant module or appendix,
 heading and PDF position. Honour a request for a shorter answer or an option-by-option

@@ -414,6 +414,54 @@ def option_truth(parts: list[str], logic: str) -> str:
     return "supported" if result else "refuted"
 
 
+def validate_practice_choice(plan, claims, routes, gaps, collector):
+    """Keep the literal evidence record separate from an explicitly qualified choice."""
+    unit = plan["answer_unit"]
+    choice = unit["practice_choice"]
+    auth = plan["render_authorization"]
+    path = "/answer_unit/practice_choice"
+
+    def reject(reason):
+        collector.add("FACT_CLAIM_DISPOSITIONS", path, reason)
+
+    if (unit["mode"] != "MCQ" or not unit["selected_option"] or not auth["input_complete"]
+            or auth["decision"] != "render_with_placeholders" or auth["materials_outcome"] != "conditional answer"):
+        reject("a practice choice requires a complete MCQ and conditional rendering")
+    if unit["polarity"] not in {"correct", "best", "other"} or unit.get("target_verdict", "supported") != "supported":
+        reject("only a positive selection may use a practice qualification")
+    if (unit["calculation_required"] or plan.get("calculations") or plan.get("jurisdiction_factors")
+            or any(f["kind"] == "jurisdiction" for f in plan["facts"])):
+        reject("calculations and jurisdiction-specific tests require strict support")
+    if any(is_placeholder(choice[field]) for field in
+           ("qualification", "literal_rule", "limitation", "why_selected", "why_rival_weaker")):
+        reject("state the rule, caveat, limitation and comparison without placeholder text")
+
+    # Unknown claims normally have no evidence requirement. This exception requires
+    # positive course support for the ordinary reading, including the disputed point.
+    rid = choice["rule_route_id"]
+    if rid not in routes or not is_substantive(routes[rid]):
+        reject("the literal rule needs an incorporated manual or appendix passage")
+    disputed = set()
+    for key, row in claims.items():
+        if row["kind"] == "mcq_option_conclusion" and row["option"] == unit["selected_option"]:
+            if rid not in row.get("route_ids", []):
+                reject("link the selected conclusion to its governing rule")
+        if row["disposition"] in GAP_DISPOSITIONS:
+            disputed.add(key)
+            ids = row.get("route_ids", [])
+            if (row["kind"] not in {"mcq_option_conclusion", "mcq_subclaim"}
+                    or row["disposition"] != "materials do not resolve"
+                    or not any(i in routes and is_substantive(routes[i]) for i in ids)
+                    or any(i not in routes or routes[i]["verdict"] != "incorporated" for i in ids)):
+                reject("each uncertain proposition needs incorporated course support for its limited reading")
+    if (not disputed or not gaps or any(g["resolution"] != "conditional"
+            or not set(g["affected_ids"]) <= disputed for g in gaps.values())
+            or any(r["unresolved"] for r in routes.values())
+            or any(f["disposition"] in GAP_DISPOSITIONS for f in plan["facts"])
+            or any(group["selection_state"] == "unresolved" for group in plan["route_relationship_sets"])):
+        reject("only an option-level qualification may remain open")
+
+
 def validate_option_verdicts(
     unit: dict[str, Any],
     claims: dict[str, dict[str, Any]],
@@ -475,6 +523,16 @@ def validate_option_verdicts(
         if len(winners) == 1 and not unresolved and not has_blocker:
             collector.add("FACT_CLAIM_DISPOSITIONS", "/answer_unit/selected_option",
                           "one option qualifies: identify a genuine blocker or reconcile the verdicts")
+    elif "practice_choice" in unit:
+        uncertain = {opt for opt, verdict in verdicts.items() if verdict == "materials do not resolve"}
+        # A clear literal winner cannot be displaced. Otherwise the one unresolved
+        # option must itself be the only candidate left after testing the others.
+        if (len(uncertain) != 1 or not uncertain.issubset(unit["closest_options"])
+                or (winners and winners != {selected})
+                or (not winners and (uncertain != {selected}
+                    or any(v != "refuted" for k, v in verdicts.items() if k != selected)))):
+            collector.add("FACT_CLAIM_DISPOSITIONS", "/answer_unit/practice_choice",
+                          "need one defensible candidate, no tie and one bounded qualification")
     elif winners != {selected} or unresolved:
         collector.add("FACT_CLAIM_DISPOSITIONS", "/answer_unit/selected_option",
                       "the declared verdicts must identify exactly one winner consistent with the stem")
@@ -690,6 +748,8 @@ def validate_invariants(plan: dict[str, Any], collector: Collector, source_root:
         collector.add("FACT_CLAIM_DISPOSITIONS", "/answer_unit/polarity", "non-MCQ unit must leave polarity null")
 
     validate_evidence(plan, claims, routes, collector)
+    if "practice_choice" in answer_unit:
+        validate_practice_choice(plan, claims, routes, gaps, collector)
 
     # Validate only the classifications that affect this unit.
     classification_ids: set[str] = set()
@@ -878,6 +938,12 @@ def validate_invariants(plan: dict[str, Any], collector: Collector, source_root:
         source = route_item.get("source", {})
         key = (source.get("namespace"), source.get("path"))
         text = course_text.get(source["path"])
+        choice = answer_unit.get("practice_choice")
+        if choice and route_id == choice["rule_route_id"]:
+            quote = dict(source, pinpoint=choice["literal_rule"])
+            if text is None or not course_pinpoint_matches(text, quote):
+                collector.add("SOURCE_PINPOINT", "/answer_unit/practice_choice/literal_rule",
+                              "the literal rule must be quoted from the cited course page")
         if (rendering and text is not None and route_item["verdict"] == "incorporated"
                 and source.get("pdf_page") is None and re.search(r"(?m)^### (?:Syllabus )?PDF page \d+", text)):
             collector.add("SOURCE_PINPOINT", f"/routes/{route_id}/source/pdf_page",
@@ -1132,6 +1198,10 @@ def build_report(
         "invariants": invariants,
         "issues": [issue.as_dict() for issue in issues],
     }
+    if exit_code == 0 and plan["answer_unit"]["mode"] == "MCQ":
+        unit = plan["answer_unit"]
+        report["mcq_selection"] = ("withheld" if unit["selected_option"] is None else
+                                   "best_available_practice" if "practice_choice" in unit else "strict")
     if exit_code == 0 and collector.mcq_blocker:
         report["mcq_blocker"] = collector.mcq_blocker
     if error is not None:
