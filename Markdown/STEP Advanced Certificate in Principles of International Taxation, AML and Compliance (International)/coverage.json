@@ -1,0 +1,2519 @@
+{
+  "inputs": {
+    "Course Manual": {
+      "filename": "CLI35-16213 - STEP Adv Cert in Principles of Int Taxation, AML  Compliance (ITM)_MAN_SECURED.pdf",
+      "pages": 387,
+      "sha256": "7354a605669b042dbaccf4b91356f84afd1edfbd167a38b5a68e99a40d1896ea"
+    },
+    "Appendices": {
+      "filename": "CLI35-16345 - STEP Adv Cert in Principles of Int Taxation, AML  Compliance (ITM)_APP_SECURED.pdf",
+      "pages": 94,
+      "sha256": "64fdde63a5b617ba6470249ab074a0a0f76ec0bc296c93e92d3dc38d44cdd2d4"
+    },
+    "Syllabus": {
+      "filename": "CLI35-16323 - STEP Adv Cert in Principles of Int Taxation, AML  Compliance (ITM) - SYLLABUS Secured.pdf",
+      "pages": 14,
+      "sha256": "547f30617c2f2ec124ce9129e45a41648f1e5832aa3b3a22d6c100e05731c5f7"
+    },
+    "Transcript": {
+      "filename": "CLI35-16406 - STEP Adv Cert in - Principles of Int Tax AML and Compliance New ITM - TRANSCRIPT v1.1.pdf",
+      "pages": 104,
+      "sha256": "9d232b4fb84c23099feee65ab4f3e0e263e35bb75db84bc90dd9156b3aca1952"
+    },
+    "Learner Journey": {
+      "filename": "CLI35-19659 - STEP Adv Cert in Principles of Int Tax AML  Comp  (ITM) - LEARNER JOURNEY (003).pdf",
+      "pages": 1,
+      "sha256": "147a08ac2ab653a8bf00f9379f819427fc98279d2f9778c845ba410993b42f5d"
+    }
+  },
+  "files": {
+    "Course Manual.footnotes.json": "57f9580853eb79842b8a1a6c407c46ded641c96046ce4676e4fbc091711702cf",
+    "Course Manual.md": "5076b8cf941288a67ec868c3b074ffa4cd01d74beb753f96f91440c7086491b1",
+    "Appendices.md": "8f94703ea39e0be30b5a70bb47f4910f83860430e97544b2d271db6472155570",
+    "Appendices.footnotes.json": "3c646bf73b295a3c4594312f33c36ad04e4f63b130927beb210ca9b0c5c6d7cf",
+    "Syllabus.md": "7a5e46136251f9aa7c5b8be5448a488dafccb56d8709d2ed7ac548210f608d88"
+  },
+  "pages": {
+    "Syllabus": {
+      "1": {
+        "method": "front-matter",
+        "visual": false,
+        "tokens": 12
+      },
+      "2": {
+        "method": "front-matter",
+        "visual": false,
+        "tokens": 57
+      },
+      "3": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 199
+      },
+      "4": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 97
+      },
+      "5": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 181
+      },
+      "6": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 158
+      },
+      "7": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 172
+      },
+      "8": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 208
+      },
+      "9": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 121
+      },
+      "10": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 211
+      },
+      "11": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 178
+      },
+      "12": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 143
+      },
+      "13": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 260
+      },
+      "14": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 178
+      }
+    },
+    "Appendices": {
+      "1": {
+        "method": "front-matter",
+        "visual": false,
+        "tokens": 15
+      },
+      "2": {
+        "method": "front-matter",
+        "visual": false,
+        "tokens": 171
+      },
+      "3": {
+        "method": "front-matter",
+        "visual": false,
+        "tokens": 110
+      },
+      "4": {
+        "method": "front-matter",
+        "visual": false,
+        "tokens": 0
+      },
+      "5": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 481
+      },
+      "6": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 553
+      },
+      "7": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 451
+      },
+      "8": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "9": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 387
+      },
+      "10": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 449
+      },
+      "11": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 530
+      },
+      "12": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 492
+      },
+      "13": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 445
+      },
+      "14": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 513
+      },
+      "15": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 487
+      },
+      "16": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 448
+      },
+      "17": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 483
+      },
+      "18": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 555
+      },
+      "19": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 512
+      },
+      "20": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 527
+      },
+      "21": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 513
+      },
+      "22": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 491
+      },
+      "23": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 252
+      },
+      "24": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "25": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 465
+      },
+      "26": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 394
+      },
+      "27": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 426
+      },
+      "28": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 337
+      },
+      "29": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 410
+      },
+      "30": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 418
+      },
+      "31": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 382
+      },
+      "32": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 355
+      },
+      "33": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 363
+      },
+      "34": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 393
+      },
+      "35": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 417
+      },
+      "36": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 420
+      },
+      "37": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 387
+      },
+      "38": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 399
+      },
+      "39": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 442
+      },
+      "40": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 419
+      },
+      "41": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 370
+      },
+      "42": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 412
+      },
+      "43": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 441
+      },
+      "44": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 403
+      },
+      "45": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 302
+      },
+      "46": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "47": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 486
+      },
+      "48": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 506
+      },
+      "49": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 530
+      },
+      "50": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 421
+      },
+      "51": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 484
+      },
+      "52": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 409
+      },
+      "53": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 377
+      },
+      "54": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 520
+      },
+      "55": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 219
+      },
+      "56": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 175
+      },
+      "57": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 458
+      },
+      "58": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 394
+      },
+      "59": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 386
+      },
+      "60": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 412
+      },
+      "61": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 484
+      },
+      "62": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 182
+      },
+      "63": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 163
+      },
+      "64": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 251
+      },
+      "65": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 317
+      },
+      "66": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 138
+      },
+      "67": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 443
+      },
+      "68": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 511
+      },
+      "69": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 255
+      },
+      "70": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 196
+      },
+      "71": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 154
+      },
+      "72": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 83
+      },
+      "73": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 277
+      },
+      "74": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 164
+      },
+      "75": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 425
+      },
+      "76": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 537
+      },
+      "77": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 527
+      },
+      "78": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 496
+      },
+      "79": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 406
+      },
+      "80": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 259
+      },
+      "81": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 376
+      },
+      "82": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 283
+      },
+      "83": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 278
+      },
+      "84": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 193
+      },
+      "85": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 411
+      },
+      "86": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 518
+      },
+      "87": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 389
+      },
+      "88": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 394
+      },
+      "89": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 446
+      },
+      "90": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 104
+      },
+      "91": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 422
+      },
+      "92": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 300
+      },
+      "93": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 363
+      },
+      "94": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 218
+      }
+    },
+    "Course Manual": {
+      "1": {
+        "method": "front-matter",
+        "visual": false,
+        "tokens": 16
+      },
+      "2": {
+        "method": "front-matter",
+        "visual": false,
+        "tokens": 190
+      },
+      "3": {
+        "method": "front-matter",
+        "visual": false,
+        "tokens": 197
+      },
+      "4": {
+        "method": "front-matter",
+        "visual": false,
+        "tokens": 12
+      },
+      "5": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 9
+      },
+      "6": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "7": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 350
+      },
+      "8": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 542
+      },
+      "9": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 490
+      },
+      "10": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 552
+      },
+      "11": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 489
+      },
+      "12": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 481
+      },
+      "13": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 525
+      },
+      "14": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 363
+      },
+      "15": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 425
+      },
+      "16": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 445
+      },
+      "17": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 449
+      },
+      "18": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 426
+      },
+      "19": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 512
+      },
+      "20": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 562
+      },
+      "21": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 586
+      },
+      "22": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 503
+      },
+      "23": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 568
+      },
+      "24": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 612
+      },
+      "25": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 475
+      },
+      "26": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 502
+      },
+      "27": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 526
+      },
+      "28": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 523
+      },
+      "29": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 481
+      },
+      "30": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 524
+      },
+      "31": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 430
+      },
+      "32": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 358
+      },
+      "33": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 92
+      },
+      "34": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "35": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 365
+      },
+      "36": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "37": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 14
+      },
+      "38": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "39": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 400
+      },
+      "40": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 459
+      },
+      "41": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 490
+      },
+      "42": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 492
+      },
+      "43": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 445
+      },
+      "44": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 409
+      },
+      "45": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 448
+      },
+      "46": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 478
+      },
+      "47": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 599
+      },
+      "48": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 650
+      },
+      "49": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 584
+      },
+      "50": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 579
+      },
+      "51": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 524
+      },
+      "52": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 540
+      },
+      "53": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 574
+      },
+      "54": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 560
+      },
+      "55": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 475
+      },
+      "56": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 444
+      },
+      "57": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 576
+      },
+      "58": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 507
+      },
+      "59": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 592
+      },
+      "60": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 577
+      },
+      "61": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 331
+      },
+      "62": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 180
+      },
+      "63": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 458
+      },
+      "64": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 208
+      },
+      "65": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 18
+      },
+      "66": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "67": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 338
+      },
+      "68": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 525
+      },
+      "69": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 460
+      },
+      "70": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 536
+      },
+      "71": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 483
+      },
+      "72": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 564
+      },
+      "73": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 391
+      },
+      "74": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 430
+      },
+      "75": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 433
+      },
+      "76": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 468
+      },
+      "77": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 459
+      },
+      "78": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 308
+      },
+      "79": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 532
+      },
+      "80": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 82
+      },
+      "81": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 428
+      },
+      "82": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 321
+      },
+      "83": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 9
+      },
+      "84": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "85": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 368
+      },
+      "86": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 523
+      },
+      "87": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 481
+      },
+      "88": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 420
+      },
+      "89": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 407
+      },
+      "90": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 511
+      },
+      "91": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 506
+      },
+      "92": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 528
+      },
+      "93": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 493
+      },
+      "94": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 545
+      },
+      "95": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 496
+      },
+      "96": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 516
+      },
+      "97": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 479
+      },
+      "98": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 449
+      },
+      "99": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 519
+      },
+      "100": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 499
+      },
+      "101": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 553
+      },
+      "102": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 459
+      },
+      "103": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 531
+      },
+      "104": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 527
+      },
+      "105": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 579
+      },
+      "106": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 552
+      },
+      "107": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 502
+      },
+      "108": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 617
+      },
+      "109": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 530
+      },
+      "110": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 549
+      },
+      "111": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 578
+      },
+      "112": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 589
+      },
+      "113": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 501
+      },
+      "114": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 443
+      },
+      "115": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 99
+      },
+      "116": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "117": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 178
+      },
+      "118": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "119": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 18
+      },
+      "120": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "121": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 437
+      },
+      "122": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 519
+      },
+      "123": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 552
+      },
+      "124": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 506
+      },
+      "125": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 439
+      },
+      "126": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 459
+      },
+      "127": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 518
+      },
+      "128": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 526
+      },
+      "129": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 536
+      },
+      "130": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 492
+      },
+      "131": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 586
+      },
+      "132": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 539
+      },
+      "133": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 546
+      },
+      "134": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 472
+      },
+      "135": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 569
+      },
+      "136": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 551
+      },
+      "137": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 521
+      },
+      "138": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 452
+      },
+      "139": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 553
+      },
+      "140": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 462
+      },
+      "141": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 607
+      },
+      "142": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 589
+      },
+      "143": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 572
+      },
+      "144": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 584
+      },
+      "145": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 482
+      },
+      "146": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 467
+      },
+      "147": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 589
+      },
+      "148": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 462
+      },
+      "149": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 582
+      },
+      "150": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 553
+      },
+      "151": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 102
+      },
+      "152": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 114
+      },
+      "153": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 340
+      },
+      "154": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "155": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 14
+      },
+      "156": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "157": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 364
+      },
+      "158": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 488
+      },
+      "159": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 549
+      },
+      "160": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 550
+      },
+      "161": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 512
+      },
+      "162": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 434
+      },
+      "163": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 443
+      },
+      "164": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 537
+      },
+      "165": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 584
+      },
+      "166": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 365
+      },
+      "167": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 411
+      },
+      "168": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 502
+      },
+      "169": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 429
+      },
+      "170": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 515
+      },
+      "171": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 528
+      },
+      "172": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 542
+      },
+      "173": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 515
+      },
+      "174": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 412
+      },
+      "175": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 360
+      },
+      "176": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 488
+      },
+      "177": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 395
+      },
+      "178": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 507
+      },
+      "179": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 483
+      },
+      "180": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 462
+      },
+      "181": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 445
+      },
+      "182": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 548
+      },
+      "183": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 494
+      },
+      "184": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 463
+      },
+      "185": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 453
+      },
+      "186": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 514
+      },
+      "187": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 471
+      },
+      "188": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 341
+      },
+      "189": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 260
+      },
+      "190": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 57
+      },
+      "191": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 465
+      },
+      "192": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 403
+      },
+      "193": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 6
+      },
+      "194": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "195": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 380
+      },
+      "196": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 535
+      },
+      "197": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 578
+      },
+      "198": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 578
+      },
+      "199": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 467
+      },
+      "200": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 514
+      },
+      "201": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 442
+      },
+      "202": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 501
+      },
+      "203": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 532
+      },
+      "204": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 364
+      },
+      "205": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 486
+      },
+      "206": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 462
+      },
+      "207": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 542
+      },
+      "208": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 472
+      },
+      "209": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 555
+      },
+      "210": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 492
+      },
+      "211": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 426
+      },
+      "212": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 464
+      },
+      "213": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 456
+      },
+      "214": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 124
+      },
+      "215": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 335
+      },
+      "216": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "217": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 10
+      },
+      "218": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "219": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 439
+      },
+      "220": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 542
+      },
+      "221": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 418
+      },
+      "222": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 555
+      },
+      "223": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 450
+      },
+      "224": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 402
+      },
+      "225": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 451
+      },
+      "226": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 437
+      },
+      "227": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 427
+      },
+      "228": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 406
+      },
+      "229": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 410
+      },
+      "230": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 402
+      },
+      "231": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 467
+      },
+      "232": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 468
+      },
+      "233": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 522
+      },
+      "234": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 491
+      },
+      "235": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 473
+      },
+      "236": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 525
+      },
+      "237": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 576
+      },
+      "238": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 492
+      },
+      "239": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 463
+      },
+      "240": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 515
+      },
+      "241": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 431
+      },
+      "242": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 389
+      },
+      "243": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 469
+      },
+      "244": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 400
+      },
+      "245": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 481
+      },
+      "246": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 395
+      },
+      "247": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 447
+      },
+      "248": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 431
+      },
+      "249": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 84
+      },
+      "250": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "251": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 241
+      },
+      "252": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "253": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 13
+      },
+      "254": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "255": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 287
+      },
+      "256": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 506
+      },
+      "257": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 389
+      },
+      "258": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 420
+      },
+      "259": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 481
+      },
+      "260": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 445
+      },
+      "261": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 417
+      },
+      "262": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 438
+      },
+      "263": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 408
+      },
+      "264": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 384
+      },
+      "265": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 444
+      },
+      "266": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 120
+      },
+      "267": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 70
+      },
+      "268": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "269": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 72
+      },
+      "270": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "271": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 10
+      },
+      "272": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "273": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 388
+      },
+      "274": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 443
+      },
+      "275": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 532
+      },
+      "276": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 498
+      },
+      "277": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 549
+      },
+      "278": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 585
+      },
+      "279": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 510
+      },
+      "280": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 437
+      },
+      "281": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 486
+      },
+      "282": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 444
+      },
+      "283": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 417
+      },
+      "284": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 499
+      },
+      "285": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 420
+      },
+      "286": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 435
+      },
+      "287": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 463
+      },
+      "288": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 553
+      },
+      "289": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 529
+      },
+      "290": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 456
+      },
+      "291": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 409
+      },
+      "292": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 547
+      },
+      "293": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 543
+      },
+      "294": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 566
+      },
+      "295": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 542
+      },
+      "296": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 492
+      },
+      "297": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 427
+      },
+      "298": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 478
+      },
+      "299": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 565
+      },
+      "300": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 568
+      },
+      "301": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 545
+      },
+      "302": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 482
+      },
+      "303": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 168
+      },
+      "304": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 149
+      },
+      "305": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 323
+      },
+      "306": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 77
+      },
+      "307": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 11
+      },
+      "308": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "309": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 334
+      },
+      "310": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 430
+      },
+      "311": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 401
+      },
+      "312": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 492
+      },
+      "313": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 526
+      },
+      "314": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 495
+      },
+      "315": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 488
+      },
+      "316": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 524
+      },
+      "317": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 435
+      },
+      "318": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 497
+      },
+      "319": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 571
+      },
+      "320": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 456
+      },
+      "321": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 431
+      },
+      "322": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 452
+      },
+      "323": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 489
+      },
+      "324": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 528
+      },
+      "325": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 483
+      },
+      "326": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 572
+      },
+      "327": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 559
+      },
+      "328": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 516
+      },
+      "329": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 601
+      },
+      "330": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 433
+      },
+      "331": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 564
+      },
+      "332": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 377
+      },
+      "333": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 478
+      },
+      "334": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 472
+      },
+      "335": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 447
+      },
+      "336": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 405
+      },
+      "337": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 323
+      },
+      "338": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 437
+      },
+      "339": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 182
+      },
+      "340": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 92
+      },
+      "341": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 225
+      },
+      "342": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "343": {
+        "method": "docling",
+        "visual": true,
+        "tokens": 7
+      },
+      "344": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "345": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 414
+      },
+      "346": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 465
+      },
+      "347": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 538
+      },
+      "348": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 503
+      },
+      "349": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 525
+      },
+      "350": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 617
+      },
+      "351": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 634
+      },
+      "352": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 438
+      },
+      "353": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 512
+      },
+      "354": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 614
+      },
+      "355": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 617
+      },
+      "356": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 272
+      },
+      "357": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 520
+      },
+      "358": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 584
+      },
+      "359": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 570
+      },
+      "360": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 447
+      },
+      "361": {
+        "method": "text-layer",
+        "visual": true,
+        "tokens": 546
+      },
+      "362": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 578
+      },
+      "363": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 588
+      },
+      "364": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 519
+      },
+      "365": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 522
+      },
+      "366": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 582
+      },
+      "367": {
+        "method": "text-layer",
+        "visual": false,
+        "tokens": 404
+      },
+      "368": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "369": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 390
+      },
+      "370": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 633
+      },
+      "371": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 567
+      },
+      "372": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 524
+      },
+      "373": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 486
+      },
+      "374": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 178
+      },
+      "375": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 381
+      },
+      "376": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 389
+      },
+      "377": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 367
+      },
+      "378": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "379": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 251
+      },
+      "380": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "381": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 385
+      },
+      "382": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 474
+      },
+      "383": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 300
+      },
+      "384": {
+        "method": "furniture",
+        "visual": false,
+        "tokens": 0
+      },
+      "385": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 522
+      },
+      "386": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 610
+      },
+      "387": {
+        "method": "docling",
+        "visual": false,
+        "tokens": 515
+      }
+    }
+  }
+}

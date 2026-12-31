@@ -17,9 +17,6 @@ import re
 import sys
 from pathlib import Path
 
-from docling.document_converter import DocumentConverter
-
-from extract_footnotes import extract_footnotes
 from text_cleanup import clean_markdown
 
 
@@ -46,6 +43,20 @@ def doc_to_markdown(doc, footnotes: dict[str, list[str]]) -> str:
 
 
 if __name__ == "__main__":
+    from course_build.sources import NAMES, target
+    codes = {name: code for code, name in NAMES.items()}
+    if len(sys.argv) > 1 and sys.argv[1] in (*NAMES, *codes):
+        if len(sys.argv) != 2:
+            sys.exit("Specify one course per conversion.")
+        from course_build import docling_pages, convert
+        code = codes.get(sys.argv[1], sys.argv[1])
+        target("Markdown", NAMES[code])
+        docling_pages.main(code)
+        convert.main(code)
+        sys.exit(0)
+
+    from docling.document_converter import DocumentConverter
+    from extract_footnotes import extract_footnotes
     ROOT = Path(__file__).parent
     subfolder = sys.argv[1] if len(sys.argv) > 1 else ""
     MATERIALS = ROOT / "Materials" / subfolder if subfolder else ROOT / "Materials"

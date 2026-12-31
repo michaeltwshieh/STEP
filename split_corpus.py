@@ -9,17 +9,17 @@ Output -> KnowledgeBase/<subfolder>/
   - Content.md                                 (routing index for both Claude Code & Project)
 
 The Transcript Document is intentionally excluded.
-Re-runnable: the output dir is wiped each run.
+Requires an explicit course and a new output directory. Never replaces a corpus.
 
 Usage:
     python split_corpus.py "STEP Advanced Certificate in Company Law and Practice"
 """
 import json
 import re
-import shutil
-import sys
+import argparse
 from pathlib import Path
 
+from course_build.sources import NAMES
 from text_cleanup import clean_markdown
 
 
@@ -28,9 +28,6 @@ def read_clean(path: Path) -> list[str]:
     return clean_markdown(path.read_text()).splitlines(keepends=True)
 
 ROOT = Path(__file__).parent
-subfolder = sys.argv[1] if len(sys.argv) > 1 else "STEP Advanced Certificate in Company Law and Practice"
-SRC = ROOT / "Markdown" / subfolder
-OUT = ROOT / "KnowledgeBase" / subfolder
 
 # ---- Per-exam settings -------------------------------------------------------
 # Everything outside this dict is generic. For a new exam add one entry, keyed by
@@ -105,19 +102,6 @@ EXAMS = {
     ),
 }
 
-if subfolder not in EXAMS:
-    print(f"No per-exam settings for {subfolder!r}.\n"
-          f"Add an EXAMS entry (see SETUP.md §3). Known: {list(EXAMS)}")
-    sys.exit(1)
-MODULE_TITLES = EXAMS[subfolder]["modules"]
-TOPIC_MAP = EXAMS[subfolder]["topics"]
-
-if not SRC.is_dir():
-    print(f"Source markdown folder not found: {SRC}")
-    sys.exit(1)
-if OUT.exists():
-    shutil.rmtree(OUT)
-OUT.mkdir(parents=True)
 
 
 def slug(text: str, maxlen: int = 60) -> str:
@@ -130,7 +114,8 @@ def slug(text: str, maxlen: int = 60) -> str:
 
 def write_file(name: str, header: str, lines: list[str], footer: str = "") -> None:
     body = "".join(lines).strip()
-    (OUT / name).write_text(f"# {header}\n\n{body}{footer}\n")
+    with (OUT / name).open("x") as dest:
+        dest.write(f"# {header}\n\n{body}{footer}\n")
 
 
 # ---- Course Manual: one file per module + answers ----------------------------
@@ -296,20 +281,56 @@ def build_content_index() -> None:
     for lbl, title, fn in sorted(appendix_entries, key=lambda e: appendix_label_sort_key(e[0])):
         out.append(f"- **Appendix {lbl}** — {title}  ·  `{fn}`")
     out.append("")
-    (OUT / "Content.md").write_text("\n".join(out))
+    with (OUT / "Content.md").open("x") as dest:
+        dest.write("\n".join(out))
     print("  -> Content.md")
 
 
 def copy_whole(name: str) -> None:
     src = SRC / name
     if src.exists():
-        (OUT / name).write_text(clean_markdown(src.read_text()))
+        with (OUT / name).open("x") as dest:
+            dest.write(clean_markdown(src.read_text()))
         print(f"  copied whole (cleaned): {name}")
 
 
-split_course_manual()
-split_appendices()
-copy_whole("Syllabus.md")
-build_content_index()
+def main():
+    global subfolder, SRC, OUT, MODULE_TITLES, TOPIC_MAP
+    parser = argparse.ArgumentParser()
+    parser.add_argument("course", choices=[*EXAMS, *NAMES, *NAMES.values()])
+    subfolder = parser.parse_args().course
+    codes = {name: key for key,name in NAMES.items()}
+    if subfolder in NAMES or subfolder in codes:
+        from course_build.split import build
+        build(codes.get(subfolder,subfolder), slug)
+        return
+    SRC = ROOT / "Markdown" / subfolder
+    OUT = ROOT / "KnowledgeBase" / subfolder
+    if OUT.exists() or OUT.is_symlink() or OUT.parent.is_symlink():
+        parser.error(f"Refusing existing or linked destination: {OUT}")
+    MODULE_TITLES = EXAMS[subfolder]["modules"]
+    TOPIC_MAP = EXAMS[subfolder]["topics"]
+    apps = list(SRC.glob("Append*.md"))
+    manual = SRC / "Course Manual.md"
+    notes = SRC / "Course Manual.footnotes.json"
+    if len(apps) != 1 or any(not p.is_file() or not p.read_text().strip()
+                            for p in (manual, notes, *apps)):
+        parser.error("Expected a manual, footnote JSON and exactly one appendix source")
+    starts = re.findall(r"^## Module (\d+):", manual.read_text(), re.M)
+    if (set(map(int, starts)) != set(MODULE_TITLES)
+            or "## All Modules: Answers" not in manual.read_text()
+            or "## Appendix " not in apps[0].read_text()
+            or not isinstance(json.loads(notes.read_text()), dict)):
+        parser.error("Invalid module, answer, appendix or footnote data")
+    module_outlines.clear()
+    appendix_entries.clear()
+    OUT.mkdir(exist_ok=False)
+    split_course_manual()
+    split_appendices()
+    copy_whole("Syllabus.md")
+    build_content_index()
+    print(f"Done. Knowledge base written to: {OUT}")
 
-print(f"\nDone. Knowledge base written to:\n{OUT}")
+
+if __name__ == "__main__":
+    main()
